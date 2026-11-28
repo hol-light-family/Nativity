@@ -1,0 +1,11 @@
+# Objects, linked images and proof binaries and logs, built by make
+*.o
+*.obj
+*.elf
+*.native
+*.correct
+
+# Downloads, builds and results of the tests of the ML-KEM API in assembly
+mlkem/tests/work/
+
+__pycache__/
