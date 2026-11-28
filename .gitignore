@@ -6,6 +6,6 @@
 *.correct
 
 # Downloads, builds and results of the tests of the ML-KEM API in assembly
-mlkem/tests/work/
+mlx-native/mlkem/tests/work/
 
 __pycache__/

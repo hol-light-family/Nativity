@@ -2,7 +2,8 @@
 
 Each theorem here is a statement, proved in HOL Light, about the machine
 code of a build. It is only as good as the parts that the proofs do
-not establish. This file lists them for all builds; the sections
+not establish. Paths below are relative to `mlx-native`, except those
+that start with `s2n-bignum/`. This file lists them for all builds; the sections
 "Trusted base" and "Hypotheses" of `mlkem/arm/README.md`,
 `mlkem/x86/README.md`, `mldsa/arm/README.md` and `mldsa/x86/README.md`
 give the details for each family and instruction set, and
@@ -55,14 +56,13 @@ That the machine code proved is the machine code of the binary:
    (`mlkem/<arch>/asm*/image.mk`). Its sources are written so that GNU as,
    GNU as `-O2` and clang 18 make the same code of them; other assemblers
    may not.
- - The proofs run in the repository root with s2n-bignum's root
-   directory in HOL Light's load path. A path in a proof names a file in
-   this repository if there is one, and otherwise the file in s2n-bignum.
-   No top-level directory here has the same name as one in s2n-bignum, so
-   no file here takes the place of an s2n-bignum file. Where this
-   repository has its own copy of an s2n-bignum kernel
-   (`mlkem/<arch>/asm/kernels`), the proofs load the copy and not
-   s2n-bignum's.
+ - The proofs run in `mlx-native` with `../s2n-bignum` in HOL Light's
+   load path. A path in a proof names a file in `mlx-native` if there is
+   one, and otherwise the file in s2n-bignum. No top-level directory in
+   `mlx-native` has the same name as one in s2n-bignum, so no file there
+   takes the place of an s2n-bignum file. Where `mlx-native` has its own
+   copy of an s2n-bignum kernel (`mlkem/<arch>/asm/kernels`), the proofs
+   load the copy and not s2n-bignum's.
 
 ## The specifications
 

@@ -25,6 +25,9 @@ what the theorems depend on.
 
 ## The builds
 
+The builds are in `mlx-native`, and so are all the paths from here on
+that do not start with `s2n-bignum/`.
+
 | Directory | Code | Compiler |
 |---|---|---|
 | `mlkem/arm/gcc12_O2` | mlkem-native v2.1.0, multilevel build | gcc 12.3.0 `-O2` |
@@ -55,36 +58,39 @@ the ML-KEM API in assembly.
 ## Organization
 
 ```
-s2n-bignum/          the submodule: instruction models, program logic, tools
-spec/fips202/        SHA-3 (FIPS 202), its properties and tests
-spec/fips203/        ML-KEM (FIPS 203), its properties, a second model
-                     compiled from the pseudocode of the standard
-                     (generated/), and tests on the ACVP vectors
-spec/fips204/        ML-DSA (FIPS 204), the same
-lib/                 proof tools shared by all builds (relative.ml for the
-                     spec and proof files, layout.ml for the names of
-                     addresses), and lib/arm, lib/x86 for one instruction set
-mlkem/lib/           lemmas about mlkem-native that hold for both
-                     instruction sets
-mlkem/<arch>/        <arch> is arm (AArch64) or x86 (x86-64):
-  README.md          the builds and their proofs
-  lib/               lemmas and tactics for this instruction set
-  scripts/           transcription, layout and checking scripts
-  <build>/           one directory per binary:
-    *.S              its code, transcribed from the binary
-    layout.ml        names for the addresses in the binary
-    lib*.ml          the image of the whole binary
-    proofs/          a spec file and a proof file for each function
-    link.ml          all the proofs of the build in one session
-    fips203.ml       the theorems of the API functions with FIPS 203
-    proofs.mk        the make rules of the build (generated)
-  asm/               the ML-KEM API in assembly, in the same way, with
-    kernels/         the kernels it calls, and their standalone proofs
-mlkem/tests/         tests and benchmarks of the ML-KEM API in assembly
-mldsa/               the same for mldsa-native, with mldsa/model/ for the
-                     functional specifications of its C functions
-tools/               generators of link.ml and proofs.mk, and the scripts
-                     that build and run the proofs
+s2n-bignum/            the submodule: instruction models, program logic, tools
+mlx-native/            the proofs about mlkem-native and mldsa-native:
+  Makefile             builds and runs the proofs (run make here)
+  spec/fips202/        SHA-3 (FIPS 202), its properties and tests
+  spec/fips203/        ML-KEM (FIPS 203), its properties, a second model
+                       compiled from the pseudocode of the standard
+                       (generated/), and tests on the ACVP vectors
+  spec/fips204/        ML-DSA (FIPS 204), the same
+  lib/                 proof tools shared by all builds (relative.ml for the
+                       spec and proof files, layout.ml for the names of
+                       addresses), and lib/arm, lib/x86 for one instruction
+                       set
+  mlkem/lib/           lemmas about mlkem-native that hold for both
+                       instruction sets
+  mlkem/<arch>/        <arch> is arm (AArch64) or x86 (x86-64):
+    README.md          the builds and their proofs
+    lib/               lemmas and tactics for this instruction set
+    scripts/           transcription, layout and checking scripts
+    <build>/           one directory per binary:
+      *.S              its code, transcribed from the binary
+      layout.ml        names for the addresses in the binary
+      lib*.ml          the image of the whole binary
+      proofs/          a spec file and a proof file for each function
+      link.ml          all the proofs of the build in one session
+      fips203.ml       the theorems of the API functions with FIPS 203
+      proofs.mk        the make rules of the build (generated)
+    asm/               the ML-KEM API in assembly, in the same way, with
+      kernels/         the kernels it calls, and their standalone proofs
+  mlkem/tests/         tests and benchmarks of the ML-KEM API in assembly
+  mldsa/               the same for mldsa-native, with mldsa/model/ for the
+                       functional specifications of its C functions
+  tools/               generators of link.ml and proofs.mk, and the scripts
+                       that build and run the proofs
 ```
 
 ## Running the proofs
@@ -94,9 +100,10 @@ version that reads `HOLLIGHT_LOAD_PATH`, OCaml with `zarith`, and the
 GNU assembler and linker for the instruction set of the build
 (`aarch64-linux-gnu-as` and `-ld`, or `x86_64-linux-gnu-as` and `-ld`,
 on a machine of the other architecture). The proofs are about ELF
-objects, as on Linux. In the repository root:
+objects, as on Linux:
 
     git submodule update --init
+    cd mlx-native
     make HOLDIR=<hol-light> mlkem/arm/gcc12_O2/link.correct
 
 runs every proof of the build `mlkem/arm/gcc12_O2` in one session and
@@ -107,11 +114,11 @@ the API functions have no hypotheses left. `make` with the path of any
 
 `tools/build-proof.sh` compiles a proof into a native binary
 (`X.native`), and `tools/run-proof.sh` runs it and writes its output to
-`X.correct`. Both run in the repository root, with s2n-bignum's root
-directory in `HOLLIGHT_LOAD_PATH`: a path in a proof, such as
-`arm/proofs/base.ml`, names a file in this repository if there is one,
-and otherwise the file in s2n-bignum. No top-level directory here has
-the same name as one in s2n-bignum, so the two never overlap.
+`X.correct`. Both run in `mlx-native`, with `../s2n-bignum` in
+`HOLLIGHT_LOAD_PATH`: a path in a proof, such as `arm/proofs/base.ml`,
+names a file in `mlx-native` if there is one, and otherwise the file in
+s2n-bignum. No top-level directory in `mlx-native` has the same name as
+one in s2n-bignum, so the two never overlap.
 
 The link files can run their proof files on several OCaml 5 domains at
 the same time, with a HOL Light whose kernel can be called from several
@@ -122,8 +129,8 @@ domains (see "Running proofs in parallel" in `s2n-bignum/README.md`):
     S2N_PAR_DOMAINS=12 make HOLDIR=<hol-light> HOL_PAR=1 \
       mlkem/arm/gcc12_O2/link.correct
 
-`python3 tools/check-native-generated.py` checks that every `link.ml`
-and `proofs.mk` is what `tools/native_link.py` and
+In `mlx-native`, `python3 tools/check-native-generated.py` checks that
+every `link.ml` and `proofs.mk` is what `tools/native_link.py` and
 `tools/native_proofs_mk.py` write now; the headers of the generators say
 when to regenerate them.
 
@@ -195,7 +202,7 @@ The contents were moved from the branch `native-unify` of s2n-bignum at
 commit `bf32338c5`, where the proofs lived under `arm/` and `x86/`. The
 files are those of that commit with the paths in them changed for this
 layout, the comments whose lines the new paths made too long rewrapped,
-and the make rules and scripts adapted to run in the repository root.
+and the make rules and scripts adapted to run in `mlx-native`.
 `link.ml` and `proofs.mk` are regenerated: they load the same files in
 the same order and have the same dependencies as on `native-unify`, with
 the new paths, apart from `signatures.ml` and the Windows objects of the
