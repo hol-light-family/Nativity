@@ -121,4 +121,4 @@ with no assumptions. The lemma files that only one proof file loads run
 inside its job; the others are loaded, and their lemmas proved, one after
 the other before the jobs. The link took 9967 s with `HOL_PAR=1` on 8
 domains of CPUs 0-31 of the machine of the reference configuration in
-the top-level `README.md`, of which the 68 jobs took 2399 s.
+`mlx-native/README.md`, of which the 68 jobs took 2399 s.

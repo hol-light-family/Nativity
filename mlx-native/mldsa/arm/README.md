@@ -193,7 +193,7 @@ It runs the proof files as independent jobs; the FIPS 204 files are
 loaded after the jobs. `make mldsa/arm/<build>/link.correct` checks a
 build. With the parallel backend of `../s2n-bignum/common/par.ml` (see
 "Running proofs in parallel" in `../s2n-bignum/README.md`, and "Reference
-run times" in the top-level `README.md` for the reference configuration
+run times" in `mlx-native/README.md` for the reference configuration
 and the run times) and `S2N_PAR_DOMAINS=N`, it runs N jobs at a time,
 the costliest first, as given by `link_costs.tsv` of the build, which
 `python3 tools/link_costs.py mldsa arm <build> [LOG]` updates.

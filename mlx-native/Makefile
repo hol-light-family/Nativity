@@ -5,7 +5,7 @@
 
 # The proofs in mlx-native, about the code of mlkem-native and
 # mldsa-native in mlkem/<arch>/<build> and mldsa/<arch>/<build> (see
-# ../README.md), with s2n-bignum (the submodule ../s2n-bignum) for the
+# README.md), with s2n-bignum (the submodule ../s2n-bignum) for the
 # models of the instruction sets and the proof tools. Run make in
 # mlx-native, e.g.
 #

@@ -115,7 +115,7 @@ AArch64:
    files as independent jobs, one after the other by default, or at the
    same time on several domains when built with `HOL_PAR=1` (see "Running
    proofs in parallel" in `../s2n-bignum/README.md`, and "Reference run
-   times" in the top-level `README.md` for the reference configuration and
+   times" in `mlx-native/README.md` for the reference configuration and
    the run time).
 
 So after a change to one proof file, only that file needs to run again;

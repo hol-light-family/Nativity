@@ -247,7 +247,7 @@ time on `S2N_PAR_DOMAINS` domains when built with `HOL_PAR=1`, the
 costliest first, as given by `link_costs.tsv` of the build, which
 `python3 tools/link_costs.py mldsa x86 <build> [LOG]` updates (see
 "Running proofs in parallel" in `../s2n-bignum/README.md`, and "Reference
-run times" in the top-level `README.md` for the reference configuration
+run times" in `mlx-native/README.md` for the reference configuration
 and the run times).
 
 ### The public arguments of the events

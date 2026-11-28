@@ -1,14 +1,16 @@
 # What the theorems depend on
 
 Each theorem here is a statement, proved in HOL Light, about the machine
-code of a build. It is only as good as the parts that the proofs do
-not establish. Paths below are relative to `mlx-native`, except those
-that start with `s2n-bignum/`. This file lists them for all builds; the sections
-"Trusted base" and "Hypotheses" of `mlkem/arm/README.md`,
-`mlkem/x86/README.md`, `mldsa/arm/README.md` and `mldsa/x86/README.md`
-give the details for each family and instruction set, and
-[s2n-bignum/SOUNDNESS.md](s2n-bignum/SOUNDNESS.md) discusses the gaps of
-s2n-bignum's proofs in general, which apply here too.
+code of a build. It is only as good as the parts that the proofs do not
+establish. This file lists them for all builds; the sections "Trusted
+base" and "Hypotheses" of `mlkem/arm/README.md`, `mlkem/x86/README.md`,
+`mldsa/arm/README.md` and `mldsa/x86/README.md` give the details for each
+family and instruction set, and
+[s2n-bignum's SOUNDNESS.md](../s2n-bignum/SOUNDNESS.md) discusses the
+gaps of s2n-bignum's proofs in general, which apply here too.
+
+Paths are relative to `mlx-native`; those that start with
+`../s2n-bignum/` are in the submodule.
 
 ## The prover
 
@@ -20,7 +22,7 @@ if the session has an axiom besides HOL Light's own three.
 discharges each assumption with `PROVE_HYP` and fails if one is left.
 With `HOL_PAR=1`, the kernel must also be sound when it is called from
 several OCaml domains at once (see "Running proofs in parallel" in
-`s2n-bignum/README.md`).
+`../s2n-bignum/README.md`).
 
 The proof scripts are OCaml programs. Nothing here checks that they use
 OCaml only to drive the kernel; a script could, for example, bypass the
@@ -30,10 +32,10 @@ not to do so, or checked by other means than running them.
 ## The models of the instruction sets
 
 The semantics of the instructions and the decoders of machine code in
-s2n-bignum (`s2n-bignum/arm/proofs/arm.ml`, `instruction.ml` and
-`decode.ml`, and the same files in `s2n-bignum/x86/proofs`), and, for
+s2n-bignum (`../s2n-bignum/arm/proofs/arm.ml`, `instruction.ml` and
+`decode.ml`, and the same files in `../s2n-bignum/x86/proofs`), and, for
 the theorems of memory safety and constant time, the events that the
-semantics emits (`s2n-bignum/common/safety.ml`). The models are tested,
+semantics emits (`../s2n-bignum/common/safety.ml`). The models are tested,
 not proved, against other implementations of the instructions.
 
 ## The code
