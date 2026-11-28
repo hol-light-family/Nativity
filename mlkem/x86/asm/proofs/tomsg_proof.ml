@@ -1,0 +1,8 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mlkem/x86/asm/proofs/tomsg_spec.ml";;
+
+loadt "mlkem/x86/asm/kernels/proofs/mlkem_tomsg.ml";;
