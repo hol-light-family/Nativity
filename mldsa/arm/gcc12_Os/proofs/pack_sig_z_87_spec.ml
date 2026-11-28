@@ -1,0 +1,205 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+(* ========================================================================= *)
+(* Packing polynomial i of z into a signature: the statement. This is the    *)
+(* code for mldsa87_pack_sig_z (mld_pack_sig_z in packing.c) from            *)
+(* mldsa-native's portable C implementation compiled by gcc 12 with -Os      *)
+(* (see mldsa_native/README.md), a tail call of mldsa87_polyz_pack at offset *)
+(* 64 + 640 * i of the signature. It is verified in the whole image (see     *)
+(* libmldsa.ml), using the theorems for mldsa87_polyz_pack, and shown to be  *)
+(* constant time and memory safe. As mldsa87_polyz_pack, it has a stack      *)
+(* frame, uses the stack guard and calls memset (through mld_zeroize), so    *)
+(* its statements carry the contract memset_full_contract of                 *)
+(* utils/mlkem_native_libc_full.ml and the address of the stack guard in the *)
+(* global offset table.                                                      *)
+(* ========================================================================= *)
+
+needs "lib/arm/relative.ml";;
+needs "mldsa/arm/lib/mldsa_native.ml";;
+needs "mldsa/arm/gcc12_Os/proofs/polyz_pack_87_spec.ml";;
+needs "mldsa/arm/gcc12_Os/libmldsa.ml";;
+
+(*** The code in the image:
+
+    mldsa87_pack_sig_z:
+       +0x0: mov     w3, #0x280
+       +0x4: mul     w2, w2, w3
+       +0x8: add     x2, x2, #0x40
+       +0xc: add     x0, x0, x2
+      +0x10: b       <mldsa87_polyz_pack>
+ ***)
+
+let MLDSA_NATIVE_PACK_SIG_Z_87_GCC12_OS_EXEC =
+  ARM_MK_EXEC_RANGES_RULE mldsa_native_libmldsa_gcc12_Os_mc
+   [layout_range "mldsa87_pack_sig_z"];;
+
+(* ------------------------------------------------------------------------- *)
+(* Correctness. For i < 7, the polynomial x at zi is packed into the 640     *)
+(* bytes at offset 64 + 640 * i of the signature at sig, which may not       *)
+(* overlap it, as mld_polyz_pack_19 of mldsa/model/mldsa_native_packing.ml.  *)
+(* The stack frame includes that of mld_zeroize; the memory (ea,el) that     *)
+(* memset reads and keeps must not overlap the output or the stack frame.    *)
+(* ------------------------------------------------------------------------- *)
+
+let MLDSA_NATIVE_PACK_SIG_Z_87_GCC12_OS_IMAGE_SUBROUTINE_CORRECT_STMT =
+ `!mf ea el ev.
+     memset_full_contract mf ea el ev
+     ==> !sig zi x i guard pc stackpointer returnaddress.
+          aligned 4096 (word pc:int64) /\ pc + libmldsa_size <= 2 EXP 64 /\
+          i < 7 /\ aligned 16 stackpointer /\
+          PAIRWISE nonoverlapping
+           [(word_add sig (word(64 + 640 * i)),640);
+            (word_sub stackpointer (word 64),64)] /\
+          ALLPAIRS nonoverlapping
+           [(word_add sig (word(64 + 640 * i)),640);
+            (word_sub stackpointer (word 64),64)]
+           [(zi,1024); (word pc,libmldsa_size);
+            (word(pc + got_stack_chk_guard),8); (guard,8);
+            (word(pc + got_memset),8); (ea,el)]
+          ==> ensures arm
+               (\s. aligned_bytes_loaded s (word pc)
+                      mldsa_native_libmldsa_gcc12_Os_mc /\
+                    read PC s = word (pc + mldsa87_pack_sig_z) /\
+                    read SP s = stackpointer /\
+                    read X30 s = returnaddress /\
+                    C_ARGUMENTS [sig; zi; word i] s /\
+                    read (memory :> bytes64(word(pc + got_stack_chk_guard)))
+                         s = guard /\
+                    read (memory :> bytes64(word(pc + got_memset))) s = mf /\
+                    read (memory :> bytes(ea,el)) s = ev /\
+                    (!j. j < 256
+                         ==> read(memory :> bytes32(word_add zi (word(4 * j))))
+                               s = x j))
+               (\s. read PC s = returnaddress /\
+                    (!j. j < 640
+                         ==> read(memory :> bytes8
+                               (word_add sig (word(64 + 640 * i + j)))) s =
+                             mld_polyz_pack_19 x j))
+               (MAYCHANGE_REGS_AND_FLAGS_PERMITTED_BY_ABI ,, MAYCHANGE [X18] ,,
+                MAYCHANGE
+                 [memory :> bytes(word_add sig (word(64 + 640 * i)),640);
+                  memory :> bytes(word_sub stackpointer (word 64),64)])`;;
+
+let MLDSA_NATIVE_PACK_SIG_Z_87_GCC12_OS_IMAGE_SUBROUTINE_CORRECT =
+  assume_spec
+   MLDSA_NATIVE_PACK_SIG_Z_87_GCC12_OS_IMAGE_SUBROUTINE_CORRECT_STMT;;
+
+(* ------------------------------------------------------------------------- *)
+(* Correctness, constant time and memory safety together: the same, and the  *)
+(* events are a function of the addresses only, with all accesses within the *)
+(* inputs and outputs, the stack frame, the GOT entries of the stack guard   *)
+(* and of memset, the guard and (ea,el), and the writes within the output    *)
+(* and the stack frame.                                                      *)
+(* ------------------------------------------------------------------------- *)
+
+let MLDSA_NATIVE_PACK_SIG_Z_87_GCC12_OS_IMAGE_SUBROUTINE_FULL_STMT =
+ `!mf ea el ev.
+     memset_full_contract mf ea el ev
+     ==> exists f_events.
+          forall e sig zi x i guard pc stackpointer returnaddress.
+          aligned 4096 (word pc:int64) /\ pc + libmldsa_size <= 2 EXP 64 /\
+          i < 7 /\ aligned 16 stackpointer /\
+          PAIRWISE nonoverlapping
+           [(word_add sig (word(64 + 640 * i)),640);
+            (word_sub stackpointer (word 64),64)] /\
+          ALLPAIRS nonoverlapping
+           [(word_add sig (word(64 + 640 * i)),640);
+            (word_sub stackpointer (word 64),64)]
+           [(zi,1024); (word pc,libmldsa_size);
+            (word(pc + got_stack_chk_guard),8); (guard,8);
+            (word(pc + got_memset),8); (ea,el)]
+          ==> ensures arm
+               (\s. aligned_bytes_loaded s (word pc)
+                      mldsa_native_libmldsa_gcc12_Os_mc /\
+                    read PC s = word (pc + mldsa87_pack_sig_z) /\
+                    read SP s = stackpointer /\
+                    read X30 s = returnaddress /\
+                    C_ARGUMENTS [sig; zi; word i] s /\
+                    read (memory :> bytes64(word(pc + got_stack_chk_guard)))
+                         s = guard /\
+                    read (memory :> bytes64(word(pc + got_memset))) s = mf /\
+                    read (memory :> bytes(ea,el)) s = ev /\
+                    (!j. j < 256
+                         ==> read(memory :> bytes32(word_add zi (word(4 * j))))
+                               s = x j) /\
+                    read events s = e)
+               (\s. read PC s = returnaddress /\
+                    (!j. j < 640
+                         ==> read(memory :> bytes8
+                               (word_add sig (word(64 + 640 * i + j)))) s =
+                             mld_polyz_pack_19 x j) /\
+                    (exists e2.
+                       read events s = APPEND e2 e /\
+                       e2 = f_events sig zi i guard mf pc
+                              (word_sub stackpointer (word 64))
+                              returnaddress /\
+                       memaccess_inbounds e2
+                        [zi,1024; word_add sig (word(64 + 640 * i)),640;
+                         word_sub stackpointer (word 64),64;
+                         word(pc + got_stack_chk_guard),8; guard,8;
+                         word(pc + got_memset),8; ea,el]
+                        [word_add sig (word(64 + 640 * i)),640;
+                         word_sub stackpointer (word 64),64]))
+               (MAYCHANGE_REGS_AND_FLAGS_PERMITTED_BY_ABI ,, MAYCHANGE [X18] ,,
+                MAYCHANGE
+                 [memory :> bytes(word_add sig (word(64 + 640 * i)),640);
+                  memory :> bytes(word_sub stackpointer (word 64),64)])`;;
+
+let MLDSA_NATIVE_PACK_SIG_Z_87_GCC12_OS_IMAGE_SUBROUTINE_FULL =
+  assume_spec MLDSA_NATIVE_PACK_SIG_Z_87_GCC12_OS_IMAGE_SUBROUTINE_FULL_STMT;;
+
+(* ------------------------------------------------------------------------- *)
+(* Constant time and memory safety alone.                                    *)
+(* ------------------------------------------------------------------------- *)
+
+let MLDSA_NATIVE_PACK_SIG_Z_87_GCC12_OS_IMAGE_SUBROUTINE_SAFE_STMT =
+ `!mf ea el ev.
+     memset_full_contract mf ea el ev
+     ==> exists f_events.
+          forall e sig zi i guard pc stackpointer returnaddress.
+          aligned 4096 (word pc:int64) /\ pc + libmldsa_size <= 2 EXP 64 /\
+          i < 7 /\ aligned 16 stackpointer /\
+          PAIRWISE nonoverlapping
+           [(word_add sig (word(64 + 640 * i)),640);
+            (word_sub stackpointer (word 64),64)] /\
+          ALLPAIRS nonoverlapping
+           [(word_add sig (word(64 + 640 * i)),640);
+            (word_sub stackpointer (word 64),64)]
+           [(zi,1024); (word pc,libmldsa_size);
+            (word(pc + got_stack_chk_guard),8); (guard,8);
+            (word(pc + got_memset),8); (ea,el)]
+          ==> ensures arm
+               (\s. aligned_bytes_loaded s (word pc)
+                      mldsa_native_libmldsa_gcc12_Os_mc /\
+                    read PC s = word (pc + mldsa87_pack_sig_z) /\
+                    read SP s = stackpointer /\
+                    read X30 s = returnaddress /\
+                    C_ARGUMENTS [sig; zi; word i] s /\
+                    read (memory :> bytes64(word(pc + got_stack_chk_guard)))
+                         s = guard /\
+                    read (memory :> bytes64(word(pc + got_memset))) s = mf /\
+                    read (memory :> bytes(ea,el)) s = ev /\
+                    read events s = e)
+               (\s. read PC s = returnaddress /\
+                    (exists e2.
+                       read events s = APPEND e2 e /\
+                       e2 = f_events sig zi i guard mf pc
+                              (word_sub stackpointer (word 64))
+                              returnaddress /\
+                       memaccess_inbounds e2
+                        [zi,1024; word_add sig (word(64 + 640 * i)),640;
+                         word_sub stackpointer (word 64),64;
+                         word(pc + got_stack_chk_guard),8; guard,8;
+                         word(pc + got_memset),8; ea,el]
+                        [word_add sig (word(64 + 640 * i)),640;
+                         word_sub stackpointer (word 64),64]))
+               (MAYCHANGE_REGS_AND_FLAGS_PERMITTED_BY_ABI ,, MAYCHANGE [X18] ,,
+                MAYCHANGE
+                 [memory :> bytes(word_add sig (word(64 + 640 * i)),640);
+                  memory :> bytes(word_sub stackpointer (word 64),64)])`;;
+
+let MLDSA_NATIVE_PACK_SIG_Z_87_GCC12_OS_IMAGE_SUBROUTINE_SAFE =
+  assume_spec MLDSA_NATIVE_PACK_SIG_Z_87_GCC12_OS_IMAGE_SUBROUTINE_SAFE_STMT;;
