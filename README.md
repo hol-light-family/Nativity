@@ -1,10 +1,29 @@
 # nativity
 
-- `s2n-bignum/`: the s2n-bignum verification infrastructure, as a
-  submodule of [s2n-bignum](https://github.com/awslabs/s2n-bignum):
-  models of AArch64 and x86-64, program logic and proof tools.
-- `mlx-native/`: binary verification artifacts for implementations of
-  ML-KEM and ML-DSA, predominantly for compiled builds of
-  [mlkem-native](https://github.com/pq-code-package/mlkem-native) and
-  [mldsa-native](https://github.com/pq-code-package/mldsa-native). See
-  [mlx-native/README.md](mlx-native/README.md).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/nativity-dark.svg">
+  <img src="img/nativity-light.svg" width="240" alt="Nativity logo, a donkey with a lambda-shaped lead">
+</picture>
+
+Nativity provides machine-checked, binary-level correctness proofs for
+selected AArch64 and x86-64 builds of [mlkem-native] v2.1.0 and
+[mldsa-native] v2.1.0. The proofs establish that the compiled machine
+code for the API functions implements ML-KEM as specified by FIPS 203
+and ML-DSA as specified by FIPS 204, under the hypotheses of each
+theorem.
+
+The proofs run in [HOL Light] and build on [s2n-bignum] for the AArch64
+and x86-64 instruction models, program logic, and proof tools.
+
+## Repository layout
+
+- `s2n-bignum/` contains the verification infrastructure as a pinned
+  Git submodule.
+- [`mlx-native/`](mlx-native/README.md) contains the specifications and
+  proofs, lists the covered builds, and explains how to run them. It
+  also includes proofs for hand-written ML-KEM assembly.
+
+[mlkem-native]: https://github.com/pq-code-package/mlkem-native
+[mldsa-native]: https://github.com/pq-code-package/mldsa-native
+[HOL Light]: https://github.com/jrh13/hol-light
+[s2n-bignum]: https://github.com/awslabs/s2n-bignum
