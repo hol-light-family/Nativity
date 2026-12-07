@@ -5,6 +5,8 @@
   <img src="img/nativity-light.svg" width="240" alt="Nativity logo, a donkey with a lambda-shaped lead">
 </picture>
 
+**Work-in-progress**
+
 Nativity provides machine-checked, binary-level correctness proofs for
 selected AArch64 and x86-64 builds of [mlkem-native] v2.1.0 and
 [mldsa-native] v2.1.0. The proofs establish that the compiled machine
