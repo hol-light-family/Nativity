@@ -13,7 +13,7 @@
 # object files and linked images (.elf) that it reads, in any directory (the
 # kernels that such a build links), and on the files that it loads with
 # loadt as with needs. A file that is not in mlx-native is looked up in the
-# submodule s2n-bignum next to it, and its path in the dependencies starts
+# copy of s2n-bignum next to it, and its path in the dependencies starts
 # with ../s2n-bignum/. The rules for the images are not generated: a build that
 # links one has them in its hand-written image.mk, whose objects count as
 # read if a proof reads the image.

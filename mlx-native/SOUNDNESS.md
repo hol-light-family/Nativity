@@ -10,7 +10,7 @@ family and instruction set, and
 gaps of s2n-bignum's proofs in general, which apply here too.
 
 Paths are relative to `mlx-native`; those that start with
-`../s2n-bignum/` are in the submodule.
+`../s2n-bignum/` are in the copy of s2n-bignum next to `mlx-native`.
 
 ## The prover
 

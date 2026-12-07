@@ -133,7 +133,7 @@ result() {
 # The object of the kernel NAME (e.g. mlkem_cbd2) in the directory DIR of
 # s2n-bignum's layout (mlkem or sha3), relative to REPO: the kernels of
 # the ML-KEM API in assembly are in mlkem/ARCHDIR/asm/kernels, and those
-# that it takes from s2n-bignum as they are in the submodule s2n-bignum.
+# that it takes from s2n-bignum as they are in ../s2n-bignum.
 kernel_obj() {
   if [ -f "$REPO/mlkem/$ARCHDIR/asm/kernels/$1.S" ]; then
     echo "mlkem/$ARCHDIR/asm/kernels/$1.o"

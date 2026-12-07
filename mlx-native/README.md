@@ -2,14 +2,14 @@
 
 Specifications and proofs, in HOL Light, about the machine code of
 [mlkem-native](https://github.com/pq-code-package/mlkem-native) and
-[mldsa-native](https://github.com/pq-code-package/mldsa-native), the
-implementations of ML-KEM (FIPS 203) and ML-DSA (FIPS 204) of the
-Post-Quantum Cryptography Alliance.
+[mldsa-native](https://github.com/pq-code-package/mldsa-native), two
+implementations of ML-KEM (FIPS 203) and ML-DSA (FIPS 204) developed
+under the Post-Quantum Cryptography Alliance and Linux Foundation.
 
-The proofs are about the bytes that run, not about the C sources. For
-each build listed below, they prove that the API functions of the
-library (key generation, encapsulation and decapsulation for ML-KEM; key
-generation, signing and verification for ML-DSA, and the input checks)
+The proofs operate on the machine code level. For each build listed
+below, they prove that the API functions of the library (key
+generation, encapsulation and decapsulation for ML-KEM; key generation,
+signing and verification for ML-DSA, and the input checks)
 compute what FIPS 203 or FIPS 204 specifies, that their memory accesses
 stay within the buffers they are given, and that their branches and
 memory addresses do not depend on secret data. The machine code is that
@@ -19,7 +19,7 @@ written directly in assembly, for AArch64 and for x86-64 with AVX2 and
 with AVX-512.
 
 The proofs build on [s2n-bignum](https://github.com/awslabs/s2n-bignum),
-the submodule `../s2n-bignum`, for the models of the instruction sets, the
+the submodule at `../s2n-bignum`, for the models of the instruction sets, the
 program logic and the proof tools. [SOUNDNESS.md](SOUNDNESS.md) says
 what the theorems depend on.
 
@@ -55,8 +55,8 @@ the ML-KEM API in assembly.
 ## Organization
 
 Paths here are relative to `mlx-native`; `../s2n-bignum` is the
-submodule, with the instruction models, the program logic and the proof
-tools.
+submodule with the instruction models, the program logic and the
+proof tools.
 
 ```
 Makefile             builds and runs the proofs (run make here)
@@ -95,12 +95,17 @@ tools/               generators of link.ml and proofs.mk, and the scripts
 
 The proofs need HOL Light built with `HOLLIGHT_USE_MODULE=1` and a
 version that reads `HOLLIGHT_LOAD_PATH`, OCaml with `zarith`, and the
-GNU assembler and linker for the instruction set of the build
-(`aarch64-linux-gnu-as` and `-ld`, or `x86_64-linux-gnu-as` and `-ld`,
-on a machine of the other architecture). The proofs are about ELF
-objects, as on Linux. In `mlx-native`:
+GNU assembler and linker for the instruction set of the build. The
+proofs are about ELF objects, as on Linux. On a Linux host of the same
+architecture, the Makefile uses the system's `as` and `ld`; otherwise,
+and always on macOS, the first of the prefixes `aarch64-linux-gnu-`,
+`aarch64-unknown-linux-gnu-` and `aarch64-elf-` whose `as` is on the
+PATH, and the same for `x86_64` (`ARM_PREFIX` and `X86_PREFIX` set them
+explicitly). The `cross-aarch64` and `cross-x86_64` nix shells of
+mlkem-native, for example, provide the `-unknown-linux-gnu-` ones.
 
-    git submodule update --init
+In `mlx-native`:
+
     make HOLDIR=<hol-light> mlkem/arm/gcc12_O2/link.correct
 
 runs every proof of the build `mlkem/arm/gcc12_O2` in one session and
@@ -168,14 +173,18 @@ kernels, and the 70 and 71 jobs take 1875 s and 1867 s. The AArch64
 together. Its job `decompress_d11` fails with `HOL_PAR=1` when it runs
 beside the other jobs and passes otherwise (see `mlkem/arm/asm/README.md`).
 
-## The submodule
+## The s2n-bignum submodule
 
-`../s2n-bignum` is pinned to s2n-bignum's branch `nativity-base`:
-commit `4685b5c1d` of its main branch with the general infrastructure
-that these proofs need and that is not upstream yet. It has no kernels
-of its own: the kernels of the ML-KEM API in assembly, including copies
-of the s2n-bignum kernels whose code or proof they needed changed, are
-in `mlkem/<arch>/asm/kernels`. The branch adds:
+`../s2n-bignum` is pinned to a commit from `origin/nativity-base`,
+which adds the infrastructure these proofs need to s2n-bignum's `main`.
+Initialize the pinned checkout from the repository root:
+
+    git submodule update --init -- s2n-bignum
+
+It has no kernels of its own: the kernels of the ML-KEM API in
+assembly, including copies of the s2n-bignum kernels whose code or
+proof they needed changed, are in `mlkem/<arch>/asm/kernels`. The
+changes add:
 
  - the AArch64 and x86 instructions that the compiled code and the
    assembly use, in the instruction models, the decoders and the

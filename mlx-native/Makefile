@@ -5,7 +5,7 @@
 
 # The proofs in mlx-native, about the code of mlkem-native and
 # mldsa-native in mlkem/<arch>/<build> and mldsa/<arch>/<build> (see
-# README.md), with s2n-bignum (the submodule ../s2n-bignum) for the
+# README.md), with s2n-bignum (the copy in ../s2n-bignum) for the
 # models of the instruction sets and the proof tools. Run make in
 # mlx-native, e.g.
 #
@@ -57,34 +57,37 @@ ARM_PREPROCESS=$(STRIP_COMMENTS) $(CC) -E -I$(S2N)/include -Imlkem/arm/asm -xass
 X86_PREPROCESS=$(STRIP_COMMENTS) $(CC) -E -I$(S2N)/include -Imlkem/x86/asm -DWINDOWS_ABI=0 -xassembler-with-cpp -
 X86_WINPREPROCESS=$(STRIP_COMMENTS) $(CC) -E -I$(S2N)/include -Imlkem/x86/asm -DWINDOWS_ABI=1 -xassembler-with-cpp -
 
-ifneq (,$(filter aarch64 arm64,$(ARCHTYPE_RESULT)))
-ARM_ASSEMBLE?=as -march=armv8.2-a+sha3
-ARM_OBJDUMP?=objdump -d
-ARM_LINK?=ld
+# The proofs are about ELF objects, as GNU as and ld make them on Linux.
+# On a Linux host of the same architecture, the system's as and ld are
+# used. Otherwise, the GNU binutils for that target: the first prefix of
+# aarch64-linux-gnu- (Debian, Ubuntu), aarch64-unknown-linux-gnu- (nix,
+# e.g. the cross shells of mlkem-native) and aarch64-elf- (Homebrew)
+# whose as is on the PATH, and the same for x86_64. On macOS the system
+# assembler makes Mach-O objects, so it is never used. Any of these can be
+# set on the command line.
+
+first_prefix = $(firstword $(foreach p,$(1),$(if $(shell command -v $(p)as 2>/dev/null),$(p))) $(firstword $(1)))
+
+ifeq ($(origin ARM_PREFIX),undefined)
+ifeq ($(OSTYPE_RESULT)/$(filter aarch64 arm64,$(ARCHTYPE_RESULT)),Linux/$(ARCHTYPE_RESULT))
+ARM_PREFIX:=
 else
-ifeq ($(OSTYPE_RESULT),Darwin)
-ARM_ASSEMBLE?=as -arch arm64 -march=armv8.2-a+sha3
-ARM_OBJDUMP?=otool -tvV
-ARM_LINK?=ld
+ARM_PREFIX:=$(call first_prefix,aarch64-linux-gnu- aarch64-unknown-linux-gnu- aarch64-elf-)
+endif
+endif
+ifeq ($(origin X86_PREFIX),undefined)
+ifeq ($(OSTYPE_RESULT)/$(ARCHTYPE_RESULT),Linux/x86_64)
+X86_PREFIX:=
 else
-ARM_ASSEMBLE?=aarch64-linux-gnu-as -march=armv8.2-a+sha3
-ARM_OBJDUMP?=aarch64-linux-gnu-objdump -d
-ARM_LINK?=aarch64-linux-gnu-ld
+X86_PREFIX:=$(call first_prefix,x86_64-linux-gnu- x86_64-unknown-linux-gnu- x86_64-elf-)
 endif
 endif
 
-ifeq ($(ARCHTYPE_RESULT),x86_64)
-X86_ASSEMBLE?=as
-X86_LINK?=ld
-else
-ifeq ($(OSTYPE_RESULT),Darwin)
-X86_ASSEMBLE?=as -arch x86_64
-X86_LINK?=ld
-else
-X86_ASSEMBLE?=x86_64-linux-gnu-as
-X86_LINK?=x86_64-linux-gnu-ld
-endif
-endif
+ARM_ASSEMBLE?=$(ARM_PREFIX)as -march=armv8.2-a+sha3
+ARM_OBJDUMP?=$(ARM_PREFIX)objdump -d
+ARM_LINK?=$(ARM_PREFIX)ld
+X86_ASSEMBLE?=$(X86_PREFIX)as
+X86_LINK?=$(X86_PREFIX)ld
 
 # The builds
 
@@ -142,11 +145,15 @@ mlkem/x86/%.obj : mlkem/x86/%.S
 	cat $< | $(X86_WINPREPROCESS) | $(SPLIT) | $(X86_ASSEMBLE) -o $@ -
 
 # The objects of s2n-bignum's kernels that the ML-KEM API in assembly
-# links, built by s2n-bignum's Makefiles
+# links, built by s2n-bignum's Makefiles with the same assembler as the
+# objects here, so that they are ELF objects too
 
-$(S2N)/arm/%.o : $(S2N)/arm/%.S ; $(MAKE) -C $(S2N)/arm $*.o
-$(S2N)/x86/%.o : $(S2N)/x86/%.S ; $(MAKE) -C $(S2N)/x86 $*.o
-$(S2N)/x86/%.obj : $(S2N)/x86/%.S ; $(MAKE) -C $(S2N)/x86 $*.obj
+$(S2N)/arm/%.o : $(S2N)/arm/%.S
+	$(MAKE) -C $(S2N)/arm ASSEMBLE="$(ARM_ASSEMBLE)" OBJDUMP="$(ARM_OBJDUMP)" $*.o
+$(S2N)/x86/%.o : $(S2N)/x86/%.S
+	$(MAKE) -C $(S2N)/x86 ASSEMBLE="$(X86_ASSEMBLE)" $*.o
+$(S2N)/x86/%.obj : $(S2N)/x86/%.S
+	$(MAKE) -C $(S2N)/x86 ASSEMBLE="$(X86_ASSEMBLE)" $*.obj
 
 # Proofs. Each depends on the files of s2n-bignum's base.ml for its
 # instruction set, which proofs.mk leaves out, as s2n-bignum's Makefiles

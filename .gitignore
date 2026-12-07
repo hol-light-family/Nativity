@@ -1,11 +1,2 @@
-# Objects, linked images and proof binaries and logs, built by make
-*.o
-*.obj
-*.elf
-*.native
-*.correct
-
-# Downloads, builds and results of the tests of the ML-KEM API in assembly
-mlx-native/mlkem/tests/work/
-
-__pycache__/
+# Ignore the `build/` directory in the package root.
+/build

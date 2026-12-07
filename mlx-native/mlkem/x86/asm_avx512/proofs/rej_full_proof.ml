@@ -913,7 +913,7 @@ let MLKEM_REJ_UNIFORM_ALT_NOIBT_SUBROUTINE_FULL = time prove
    `\(res:int64) (n:int64) (buf:int64) (buflen:int64) (table:int64)
      (inlist:(12 word)list) (pc:num) (stackpointer:int64)
      (returnaddress:int64).
-       CONS (EventJump (word(pc + 0x28f):int64,returnaddress))
+       CONS (EventJump (word(pc + 0x28f):int64,returnaddress,T))
         (CONS (EventLoad (stackpointer,8))
           (core_events res n buf buflen table inlist pc stackpointer))` THEN
   CONV_TAC TWEAK_CONV THEN
@@ -944,7 +944,7 @@ let MLKEM_REJ_UNIFORM_ALT_NOIBT_SUBROUTINE_FULL = time prove
    ***)
 
   EXISTS_TAC
-   `CONS (EventJump (word(pc + 0x28f):int64,returnaddress:int64))
+   `CONS (EventJump (word(pc + 0x28f):int64,returnaddress:int64,T))
      (CONS (EventLoad (stackpointer:int64,8))
        ((core_events:int64->int64->int64->int64->int64->(12 word)list->
                      num->int64->(uarch_event)list)

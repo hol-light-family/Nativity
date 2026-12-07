@@ -97,7 +97,7 @@ IN_JOB_BUILDS = set([
 # files of both families load.
 RELATIVE = 'lib/%s/relative.ml'
 
-# The submodule s2n-bignum, next to mlx-native, in which the files that
+# The copy of s2n-bignum, next to mlx-native, in which the files that
 # are not in mlx-native are
 S2N = '../s2n-bignum'
 

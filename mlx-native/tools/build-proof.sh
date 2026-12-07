@@ -3,10 +3,10 @@
 # SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
 
 # Build one of the proofs here into a native binary, as s2n-bignum's
-# tools/build-proof.sh does for s2n-bignum's proofs. Run it in
-# mlx-native: the paths in the proofs are relative to it, and the
-# s2n-bignum files (arm/proofs/base.ml, common/misc.ml, ...) are found in
-# the submodule s2n-bignum through HOLLIGHT_LOAD_PATH, which HOL Light
+# tools/build-proof.sh does for s2n-bignum's proofs. Run it in mlx-native:
+# the paths in the proofs are relative to it, and the s2n-bignum files
+# (arm/proofs/base.ml, common/misc.ml, ...) are found in the copy of
+# s2n-bignum in ../s2n-bignum through HOLLIGHT_LOAD_PATH, which HOL Light
 # appends to its load_path. s2n-bignum's common/elf.ml looks up the object
 # files that its proofs read in the same way.
 
@@ -20,8 +20,8 @@ fi
 set -e
 
 if [ ! -d ../s2n-bignum/common ] || [ ! -d tools ]; then
-  echo "tools/build-proof.sh: run it in mlx-native, with the"
-  echo "submodule s2n-bignum checked out (git submodule update --init)"
+  echo "tools/build-proof.sh: run it in mlx-native, with s2n-bignum"
+  echo "in ../s2n-bignum"
   exit 1
 fi
 
