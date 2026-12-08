@@ -7,7 +7,7 @@
 (* Centered binomial distribution with eta = 3. This is the code for         *)
 (* mlkem_poly_cbd3 from mlkem-native's portable C implementation compiled    *)
 (* by gcc 12 with -O2 as one translation unit (see                           *)
-(* mlkem_native/README.md), which is the same as in the separate -O2 build   *)
+(* mlkem/arm/README.md), which is the same as in the separate -O2 build      *)
 (* except for a NOP before the loop there and different offsets of its       *)
 (* constants. It is verified in the whole image (see libmlkem.ml), with      *)
 (* the proof for the separate -O2 build.                                     *)

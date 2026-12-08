@@ -9,7 +9,7 @@
 (* for mldsa65_polyvec_matrix_pointwise_montgomery_yvec_lazy                 *)
 (* (mld_polyvec_matrix_pointwise_montgomery_yvec_lazy in polyvec_lazy.c)     *)
 (* from mldsa-native's portable C implementation compiled by gcc 12 with -O2 *)
-(* and MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md). It copies the     *)
+(* and MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md). It copies the        *)
 (* seed rho from the structure mld_polymat_lazy at mat into a buffer of 64   *)
 (* bytes on the stack, and then, column by column, for j = 0, ..., 4,        *)
 (* samples polynomial j of y into scratch with mldsa65_poly_uniform_gamma1   *)

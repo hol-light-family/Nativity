@@ -7,7 +7,7 @@
 (* Squeezing bytes from a Keccak state at a position, for a rate r. This is  *)
 (* the code for the static function keccak_squeeze in mldsa-native's         *)
 (* fips202.c (named keccak_squeeze_fn in layout.ml), from its portable C     *)
-(* implementation compiled by gcc 12 with -Os (see mldsa_native/README.md),  *)
+(* implementation compiled by gcc 12 with -Os (see mldsa/arm/README.md),     *)
 (* which gcc 12 with -O2 inlines into mldsa_shake128_squeeze and             *)
 (* mldsa_shake256_squeeze. It copies the output bytes from the position on   *)
 (* with mldsa_keccakf1600_extract_bytes, permutes the state with             *)

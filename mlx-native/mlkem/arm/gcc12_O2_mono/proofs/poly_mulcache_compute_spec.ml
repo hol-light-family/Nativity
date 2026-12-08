@@ -7,7 +7,7 @@
 (* Precomputation of the mulcache for polynomial multiplication. This is     *)
 (* the code for mlk_poly_mulcache_compute_c from mlkem-native's portable C   *)
 (* implementation compiled by gcc 12 with -O2 as one translation unit (see   *)
-(* mlkem_native/README.md). It is the same as mlkem_poly_mulcache_compute    *)
+(* mlkem/arm/README.md). It is the same as mlkem_poly_mulcache_compute       *)
 (* of the separate -O2 build up to the allocation of some registers, a NOP   *)
 (* before the loop and the order of the factors in one multiplication.       *)
 (* Unlike the hand-written kernel, it reads its own table of zetas from      *)
@@ -64,7 +64,8 @@ let MLKEM_NATIVE_POLY_MULCACHE_COMPUTE_GCC12_O2_MONO_EXEC =
    [layout_range "mlk_poly_mulcache_compute_c"];;
 
 (* ------------------------------------------------------------------------- *)
-(* Properties of the zetas (see utils/mlkem_native.ml for the table).        *)
+(* Properties of the zetas (see mlkem/arm/lib/mlkem_native.ml for the        *)
+(* table).                                                                   *)
 (* ------------------------------------------------------------------------- *)
 
 (*** The zetas used for the mulcache are those in the second half ***)

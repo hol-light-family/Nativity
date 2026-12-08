@@ -1391,7 +1391,7 @@ let SI87_ZPACK = SG_ZPACK19_PROVE SI87_MC
    zp_offreg = "X9";
    zp_pages = ["X12";"X13";"X21";"X14";"X15";"X16";"X17";"X18";"X30";"X1";"X2";"X3";
                "X4";"X5";"X6";"X7";"X24"];
-   zp_cd = 0x3c4b0; zp_ncd = 17; zp_q = "Q29";
+   zp_cd = 0x3c4a0; zp_ncd = 17; zp_q = "Q29";
    zp_post = "read X8 s = word_add fp (word 3072) /\\ read X9 s = word 704 /\\";
    zp_mods = ["X8";"X9";"X10";"X11";"Q0";"Q1";"Q2";"Q3";"Q4";"Q5";"Q6";"Q7";
               "Q16";"Q17";"Q18";"Q19";"Q20";"Q21";"Q22";"Q23";"Q24";"Q25";"Q26";"Q27";"Q28"]};;

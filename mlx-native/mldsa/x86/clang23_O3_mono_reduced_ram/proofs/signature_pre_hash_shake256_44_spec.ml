@@ -8,7 +8,7 @@
 (* This is the code for mldsa44_signature_pre_hash_shake256                  *)
 (* (mld_sign_signature_pre_hash_shake256 in sign.c, an external API          *)
 (* function) from mldsa-native's portable C implementation compiled by clang *)
-(* 23 with -O3 and MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which *)
+(* 23 with -O3 and MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md), which    *)
 (* aligns its frame to 32 bytes, hashes the message into a 64-byte buffer on *)
 (* the stack with an inlined SHAKE256 (it absorbs full blocks of 136 bytes   *)
 (* with calls of mldsa_keccakf1600_permute, then the rest, pads, permutes    *)
@@ -21,9 +21,9 @@
 (* stores, so that the direction flag must be clear, as the ABI requires on  *)
 (* entry. It is verified in the whole image (see libmldsa.ml), using the     *)
 (* theorems for the callees and the contracts memset_full_contract and       *)
-(* memcpy_full_contract of utils/mldsa_native_libc.ml for the C library      *)
-(* functions that they and it call, and shown to be constant time and memory *)
-(* safe.                                                                     *)
+(* memcpy_full_contract of mldsa/x86/lib/mldsa_native_libc.ml for the C      *)
+(* library functions that they and it call, and shown to be constant time    *)
+(* and memory safe.                                                          *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;

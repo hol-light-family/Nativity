@@ -7,7 +7,7 @@
 (* The challenge polynomial (SampleInBall): the statement. This is the code  *)
 (* for mldsa65_poly_challenge (mld_poly_challenge in poly_kl.c, for          *)
 (* ML-DSA-65) from mldsa-native's portable C implementation compiled by gcc  *)
-(* 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which *)
+(* 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md), which    *)
 (* aligns its stack frame to 32 bytes, absorbs the seed of 48 bytes into a   *)
 (* SHAKE256 context on its stack with mldsa_shake256_init, _absorb and       *)
 (* _finalize, squeezes a block of 136 bytes into a buffer, takes the sign    *)

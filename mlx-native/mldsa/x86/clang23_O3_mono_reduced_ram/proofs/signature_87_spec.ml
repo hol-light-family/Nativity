@@ -7,7 +7,7 @@
 (* Signing a message (pure ML-DSA, randomized): the statement. This is the   *)
 (* code for mldsa87_signature (mld_sign_signature in sign.c, an external API *)
 (* function) from mldsa-native's portable C implementation compiled by clang *)
-(* 23 with -O3 and MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which *)
+(* 23 with -O3 and MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md), which    *)
 (* aligns its frame to 32 bytes, returns early with -9 (MLD_ERR_INVALID_ARG) *)
 (* if ctxlen > 255, builds the prefix 0 || ctxlen || ctx of pure ML-DSA in a *)
 (* buffer on the stack (it inlines mld_prepare_domain_separation_prefix,     *)
@@ -20,8 +20,8 @@
 (* flag must be clear, as the ABI requires on entry. It is verified in the   *)
 (* whole image (see libmldsa.ml), using the theorem for the callee and the   *)
 (* contracts memset_full_contract, memcpy_full_contract and                  *)
-(* randombytes_safety_contract of utils/mldsa_native_libc.ml for the C       *)
-(* library functions, and shown to be constant time and memory safe.         *)
+(* randombytes_safety_contract of mldsa/x86/lib/mldsa_native_libc.ml for the *)
+(* C library functions, and shown to be constant time and memory safe.       *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;

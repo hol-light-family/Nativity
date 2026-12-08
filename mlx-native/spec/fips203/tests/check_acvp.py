@@ -1,15 +1,19 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
 
-# Check ref_mlkem.py against NIST ACVP JSON files (paths given as arguments).
-import json, sys, os
+# Check ref_mlkem.py against the NIST ACVP keyGen and encapDecap files
+# (see acvp_files.py).
+# usage: python3 -B check_acvp.py ACVPDIR MAXPERGROUP
+import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import acvp_files
 import ref_mlkem as R
 
 def hx(s): return bytes.fromhex(s)
 
-def check_keygen(prompt, expected, limit):
-    P, E = json.load(open(prompt)), json.load(open(expected))
+def check_keygen(d, limit):
+    P = acvp_files.load(d, 'ML-KEM-keyGen-FIPS203/prompt.json')
+    E = acvp_files.load(d, 'ML-KEM-keyGen-FIPS203/expectedResults.json')
     exp = {(g['tgId'], t['tcId']): t
            for g in E['testGroups'] for t in g['tests']}
     ok = bad = 0
@@ -21,12 +25,15 @@ def check_keygen(prompt, expected, limit):
             if ek == hx(e['ek']) and dk == hx(e['dk']): ok += 1
             else: bad += 1; print('keygen FAIL', g['parameterSet'], t['tcId'])
     print('keygen ok', ok, 'bad', bad)
+    return bad == 0 and ok > 0
 
-def check_encdec(prompt, expected, limit):
-    P, E = json.load(open(prompt)), json.load(open(expected))
+def check_encdec(d, limit):
+    P = acvp_files.load(d, 'ML-KEM-encapDecap-FIPS203/prompt.json')
+    E = acvp_files.load(d, 'ML-KEM-encapDecap-FIPS203/expectedResults.json')
     exp = {(g['tgId'], t['tcId']): t
            for g in E['testGroups'] for t in g['tests']}
     ok = bad = 0
+    checked = {'encapsulation': 0, 'decapsulation': 0}
     for g in P['testGroups']:
         p = R.PARAMS[g['parameterSet']]
         for t in g['tests'][:limit]:
@@ -39,13 +46,20 @@ def check_encdec(prompt, expected, limit):
                 good = kk == hx(e['k'])
             else:
                 continue
+            checked[g['function']] += 1
             if good: ok += 1
             else:
                 bad += 1
                 print('FAIL', g['function'], g['parameterSet'], t['tcId'])
     print('encdec ok', ok, 'bad', bad)
+    for f, n in checked.items():
+        if n == 0: print('encdec: no', f, 'test case')
+    return bad == 0 and all(checked.values())
 
 if __name__ == '__main__':
     d, limit = sys.argv[1], int(sys.argv[2])
-    check_keygen(d + '/keygen_prompt.json', d + '/keygen_expected.json', limit)
-    check_encdec(d + '/encdec_prompt.json', d + '/encdec_expected.json', limit)
+    results = [check_keygen(d, limit), check_encdec(d, limit)]
+    # Fail on any mismatch, and if keyGen, encapsulation or decapsulation
+    # gave no test case to check.
+    if not all(results):
+        sys.exit('check_acvp.py: FAIL')

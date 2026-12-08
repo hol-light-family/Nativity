@@ -16,7 +16,7 @@ needs "mldsa/arm/clang23_O3_mono_reduced_ram/proofs/poly_uniform_eta_4x_44_spec.
 needs "mldsa/arm/clang23_O3_mono_reduced_ram/proofs/inline_eta4x.ml";;
 
 let EM_EXEC = MLDSA_NATIVE_POLY_UNIFORM_ETA_4X_44_CLANG23_O3_MONO_REDUCED_RAM_EXEC;;
-let EM_B = 0x38d28;;
+let EM_B = 0x38d18;;
 let EM_L = ETA2_PROVE_ALL EM_EXEC EM_B;;
 let EM_P = ETA2_MAIN_PAR;;
 

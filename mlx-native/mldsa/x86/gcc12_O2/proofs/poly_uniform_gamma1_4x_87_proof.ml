@@ -8,9 +8,9 @@
 (* (see poly_uniform_gamma1_4x_87_spec.ml), a straight-line simulation with  *)
 (* the FULL theorems of the callees. As for the x86 code of                  *)
 (* mldsa_poly_uniform_4x, the frame is aligned to 32 bytes (see              *)
-(* utils/mldsa_native_realign.ml); the code copies the seed with 128-bit SSE *)
-(* loads and stores, the stores aligned (MOVAPS), and loads the nonces that  *)
-(* the caller puts on the stack as 32-bit words.                             *)
+(* mldsa/x86/lib/mldsa_native_realign.ml); the code copies the seed with     *)
+(* 128-bit SSE loads and stores, the stores aligned (MOVAPS), and loads the  *)
+(* nonces that the caller puts on the stack as 32-bit words.                 *)
 (* ========================================================================= *)
 
 needs "mldsa/x86/gcc12_O2/proofs/poly_uniform_gamma1_4x_87_spec.ml";;

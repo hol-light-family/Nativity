@@ -8,7 +8,7 @@
 (* mldsa_poly_ntt (mld_poly_ntt in poly.c, which calls mld_poly_ntt_c) from  *)
 (* mldsa-native's portable C implementation compiled by clang 23 with -O3 as *)
 (* a monolithic build with MLD_CONFIG_REDUCE_RAM (see                        *)
-(* mldsa_native/README.md). Clang has unrolled the butterflies of a layer    *)
+(* mldsa/arm/README.md). Clang has unrolled the butterflies of a layer       *)
 (* and fused the loops: the first three layers are 7 loops of 32 or 64       *)
 (* iterations with the zeta in immediates (two butterflies per iteration);   *)
 (* layers 4 to 8 have one loop each, an iteration of which does one block    *)

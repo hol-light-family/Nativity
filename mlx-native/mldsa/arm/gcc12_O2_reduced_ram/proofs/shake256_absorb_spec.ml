@@ -8,7 +8,7 @@
 (* code for mldsa_shake256_absorb (mld_shake256_absorb in fips202.c, with    *)
 (* keccak_absorb inlined) from mldsa-native's portable C implementation      *)
 (* compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see                *)
-(* mldsa_native/README.md), which XORs the message into the state from the   *)
+(* mldsa/arm/README.md), which XORs the message into the state from the      *)
 (* position on, with mldsa_keccakf1600_xor_bytes, permuting it with          *)
 (* mldsa_keccakf1600_permute after each full block of 136 bytes, and stores  *)
 (* the new position. It is verified in the whole image (see libmldsa.ml)     *)

@@ -6,12 +6,12 @@
 (* ========================================================================= *)
 (* Correctness and constant-time/memory safety in one theorem ("FULL") for   *)
 (* the AVX-512VL Keccak-f1600 permutations sha3_keccak_f1600_avx512 and      *)
-(* sha3_keccak4_f1600_avx512, as utils/mlkem_native2_keccak_full.ml has them *)
-(* for the AVX2 ones, for callers that need both facts about the same final  *)
-(* state. Each is the proof of correctness with the events: the loop taken   *)
-(* from the start of an iteration to the end of the branch back, as in the   *)
-(* proof of safety, and an iteration split at its rounds, the events of an   *)
-(* iteration being those of its four rounds.                                 *)
+(* sha3_keccak4_f1600_avx512, as mlkem/x86/asm/proofs/keccak_full_spec.ml    *)
+(* has them for the AVX2 ones, for callers that need both facts about the    *)
+(* same final state. Each is the proof of correctness with the events: the   *)
+(* loop taken from the start of an iteration to the end of the branch back,  *)
+(* as in the proof of safety, and an iteration split at its rounds, the      *)
+(* events of an iteration being those of its four rounds.                    *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;

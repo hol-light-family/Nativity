@@ -2,7 +2,7 @@
 
 # Generate the proofs.mk of a build of mlkem-native or mldsa-native, or of
 # the kernels of a build of the ML-KEM API in assembly, which
-# mlx-native/Makefile includes: the object files of the code in <family>/<isa>/<build>,
+# Makefile includes: the object files of the code in <family>/<isa>/<build>,
 # the proofs, and the dependencies of each proof on the files that it loads
 # with needs or loadt (other than base.ml and what it loads) and on the
 # object files and linked images that they read.

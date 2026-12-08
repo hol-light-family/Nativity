@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The coefficients of SamplePolyCBD_eta(b) of FIPS 203 as integers, which   *)
 (* mlkem_cbd2 and mlkem_cbd3 compute, for the contracts of those functions   *)
-(* and the proofs of the callers (utils/mlkem_native2_noise.ml).             *)
+(* and the proofs of the callers (mlkem/arm/asm/lib/mlkem_native2_noise.ml). *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;

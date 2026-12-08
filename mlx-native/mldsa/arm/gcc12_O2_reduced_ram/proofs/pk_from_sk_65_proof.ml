@@ -13,9 +13,9 @@ needs "mldsa/arm/lib/mldsa_native_top.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Correctness, constant time and memory safety together, by PFS_FULL_TAC of *)
-(* utils/mldsa_native_top.ml, given the parameter set (k = 6, l = 5, eta =   *)
-(* 4, 128 bytes for a packed polynomial of s1 and s2), the sizes of the      *)
-(* keys, the stack (13744 bytes, 8976 of them for the function), the         *)
+(* mldsa/arm/lib/mldsa_native_top.ml, given the parameter set (k = 6, l = 5, *)
+(* eta = 4, 128 bytes for a packed polynomial of s1 and s2), the sizes of    *)
+(* the keys, the stack (13744 bytes, 8976 of them for the function), the     *)
 (* theorems for the callees, and the value of x28 in the loop over the 156   *)
 (* chunks of t0 (the copy of rho on the stack).                              *)
 (* ------------------------------------------------------------------------- *)

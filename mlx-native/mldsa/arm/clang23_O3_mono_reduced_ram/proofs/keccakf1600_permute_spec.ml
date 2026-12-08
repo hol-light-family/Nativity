@@ -7,7 +7,7 @@
 (* Keccak-f1600 permutation. This is the code for mldsa_keccakf1600_permute  *)
 (* from mldsa-native's portable C implementation compiled by clang 23 with   *)
 (* -O3 as one translation unit and MLD_CONFIG_REDUCE_RAM (see                *)
-(* mldsa_native/README.md). Unlike the hand-written kernels, it reads its    *)
+(* mldsa/arm/README.md). Unlike the hand-written kernels, it reads its       *)
 (* own table of round constants from the read-only data rather than taking   *)
 (* it as an argument, and it does two rounds in each iteration of its loop,  *)
 (* keeping 23 lanes in registers and 2 in stack slots at the loop head. The  *)
@@ -59,7 +59,7 @@ let MLDSA_NATIVE_KECCAKF1600_PERMUTE_CLANG23_O3_MONO_REDUCED_RAM_IMAGE_SUBROUTIN
 (* The same for the state as a 1600-bit word, read by wbytes, with the       *)
 (* permutation keccak_f1600 of                                               *)
 (* spec/fips202/properties/fips202_properties.ml (see                        *)
-(* utils/keccak_f1600.ml), and tactics for callers, which carry the state    *)
+(* lib/arm/keccak_f1600.ml), and tactics for callers, which carry the state  *)
 (* between calls as 200 bytes.                                               *)
 (* ------------------------------------------------------------------------- *)
 

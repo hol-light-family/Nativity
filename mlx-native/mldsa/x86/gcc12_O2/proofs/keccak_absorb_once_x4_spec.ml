@@ -7,7 +7,7 @@
 (* Absorbing four messages of the same length into four Keccak states, with  *)
 (* the padding: the statement. This is the code for the static function      *)
 (* mld_keccak_absorb_once_x4 from mldsa-native's portable C implementation   *)
-(* compiled by gcc 12 with -O2 (see mldsa_native/README.md), where the       *)
+(* compiled by gcc 12 with -O2 (see mldsa/x86/README.md), where the          *)
 (* compiler has made the first byte 0x1F of the padding a constant. It works *)
 (* as absorbing on one state does, using mldsa_keccakf1600x4_xor_bytes and   *)
 (* mldsa_keccakf1600x4_permute, except that the states are not zeroed first: *)

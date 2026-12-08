@@ -7,7 +7,7 @@
 (* Signing a message (pure ML-DSA, randomized): the statement. This is the   *)
 (* code for mldsa65_signature (mld_sign_signature in sign.c, an external API *)
 (* function) from mldsa-native's portable C implementation compiled by gcc   *)
-(* 12 with -O2 (see mldsa_native/README.md), which builds the prefix 0 ||    *)
+(* 12 with -O2 (see mldsa/arm/README.md), which builds the prefix 0 ||       *)
 (* ctxlen || ctx of pure ML-DSA with                                         *)
 (* mldsa65_prepare_domain_separation_prefix, returning -9                    *)
 (* (MLD_ERR_INVALID_ARG) if ctxlen > 255, gets the 32 bytes of rnd with      *)

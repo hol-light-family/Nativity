@@ -7,7 +7,7 @@
 (* Packing polynomial i of z into a signature: the statement. This is the    *)
 (* code for mldsa44_pack_sig_z (mld_pack_sig_z in packing.c) from            *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -O2 and  *)
-(* MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), a tail call of        *)
+(* MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md), a tail call of           *)
 (* mldsa44_polyz_pack at offset 32 + 576 * i of the signature. It is         *)
 (* verified in the whole image (see libmldsa.ml), using the theorems for     *)
 (* mldsa44_polyz_pack, and shown to be constant time and memory safe.        *)

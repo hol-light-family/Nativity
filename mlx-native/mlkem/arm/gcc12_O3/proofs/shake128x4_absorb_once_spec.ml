@@ -7,7 +7,7 @@
 (* Absorbing four messages of the same length into four SHAKE128 states.     *)
 (* This is the code for mlkem_shake128x4_absorb_once from mlkem-native's     *)
 (* portable C implementation compiled by gcc 12 with -O3 (see                *)
-(* mlkem_native/README.md), which zeroes the 800 bytes of the context with   *)
+(* mlkem/arm/README.md), which zeroes the 800 bytes of the context with      *)
 (* memset from the C library, called through the PLT of the image, and then  *)
 (* absorbs the messages into the four states. At -O2 it calls                *)
 (* mlk_keccak_absorb_once_x4 for that, but at -O3 gcc has inlined that code, *)
@@ -18,9 +18,9 @@
 (* on its stack, which gcc protects with a stack guard. It is verified in    *)
 (* the whole image (see libmlkem.ml), using the theorems for those two       *)
 (* functions in the image, the lemmas and tactics for mlk_keccak_absorb_once *)
-(* and assuming the contracts for memset in utils/mlkem_native_libc.ml. The  *)
-(* theorems have the statements of the -O2 ones, except that the stack used  *)
-(* is 288 bytes rather than 304.                                             *)
+(* and assuming the contracts for memset in lib/arm/mlkem_native_libc.ml.    *)
+(* The theorems have the statements of the -O2 ones, except that the stack   *)
+(* used is 288 bytes rather than 304.                                        *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;

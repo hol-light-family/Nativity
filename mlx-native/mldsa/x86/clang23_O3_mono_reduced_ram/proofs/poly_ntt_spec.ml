@@ -8,7 +8,7 @@
 (* mldsa_poly_ntt (mld_poly_ntt in poly.c, which calls mld_poly_ntt_c) from  *)
 (* mldsa-native's portable C implementation compiled by clang 23 with -O3 as *)
 (* one translation unit with MLD_CONFIG_REDUCE_RAM (see                      *)
-(* mldsa_native/README.md). clang has unrolled the loops over the 8 layers:  *)
+(* mldsa/x86/README.md). clang has unrolled the loops over the 8 layers:     *)
 (* layers 1 to 3 are SSE loops that process 4 coefficients per instruction,  *)
 (* with the zetas in constants (mldsa_poly_ntt_consts, 256 bytes of read-    *)
 (* only data), and layers 4 to 8 are loops over the blocks of the layer in   *)

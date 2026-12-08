@@ -10,7 +10,7 @@
 //   mlkem768_check_sk_avx512
 //
 // and the internal mlkem768_pke_encrypt_avx512 and
-// mlkem768_pke_decrypt_avx512: the template of ../asm
+// mlkem768_pke_decrypt_avx512: the template of mlkem/x86/asm
 // (mlkem_kem_template.S) assembled with MLKEM_NATIVE2_AVX512 defined, the
 // same functions with the same contracts as those without the suffix, but
 // calling the AVX-512 versions of the middle layer, for processors with

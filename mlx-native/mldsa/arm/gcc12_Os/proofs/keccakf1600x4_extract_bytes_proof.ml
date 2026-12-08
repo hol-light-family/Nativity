@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The proof for mldsa_keccakf1600x4_extract_bytes (see keccakf1600x4_extract_bytes_spec.ml). *)
 (* The proof is that of the same code in the gcc12_Os image of               *)
-(* mlkem-native (proofs/mlkem_native/gcc12_Os), with the names changed.      *)
+(* mlkem-native (mlkem/arm/gcc12_Os), with the names changed.                *)
 (* ========================================================================= *)
 
 needs "mldsa/arm/gcc12_Os/proofs/keccakf1600x4_extract_bytes_spec.ml";;

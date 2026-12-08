@@ -12,9 +12,9 @@ needs "mldsa/arm/lib/mldsa_native_hints.ml";;
 needs "mldsa/arm/lib/mldsa_native_full.ml";;
 
 (* ------------------------------------------------------------------------- *)
-(* The proof of GLUE_PSH_FULL_TAC of utils/mldsa_native_hints.ml, for the    *)
-(* code at -Os: the registers of the loops differ, and the call of the       *)
-(* unpacking of w1 comes from the head of the loop over the polynomials,     *)
+(* The proof of GLUE_PSH_FULL_TAC of mldsa/arm/lib/mldsa_native_hints.ml,    *)
+(* for the code at -Os: the registers of the loops differ, and the call of   *)
+(* the unpacking of w1 comes from the head of the loop over the polynomials, *)
 (* with its argument computed from the counter. The code zeroes the hints    *)
 (* with stores, as at -O2.                                                   *)
 (* ------------------------------------------------------------------------- *)

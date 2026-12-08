@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Tools for the proofs about an image of x86 functions that call one        *)
 (* another, as for the AArch64 mlkem_native2 (see                            *)
-(* arm/proofs/mlkem_native2_image.ml): the symbols of a linked ELF file as   *)
+(* mlkem/arm/asm/layout.ml): the symbols of a linked ELF file as             *)
 (* layout names, decoding theorems for given ranges of the image, data in    *)
 (* the image, a driver that simulates code whose control flow is fixed by    *)
 (* its parameters, with hooks at given offsets, calls by the theorems of     *)

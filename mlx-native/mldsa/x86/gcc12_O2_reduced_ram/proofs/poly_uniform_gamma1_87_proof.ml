@@ -7,8 +7,8 @@
 (* Uniform sampling of one polynomial of y for ML-DSA-87: the proof (see     *)
 (* poly_uniform_gamma1_87_spec.ml), a straight-line simulation with the FULL *)
 (* theorems of the callees. As for the x86 code of mldsa_poly_uniform, the   *)
-(* frame is aligned to 32 bytes (see utils/mldsa_native_realign.ml); the     *)
-(* code copies the seed with 128-bit SSE loads and stores, the stores        *)
+(* frame is aligned to 32 bytes (see mldsa/x86/lib/mldsa_native_realign.ml); *)
+(* the code copies the seed with 128-bit SSE loads and stores, the stores    *)
 (* aligned (MOVAPS).                                                         *)
 (* ========================================================================= *)
 

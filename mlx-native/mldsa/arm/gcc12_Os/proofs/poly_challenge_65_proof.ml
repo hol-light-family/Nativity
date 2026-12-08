@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The challenge polynomial (SampleInBall): the proof (see                   *)
 (* poly_challenge_65_spec.ml), with the tools of                             *)
-(* utils/mldsa_native_challenge.ml.                                          *)
+(* mldsa/arm/lib/mldsa_native_challenge.ml.                                  *)
 (* ========================================================================= *)
 
 needs "mldsa/arm/gcc12_Os/proofs/poly_challenge_65_spec.ml";;

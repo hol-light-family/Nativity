@@ -8,7 +8,7 @@
 (* for mldsa44_verify_extmu (mld_sign_verify_extmu in sign.c, an external    *)
 (* API function) from mldsa-native's portable C implementation compiled by   *)
 (* clang 23 with -O3 as one translation unit with MLD_CONFIG_REDUCE_RAM (see *)
-(* mldsa_native/README.md), which verifies with the given mu by a tail call  *)
+(* mldsa/arm/README.md), which verifies with the given mu by a tail call     *)
 (* of mldsa44_verify_internal. It is verified in the whole image (see        *)
 (* libmldsa.ml), using the theorems for the callees and the contracts        *)
 (* memset_ret_full_contract and memcpy_full_contract of the C library        *)

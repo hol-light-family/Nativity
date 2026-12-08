@@ -7,7 +7,7 @@
 (* The key generation of ML-KEM-768 (FIPS 203 Algorithm 16, which is         *)
 (* Algorithm 19 with its random seeds as arguments). This is the code for    *)
 (* mlkem768_keypair_derand from mlkem-native's portable C implementation     *)
-(* compiled by gcc 12 with -Os (see mlkem_native/README.md). It generates    *)
+(* compiled by gcc 12 with -Os (see mlkem/arm/README.md). It generates       *)
 (* the K-PKE keys from the first 32 bytes d of its argument coins with       *)
 (* mlkem768_indcpa_keypair_derand, and writes the decapsulation key as the   *)
 (* K-PKE decryption key followed by the encapsulation key, copied with       *)

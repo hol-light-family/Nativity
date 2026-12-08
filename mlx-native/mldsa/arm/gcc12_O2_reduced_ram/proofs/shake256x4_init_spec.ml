@@ -7,7 +7,7 @@
 (* Initialization of a context of four SHAKE256 states. This is the code for *)
 (* mldsa_shake256x4_init from mldsa-native's portable C implementation       *)
 (* compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see                *)
-(* mldsa_native/README.md), which does nothing, since the states are set by  *)
+(* mldsa/arm/README.md), which does nothing, since the states are set by     *)
 (* mldsa_shake256x4_absorb_once. It is verified in the whole image (see      *)
 (* libmldsa.ml). It is also shown to be constant time and memory safe.       *)
 (* ========================================================================= *)

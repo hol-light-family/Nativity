@@ -29,8 +29,13 @@ of ML-DSA in `spec/`:
    `MLDSA_NTT_INV_UNIQUE`, and the rejection samplers through the accepted
    candidates.
  - `mldsa_kat.ml`: known-answer tests on NIST ACVP vectors.
- - `vectors/*.ml`: the ACVP vectors used, as HOL terms.
+ - `vectors/*.ml`: the ACVP vectors used, as HOL terms. They are NIST's
+   data, under the license that ACVP-Server's README states for its
+   content, the NIST Software License (SPDX identifier `NIST-Software`).
+   Each file names its source and repeats the license notice.
  - `make_vectors.py`: generates `vectors/` from the ACVP JSON files.
+ - `acvp_files.py`: the ACVP-Server tag and the SHA-256 of the ACVP JSON
+   files that the Python scripts read.
 
 ## Running the HOL theory
 
@@ -55,7 +60,8 @@ mldsa_kat "keygen44";;
 
 `mldsa_kat id` returns a theorem such as
 `|- mldsa_keygen_internal mldsa44 xi = (pk,sk)` with explicit byte lists
-and prints whether the result matches the expected value. The tests are
+and prints whether the result matches the expected value (`PASS` or
+`FAIL`); if it does not, `mldsa_kat` fails. The tests are
 named in `mldsa_kat_ids`: `keygenN`, `signN`, `verifyN_valid` and
 `verifyN_reject` for N = 44, 65 and 87. The signing tests evaluate
 `mldsa_sign_internal` (deterministic, with the formatted message M' and
@@ -66,26 +72,46 @@ to be rejected; the verification tests evaluate `mldsa_verify_internal` to
 Loading `mldsa_kat.ml` (with `mldsa_eval.ml` and the files of
 `spec/fips202/tests` and `spec/fips203/tests` that it uses) takes under a
 minute on top of `spec/fips204/properties/fips204_properties.ml`. Each test
-takes from about 3 to 40 minutes of CPU time and all 12 about 2.3 hours
-(see Results). `mldsa_kat_all()` runs them all in one session, but the
-tests are independent and can be run in parallel HOL sessions. The vectors
-are made by
+takes from under a minute to about 12 minutes of CPU time and all 12
+about 41 minutes (see Results). `mldsa_kat_all()` runs them all in one
+session, also after one has failed, and then fails, naming the failed
+tests, if any did; but the tests are independent and can be run in
+parallel HOL sessions. The vectors are made by
 
 ```
 python3 -B spec/fips204/tests/make_vectors.py ACVPDIR spec/fips204/tests/vectors
 ```
 
 with `ACVPDIR` as for the Python checks below. The test cases used are noted
-at the top of each file in `vectors/`.
+at the top of each file in `vectors/`. `make_vectors.py` picks them by the
+rules stated at its top: for each parameter set the first keyGen test
+case; among the deterministic signing test cases of the internal
+interface whose signing has an attempt rejected by the bound on z and one
+rejected by the low bits of r, the first with the fewest attempts; the
+first accepted verification test case of the internal interface; and the
+first rejected one that only the final comparison of the challenge hashes
+rejects. It checks the expected results of these test cases with
+`ref_mldsa.py`, and fails without writing anything unless the files give
+exactly one test case for each test.
 
 ## Running the Python checks
 
-These need the directories `ML-DSA-keyGen-FIPS204`, `ML-DSA-sigGen-FIPS204`
-and `ML-DSA-sigVer-FIPS204` from `gen-val/json-files` in
-https://github.com/usnistgov/ACVP-Server, each with its `prompt.json` and
-`expectedResults.json`, in a directory `ACVPDIR`:
+These need the files `prompt.json` and `expectedResults.json` of
+`ML-DSA-keyGen-FIPS204`, `ML-DSA-sigGen-FIPS204` and
+`ML-DSA-sigVer-FIPS204` in `gen-val/json-files` of
+https://github.com/usnistgov/ACVP-Server at the release tag v1.1.0.43, in
+a directory `ACVPDIR` laid out like `gen-val/json-files`
+(`ACVPDIR/ML-DSA-keyGen-FIPS204/prompt.json` and so on). `acvp_files.py`
+names the tag and the SHA-256 of each file, and the scripts fail unless
+the files have them. To fetch the files and run the checks:
 
 ```
+for d in ML-DSA-keyGen-FIPS204 ML-DSA-sigGen-FIPS204 ML-DSA-sigVer-FIPS204; do
+  for f in prompt expectedResults; do
+    curl -sSfL --create-dirs -o ACVPDIR/$d/$f.json \
+      https://raw.githubusercontent.com/usnistgov/ACVP-Server/v1.1.0.43/gen-val/json-files/$d/$f.json
+  done
+done
 python3 -B spec/fips204/tests/check_acvp.py ACVPDIR
 ```
 
@@ -94,26 +120,28 @@ test group.
 
 ## Results
 
-`check_acvp.py` passes all 615 ACVP test cases (75 keyGen, 360 sigGen and
-180 sigVer) of the files of the ACVP-Server master branch as of 2026-11-09.
+`check_acvp.py` passes all 615 test cases of these files (75 keyGen, 360
+sigGen and 180 sigVer).
 
-All 12 HOL tests pass. These are their CPU times, in four fresh sessions
-running at once on a shared machine with 16 virtual CPUs, each having
-loaded `spec/fips204/tests/mldsa_kat.ml` (434 s) and then run some of the
-tests one after another, so they are only a rough guide:
+All 12 HOL tests pass. These are their CPU times as `mldsa_kat` prints
+them, with the four tests of each parameter set run one after another in
+one native binary built by `tools/build-proof.sh` (with `HOL_PAR=1`), on
+a 64-core AArch64 machine shared with other proofs:
 
 | Test          | ML-DSA-44 | ML-DSA-65 | ML-DSA-87 |
 |---------------|----------:|----------:|----------:|
-| keygen        |     175 s |     305 s |     511 s |
-| sign          |    1029 s |    1261 s |    2294 s |
-| verify_valid  |     290 s |     460 s |     809 s |
-| verify_reject |     277 s |     234 s |     799 s |
+| keygen        |      43 s |      74 s |     127 s |
+| sign          |     265 s |     390 s |     742 s |
+| verify_valid  |      76 s |     117 s |     215 s |
+| verify_reject |      74 s |     113 s |     247 s |
 
-The signing tests make 3 (ML-DSA-44) and 2 (ML-DSA-65, ML-DSA-87) signing
-attempts. The accepted one takes most of the time, since all of its
-coefficient checks and hints are evaluated, whereas a rejected attempt
+The signing tests make 3 (ML-DSA-44, ML-DSA-65) and 4 (ML-DSA-87) signing
+attempts, of which at least one is rejected by the bound on z and one by
+the low bits of r. The accepted one takes most of the time, since all of
+its coefficient checks and hints are evaluated, whereas a rejected attempt
 stops at the first coefficient that fails a check. The rejected signatures
-of the verification tests have a modified message (ML-DSA-44) or a
-modified z (ML-DSA-87), both rejected only by the final comparison of the
-challenge hashes, and a modified hint (ML-DSA-65), rejected by the hint
-unpacking, so that this test is faster.
+of the verification tests have a modified z (ML-DSA-44, ML-DSA-87) or a
+modified message (ML-DSA-65), according to `internalProjection.json` of
+the same tag; z stays within the bound, so that all three are rejected
+only by the final comparison of the challenge hashes, after every step of
+verification has been evaluated.

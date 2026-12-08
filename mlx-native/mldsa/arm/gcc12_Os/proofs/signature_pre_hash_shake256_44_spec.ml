@@ -8,7 +8,7 @@
 (* This is the code for mldsa44_signature_pre_hash_shake256                  *)
 (* (mld_sign_signature_pre_hash_shake256 in sign.c, an external API          *)
 (* function) from mldsa-native's portable C implementation compiled by gcc   *)
-(* 12 with -Os (see mldsa_native/README.md), which hashes the message to 64  *)
+(* 12 with -Os (see mldsa/arm/README.md), which hashes the message to 64     *)
 (* bytes with mldsa_shake256 and signs that pre-hash with                    *)
 (* mldsa44_signature_pre_hash_internal and hashalg MLD_PREHASH_SHAKE_256     *)
 (* (12), and then zeroes the pre-hash with mld_zeroize (a call of memset).   *)
@@ -239,11 +239,6 @@ let MLDSA_NATIVE_SIGNATURE_PRE_HASH_SHAKE256_44_GCC12_OS_IMAGE_SUBROUTINE_FULL_S
                          ea,el; word 0,0;
                          word(pc + rodata_mld_KeccakF_RoundConstants),192;
                          word(pc + rodata_mld_zetas),1024;
-                         word(pc + mldsa_poly_invntt_tomont_consts),48;
-                         word(pc +
-                          mldsa44_polyvecl_pointwise_acc_montgomery_const1),16;
-                         word(pc +
-                          mldsa44_polyvecl_pointwise_acc_montgomery_const2),16;
                          word(pc +
                           mldsa44_prepare_domain_separation_prefix_jump_table),
                          12;
@@ -327,11 +322,6 @@ let MLDSA_NATIVE_SIGNATURE_PRE_HASH_SHAKE256_44_GCC12_OS_IMAGE_SUBROUTINE_SAFE_S
                          ea,el; word 0,0;
                          word(pc + rodata_mld_KeccakF_RoundConstants),192;
                          word(pc + rodata_mld_zetas),1024;
-                         word(pc + mldsa_poly_invntt_tomont_consts),48;
-                         word(pc +
-                          mldsa44_polyvecl_pointwise_acc_montgomery_const1),16;
-                         word(pc +
-                          mldsa44_polyvecl_pointwise_acc_montgomery_const2),16;
                          word(pc +
                           mldsa44_prepare_domain_separation_prefix_jump_table),
                          12;

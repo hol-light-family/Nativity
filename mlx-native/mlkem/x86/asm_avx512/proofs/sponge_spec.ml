@@ -13,7 +13,7 @@
 (* constants as bytes; and the XOR of the blocks of the message and of the   *)
 (* padding into the state, lane by lane or byte by byte, with the padded     *)
 (* message as a number for keccak_absorb. A copy of                          *)
-(* utils/mlkem_native2_sponge.ml for the AVX2 version, with                  *)
+(* mlkem/x86/asm/proofs/sponge_spec.ml for the AVX2 version, with            *)
 (* sha3_keccak_f1600_avx512 in place of sha3_keccak_f1600_alt2.              *)
 (* ========================================================================= *)
 

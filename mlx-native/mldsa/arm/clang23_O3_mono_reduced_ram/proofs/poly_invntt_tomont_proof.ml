@@ -184,7 +184,7 @@ let INV_INPUTS =
 (*** The instructions before loop k (from the exit of the previous loop), and the position of an adrp among them, with its constant ***)
 
 let INV_PRE = [15; 6; 7; 6; 6; 8; 7; 7; 7; 7; 7; 6; 6];;
-let INV_ADRP = [12,247592; 0,0; 2,247844; 1,247716; 2,247652; 0,0; 0,0; 0,0; 0,0; 0,0; 0,0; 0,0; 0,0];;
+let INV_ADRP = [12,247576; 0,0; 2,247828; 1,247700; 2,247636; 0,0; 0,0; 0,0; 0,0; 0,0; 0,0; 0,0; 0,0];;
 let INV_EPI = 27;;
 
 let INV_FULL_TAC =
@@ -232,7 +232,7 @@ let INV_FULL_TAC =
      if k > 13 then
        ARM_STEPS_TAC INV_EXEC ((t+1) -- (t+INV_EPI)) THEN
        ENSURES_FINAL_STATE_TAC THEN ASM_REWRITE_TAC[mld_poly_invntt_tomont] THEN
-       RULE_ASSUM_TAC(REWRITE_RULE[SPECL [`pc:num`; `247592`] WORD_ADD]) THEN
+       RULE_ASSUM_TAC(REWRITE_RULE[SPECL [`pc:num`; `247576`] WORD_ADD]) THEN
        INV_EVENTS_TAC
      else
        steps_before k t THEN

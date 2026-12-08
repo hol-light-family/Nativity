@@ -7,7 +7,7 @@
 (* Sampling of a polynomial from the centered binomial distribution with     *)
 (* eta = 2. This is the code for mlkem_poly_cbd2 from mlkem-native's         *)
 (* portable C implementation compiled by gcc 12 with -O2 as one              *)
-(* translation unit (see mlkem_native/README.md), which the compiler has     *)
+(* translation unit (see mlkem/arm/README.md), which the compiler has        *)
 (* partly vectorized and which is the same as in the separate -O2 build      *)
 (* except for a NOP before the loop and different offsets of its             *)
 (* constants. It is verified in the whole image (see libmlkem.ml), with      *)

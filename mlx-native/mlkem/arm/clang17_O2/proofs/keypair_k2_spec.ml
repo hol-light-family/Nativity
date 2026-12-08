@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The key generation of ML-KEM-512 (FIPS 203 Algorithm 19). This is the   *)
 (* code for mlkem512_keypair from mlkem-native's portable C implementation *)
-(* compiled by clang 17 with -O2 (see mlkem_native/README.md). It gets 64  *)
+(* compiled by clang 17 with -O2 (see mlkem/arm/README.md). It gets 64     *)
 (* random bytes with randombytes into a buffer on the stack, and returns   *)
 (* -3 if that fails, and otherwise generates the keys from them as         *)
 (* mlkem512_keypair_derand does: the compiler has inlined that function,   *)

@@ -6,11 +6,11 @@
 (* ========================================================================= *)
 (* Zeroing a context of four SHAKE128 states. This is the code for           *)
 (* mlkem_shake128x4_release from mlkem-native's portable C implementation    *)
-(* compiled by gcc 12 with -O3 (see mlkem_native/README.md), which zeroes    *)
+(* compiled by gcc 12 with -O3 (see mlkem/arm/README.md), which zeroes       *)
 (* the 800 bytes of the context with memset from the C library, called       *)
 (* through the PLT of the image. It is verified in the whole image (see      *)
 (* libmlkem.ml), assuming the contracts for memset in                        *)
-(* utils/mlkem_native_libc.ml.                                               *)
+(* lib/arm/mlkem_native_libc.ml.                                             *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;

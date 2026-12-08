@@ -7,7 +7,7 @@
 (* Computation of the multiplication cache for a vector of 4 polynomials.    *)
 (* This is the code for mlkem1024_polyvec_mulcache_compute from mlkem-       *)
 (* native's portable C implementation compiled by gcc 12 with -Os (see       *)
-(* mlkem_native/README.md), which calls mlkem_poly_mulcache_compute for each *)
+(* mlkem/arm/README.md), which calls mlkem_poly_mulcache_compute for each    *)
 (* of the polynomials, in a loop. It is verified in the whole image (see     *)
 (* libmlkem.ml), using the theorems for                                      *)
 (* mlkem_poly_mulcache_compute in the image.                                 *)

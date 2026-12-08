@@ -7,7 +7,7 @@
 (* Unpacking of a polynomial with 6 bits per coefficient: the statement.     *)
 (* This is the code for mldsa_polyw1_unpack_88 (mld_polyw1_unpack_88 in      *)
 (* poly.c, for ML-DSA-44) from mldsa-native's portable C implementation      *)
-(* compiled by gcc 12 with -Os (see mldsa_native/README.md), which reads 3   *)
+(* compiled by gcc 12 with -Os (see mldsa/arm/README.md), which reads 3      *)
 (* bytes for each 4 coefficients. It is verified in the whole image (see     *)
 (* libmldsa.ml) against mld_polyw1_unpack_88 of                              *)
 (* mldsa/model/mldsa_native_packing.ml. It is also shown to be constant time *)

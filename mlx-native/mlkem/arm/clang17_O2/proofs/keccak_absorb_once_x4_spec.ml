@@ -7,7 +7,7 @@
 (* Absorbing four messages of the same length into four Keccak states, with  *)
 (* the padding. This is the code for the static function                     *)
 (* mlk_keccak_absorb_once_x4 from mlkem-native's portable C implementation   *)
-(* compiled by clang 17 with -O2 (see mlkem_native/README.md), with the      *)
+(* compiled by clang 17 with -O2 (see mlkem/arm/README.md), with the         *)
 (* first byte 0x1F of the padding as a constant. It works as                 *)
 (* mlk_keccak_absorb_once does on one state, with the same control flow in  *)
 (* clang, using mlkem_keccakf1600x4_xor_bytes and                            *)

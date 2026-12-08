@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Zeroing a context of four SHAKE256 states. This is the code for           *)
 (* mldsa_shake256x4_release from mldsa-native's portable C implementation    *)
-(* compiled by gcc 12 with -O2 (see mldsa_native/README.md), which zeroes    *)
+(* compiled by gcc 12 with -O2 (see mldsa/x86/README.md), which zeroes       *)
 (* the 800 bytes of the context. Unlike the AArch64 code, which calls memset *)
 (* from the C library, it has the memset inlined, with REP STOSQ, so the     *)
 (* direction flag must be clear, as the ABI requires on entry. It is         *)

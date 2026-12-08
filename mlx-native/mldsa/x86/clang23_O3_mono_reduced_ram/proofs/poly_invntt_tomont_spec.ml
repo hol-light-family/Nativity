@@ -9,7 +9,7 @@
 (* (mld_poly_invntt_tomont in poly.c, which calls the _c version) from       *)
 (* mldsa-native's portable C implementation compiled by clang 23 with -O3 as *)
 (* one translation unit with MLD_CONFIG_REDUCE_RAM (see                      *)
-(* mldsa_native/README.md). clang has unrolled the loops over the layers:    *)
+(* mldsa/x86/README.md). clang has unrolled the loops over the layers:       *)
 (* layers 8 to 4 are scalar loops with a block of 2 to 32 coefficients per   *)
 (* iteration, which read the zetas from the table mld_zetas; layers 3 to 1   *)
 (* are SSE loops with the zeta of a block in constants (mldsa_poly_invntt_   *)

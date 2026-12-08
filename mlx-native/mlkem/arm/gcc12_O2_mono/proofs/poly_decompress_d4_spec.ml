@@ -7,7 +7,7 @@
 (* Decompression of a polynomial from 4 bits per coefficient. This is the    *)
 (* code for mlk_poly_decompress_d4_c from mlkem-native's portable C          *)
 (* implementation compiled by gcc 12 with -O2 as one translation unit (see   *)
-(* mlkem_native/README.md), which is the same as mlkem_poly_decompress_d4    *)
+(* mlkem/arm/README.md), which is the same as mlkem_poly_decompress_d4       *)
 (* of the separate -O2 build. It is verified in the whole image (see         *)
 (* libmlkem.ml).                                                             *)
 (* ========================================================================= *)

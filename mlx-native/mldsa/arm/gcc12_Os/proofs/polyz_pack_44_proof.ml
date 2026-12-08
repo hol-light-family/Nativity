@@ -26,10 +26,10 @@ needs "mldsa/arm/lib/mldsa_native_full.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* The end of an iteration, as CHUNK_FULL_FINAL_TAC of                       *)
-(* utils/mldsa_native_pack.ml, for a loop whose last iteration has index 62  *)
-(* and goes back to the head: the test of the code compares the pointer with *)
-(* the end of the output, which it reaches after iteration 63, so the        *)
-(* branch is always taken.                                                   *)
+(* mldsa/arm/lib/mldsa_native_pack.ml, for a loop whose last iteration has   *)
+(* index 62 and goes back to the head: the test of the code compares the     *)
+(* pointer with the end of the output, which it reaches after iteration 63,  *)
+(* so the branch is always taken.                                            *)
 (* ------------------------------------------------------------------------- *)
 
 let CHUNK_FULL_FINAL_NE_TAC fdef (x:term) =

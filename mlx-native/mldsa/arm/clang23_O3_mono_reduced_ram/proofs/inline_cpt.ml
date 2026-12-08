@@ -410,7 +410,8 @@ let CPT_T1_BYTE_TAC =
   APP_BLAST_TAC `x:num->int32`;;
 
 (*** A byte of a value built by word_or, word_and and word_join: pushed down ***)
-(*** to the subwords of the operands (as W1P_EXTRACT_CONV of arm-C)          ***)
+(*** to the subwords of the operands (as W1P_EXTRACT_CONV of                 ***)
+(*** inline_sign_w1pack_tac.ml)                                              ***)
 
 let rec CPT_EXTRACT_CONV tm =
   let isop name t = try fst(dest_const(fst(strip_comb t))) = name

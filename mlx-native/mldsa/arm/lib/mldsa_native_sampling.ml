@@ -323,9 +323,11 @@ let SAMPLING_LOOP_EXIT_TAC k ths pc1 =
     let pcv = SAMPLING_REGVAL `PC` g in
     if is_cond pcv then failwith "SAMPLING_LOOP_EXIT_TAC: not decided" else
     let ct = mk_cond(q,pc1,pcv) in
-    SUBGOAL_THEN (mk_eq(pcv,ct)) (fun eth ->
+    SUBGOAL_THEN (mk_conj(mk_eq(pcv,ct),mk_eq(`F`,q))) (fun th ->
+       let eth,fth = CONJ_PAIR th in
        let headconv = RAND_CONV(LAND_CONV(RAND_CONV(RAND_CONV
-                       (GEN_REWRITE_CONV I [eth])))) in
+                       (LAND_CONV(GEN_REWRITE_CONV I [eth]) THENC
+                        RAND_CONV(TRY_CONV(GEN_REWRITE_CONV I [fth])))))) in
        RULE_ASSUM_TAC(fun th ->
          let c = concl th in
          if is_eq c && can (term_match [] `read PC s`) (lhs c)

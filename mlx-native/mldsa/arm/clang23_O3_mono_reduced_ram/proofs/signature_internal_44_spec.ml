@@ -9,7 +9,7 @@
 (* mld_attempt_signature_generation and mld_compute_pack_z inlined) from     *)
 (* mldsa-native's portable C implementation compiled by clang 23 with -O3    *)
 (* and MLD_CONFIG_REDUCE_RAM, as one monolithic image (see                   *)
-(* mldsa_native/README.md). Clang has inlined most of the callees (the       *)
+(* mldsa/arm/README.md). Clang has inlined most of the callees (the          *)
 (* unpacking of the secret key, the SHAKE256 sponge with calls to            *)
 (* keccakf1600_permute, the sampling loops around mld_poly_uniform, the      *)
 (* products with the matrix, the rounding and hint functions, the norm       *)
@@ -42,7 +42,7 @@ needs "mldsa/arm/lib/mldsa_native_libc.ml";;
 needs "mldsa/model/mldsa_native_sign.ml";;
 needs "mldsa/arm/clang23_O3_mono_reduced_ram/libmldsa.ml";;
 
-(*** The code is in layout.ml (see mldsa_native/README.md for the binary). ***)
+(*** The code is in layout.ml (see mldsa/arm/README.md for the binary).    ***)
 
 let MLDSA_NATIVE_SIGNATURE_INTERNAL_44_CLANG23_O3_MONO_REDUCED_RAM_EXEC =
   ARM_MK_EXEC_RANGES_RULE mldsa_native_libmldsa_clang23_O3_mono_reduced_ram_mc

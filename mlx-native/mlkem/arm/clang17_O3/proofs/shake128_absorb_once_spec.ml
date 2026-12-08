@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Absorbing a whole message into a SHAKE128 state. This is the code for     *)
 (* mlkem_shake128_absorb_once from mlkem-native's portable C implementation  *)
-(* compiled by clang 17 with -O3 (see mlkem_native/README.md), which calls   *)
+(* compiled by clang 17 with -O3 (see mlkem/arm/README.md), which calls      *)
 (* mlk_keccak_absorb_once with the rate 168 of SHAKE128 and the first byte   *)
 (* 0x1F of its padding, as a tail call. As mlk_keccak_absorb_once has a      *)
 (* stack guard, whose address it reads from the GOT, the specifications have *)

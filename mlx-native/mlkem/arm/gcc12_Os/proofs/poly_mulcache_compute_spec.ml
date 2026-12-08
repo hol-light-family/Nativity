@@ -7,7 +7,7 @@
 (* Precomputation of the mulcache for polynomial multiplication.             *)
 (* This is the code for mlkem_poly_mulcache_compute from mlkem-native's      *)
 (* portable C implementation compiled by gcc 12 with -Os (see               *)
-(* mlkem_native/README.md). It is the scalar loop over the 64 pairs of       *)
+(* mlkem/arm/README.md). It is the scalar loop over the 64 pairs of          *)
 (* outputs that -O2 produces, reading the zetas from the table mlk_zetas in  *)
 (* the read-only data, but it steps the pointers to the input and the        *)
 (* output before the loads and stores, with negative offsets. It is verified *)
@@ -63,7 +63,8 @@ let MLKEM_NATIVE_POLY_MULCACHE_COMPUTE_GCC12_OS_ZETAS_IN_IMAGE =
   MLKEM_NATIVE_IMAGE_DATA_RULE mlk_zetas_data (layout "rodata_mlk_zetas");;
 
 (* ------------------------------------------------------------------------- *)
-(* Properties of the zetas (see utils/mlkem_native.ml for the table).        *)
+(* Properties of the zetas (see mlkem/arm/lib/mlkem_native.ml for the        *)
+(* table).                                                                   *)
 (* ------------------------------------------------------------------------- *)
 
 (*** The zetas used for the mulcache are those in the second half ***)

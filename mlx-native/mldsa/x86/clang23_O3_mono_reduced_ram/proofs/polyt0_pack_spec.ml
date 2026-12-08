@@ -8,7 +8,7 @@
 (* statement. This is the code for mldsa_polyt0_pack                         *)
 (* (mld_polyt0_pack in poly.c) from mldsa-native's portable C implementation *)
 (* compiled by clang 23 with -O3 and MLD_CONFIG_REDUCE_RAM (see              *)
-(* mldsa_native/README.md), which handles 8 coefficients in each iteration   *)
+(* mldsa/x86/README.md), which handles 8 coefficients in each iteration      *)
 (* and writes their 13 bytes with 13 single-byte stores. It is verified in   *)
 (* the whole image (see libmldsa.ml) against mld_polyt0_pack of              *)
 (* mldsa/model/mldsa_native_packing.ml, byte by byte. It is also shown to be *)

@@ -223,8 +223,8 @@ let INLINE_ETA4_PROVE exec tm vars chunks ldofs ldpofs nsteps =
 (* of the call (w0) at sp + 20.                                              *)
 (* ------------------------------------------------------------------------- *)
 
-let ETA4_65_STARTS = [0x20f34; 0x21258; 0x21574; 0x218a0; 0x21bcc; 0x21ef8];;
-let ETA4_65_ENDS   = [0x21220; 0x2153c; 0x21868; 0x21b94; 0x21ec0; 0x221ec];;
+let ETA4_65_STARTS = [0x20f24; 0x21248; 0x21564; 0x21890; 0x21bbc; 0x21ee8];;
+let ETA4_65_ENDS   = [0x21210; 0x2152c; 0x21858; 0x21b84; 0x21eb0; 0x221dc];;
 let ETA4_65_ACCS   = ["X26"; "X28"; "X22"; "X21"; "X27"; "X23"];;
 
 let ETA4_65_VARS k = if k = 0 then " (x0:int64)" else "";;
@@ -259,7 +259,7 @@ let INLINE_ETA4_65 k =
 (* ------------------------------------------------------------------------- *)
 
 let INLINE_ETA4_65_S1_TERM =
-  INLINE_ETA4_TERM 0x20060 0x20f30 "X1" 128 3552 5 false ""
+  INLINE_ETA4_TERM 0x20050 0x20f20 "X1" 128 3552 5 false ""
    "read Q19 s = word 20016609818878733144904388672456953615 /\\
     read Q18 s = word 316912650130844326686193876996 /\\"
    "read X1 s = word 5 /\\
@@ -280,7 +280,7 @@ let INLINE_ETA4_65_S1_TERM =
    [(8,8); (24,8); (8672,32); (8768,96)] [(0,128)];;
 
 let INLINE_ETA4_65_S1 () =
-  let st = 0x20060 and en = 0x20f30 in
+  let st = 0x20050 and en = 0x20f20 in
   INLINE_ETA4_PROVE (INLINE_LOOP_EXEC (string_of_int st) (string_of_int en))
    INLINE_ETA4_65_S1_TERM "" [0;7]
    (map (fun m -> 128 + 16 * m) (0--39))

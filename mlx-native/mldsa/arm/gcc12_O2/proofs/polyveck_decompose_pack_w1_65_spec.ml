@@ -8,7 +8,7 @@
 (* parts: the statement. This is the code for                                *)
 (* mldsa65_polyveck_decompose_pack_w1 (mld_polyveck_decompose_pack_w1 in     *)
 (* polyvec.c) from mldsa-native's portable C implementation compiled by gcc  *)
-(* 12 with -O2 (see mldsa_native/README.md), which, for each polynomial in a *)
+(* 12 with -O2 (see mldsa/arm/README.md), which, for each polynomial in a    *)
 (* loop, decomposes it with mldsa65_poly_decompose, the low part in place    *)
 (* and the high part in the scratch polynomial, and packs the high part with *)
 (* mldsa_polyw1_pack_32. It is verified in the whole image (see libmldsa.ml) *)

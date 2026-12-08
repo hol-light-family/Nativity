@@ -132,17 +132,24 @@ mlkem/arm/clang17_O3/fips203.native: \
   mlkem/arm/clang17_O3/proofs/enc_derand_k2_spec.ml \
   mlkem/arm/clang17_O3/proofs/enc_k2_spec.ml \
   mlkem/arm/clang17_O3/proofs/dec_k2_spec.ml \
+  mlkem/arm/clang17_O3/proofs/check_pk_k2_spec.ml \
+  mlkem/arm/clang17_O3/proofs/check_sk_k2_spec.ml \
   mlkem/arm/clang17_O3/proofs/keypair_derand_k3_spec.ml \
   mlkem/arm/clang17_O3/proofs/keypair_k3_spec.ml \
   mlkem/arm/clang17_O3/proofs/enc_derand_k3_spec.ml \
   mlkem/arm/clang17_O3/proofs/enc_k3_spec.ml \
   mlkem/arm/clang17_O3/proofs/dec_k3_spec.ml \
+  mlkem/arm/clang17_O3/proofs/check_pk_k3_spec.ml \
+  mlkem/arm/clang17_O3/proofs/check_sk_k3_spec.ml \
   mlkem/arm/clang17_O3/proofs/keypair_derand_k4_spec.ml \
   mlkem/arm/clang17_O3/proofs/keypair_k4_spec.ml \
   mlkem/arm/clang17_O3/proofs/enc_derand_k4_spec.ml \
   mlkem/arm/clang17_O3/proofs/enc_k4_spec.ml \
   mlkem/arm/clang17_O3/proofs/dec_k4_spec.ml \
+  mlkem/arm/clang17_O3/proofs/check_pk_k4_spec.ml \
+  mlkem/arm/clang17_O3/proofs/check_sk_k4_spec.ml \
   mlkem/lib/mlkem_native_fips203_terminates.ml \
+  mlkem/lib/mlkem_native_fips203_checks.ml \
   lib/relative.ml \
   mlkem/arm/clang17_O3/proofs/indcpa_keypair_derand_k2_spec.ml \
   mlkem/arm/clang17_O3/proofs/sha3_256_spec.ml \
@@ -155,24 +162,20 @@ mlkem/arm/clang17_O3/fips203.native: \
   mlkem/arm/clang17_O3/proofs/polyvec_tobytes_k2_spec.ml \
   mlkem/arm/clang17_O3/proofs/sha3_512_spec.ml \
   mlkem/arm/clang17_O3/proofs/indcpa_enc_k2_spec.ml \
-  mlkem/arm/clang17_O3/proofs/check_sk_k2_spec.ml \
   mlkem/arm/clang17_O3/proofs/indcpa_dec_k2_spec.ml \
   mlkem/arm/clang17_O3/proofs/shake256_spec.ml \
+  mlkem/arm/clang17_O3/libmlkem.ml \
   mlkem/arm/clang17_O3/proofs/indcpa_keypair_derand_k3_spec.ml \
-  mlkem/arm/clang17_O3/proofs/check_pk_k3_spec.ml \
   mlkem/arm/clang17_O3/proofs/polyvec_frombytes_k3_spec.ml \
   mlkem/arm/clang17_O3/proofs/polyvec_reduce_k3_spec.ml \
   mlkem/arm/clang17_O3/proofs/polyvec_tobytes_k3_spec.ml \
   mlkem/arm/clang17_O3/proofs/indcpa_enc_k3_spec.ml \
-  mlkem/arm/clang17_O3/proofs/check_sk_k3_spec.ml \
   mlkem/arm/clang17_O3/proofs/indcpa_dec_k3_spec.ml \
   mlkem/arm/clang17_O3/proofs/indcpa_keypair_derand_k4_spec.ml \
-  mlkem/arm/clang17_O3/proofs/check_pk_k4_spec.ml \
   mlkem/arm/clang17_O3/proofs/polyvec_frombytes_k4_spec.ml \
   mlkem/arm/clang17_O3/proofs/polyvec_reduce_k4_spec.ml \
   mlkem/arm/clang17_O3/proofs/polyvec_tobytes_k4_spec.ml \
   mlkem/arm/clang17_O3/proofs/indcpa_enc_k4_spec.ml \
-  mlkem/arm/clang17_O3/proofs/check_sk_k4_spec.ml \
   mlkem/arm/clang17_O3/proofs/indcpa_dec_k4_spec.ml \
   mlkem/lib/mlkem_native_fips203.ml \
   spec/fips203/properties/terminates.ml \
@@ -188,7 +191,6 @@ mlkem/arm/clang17_O3/fips203.native: \
   mlkem/arm/lib/mlkem_native_indcpa.ml \
   mlkem/arm/clang17_O3/proofs/keccak_absorb_once_spec.ml \
   mlkem/arm/clang17_O3/proofs/keccakf1600_extract_bytes_spec.ml \
-  mlkem/arm/clang17_O3/libmlkem.ml \
   lib/layout.ml \
   mlkem/arm/lib/mlkem_native_fips203.ml \
   mlkem/lib/mlkem_native_kem.ml \
@@ -210,6 +212,7 @@ mlkem/arm/clang17_O3/fips203.native: \
   mlkem/arm/clang17_O3/proofs/poly_decompress_d4_spec.ml \
   mlkem/arm/clang17_O3/proofs/poly_sub_spec.ml \
   mlkem/arm/clang17_O3/proofs/poly_tomsg_spec.ml \
+  mlkem/arm/clang17_O3/layout.ml \
   mlkem/arm/clang17_O3/proofs/poly_rej_uniform_spec.ml \
   mlkem/arm/clang17_O3/proofs/gen_matrix_k3_spec.ml \
   mlkem/arm/clang17_O3/proofs/poly_getnoise_eta1_4x_k3_spec.ml \
@@ -256,7 +259,6 @@ mlkem/arm/clang17_O3/fips203.native: \
   mlkem/arm/clang17_O3/proofs/keccakf1600_permute_spec.ml \
   mlkem/arm/clang17_O3/proofs/keccakf1600_xor_bytes_spec.ml \
   lib/arm/keccak_fips202.ml \
-  mlkem/arm/clang17_O3/layout.ml \
   ../s2n-bignum/common/maychange.ml \
   mlkem/arm/lib/interleave.ml \
   mlkem/arm/clang17_O3/proofs/poly_cbd2_spec.ml \
@@ -560,6 +562,7 @@ mlkem/arm/clang17_O3/link.native: \
   lib/mlkem_native_libc_full.ml \
   mlkem/arm/lib/mlkem_native_kem.ml \
   mlkem/lib/mlkem_native_fips203_terminates.ml \
+  mlkem/lib/mlkem_native_fips203_checks.ml \
   ../s2n-bignum/common/par.ml \
   ../s2n-bignum/common/mlkem_mldsa.ml \
   mlkem/lib/mlkem_native.ml \

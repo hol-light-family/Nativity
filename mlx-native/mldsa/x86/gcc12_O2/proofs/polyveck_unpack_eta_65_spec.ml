@@ -7,7 +7,7 @@
 (* Unpacking of a vector of 6 polynomials with coefficients in [-4,4]: the   *)
 (* statement. This is the code for mldsa65_polyveck_unpack_eta               *)
 (* (mld_polyveck_unpack_eta in polyvec.c) from mldsa-native's portable C     *)
-(* implementation compiled by gcc 12 with -O2 (see mldsa_native/README.md),  *)
+(* implementation compiled by gcc 12 with -O2 (see mldsa/x86/README.md),     *)
 (* which calls mldsa65_polyeta_unpack for each polynomial in a loop. It is   *)
 (* verified in the whole image (see libmldsa.ml) against mld_polyvec_unpack  *)
 (* 128 mld_polyeta_unpack_4 of mldsa/model/mldsa_native_polyvec.ml, using    *)

@@ -7,7 +7,7 @@
 (* Absorbing a message into a SHAKE256 context: the statement. This is the   *)
 (* code for mldsa_shake256_absorb (mld_shake256_absorb in fips202.c, with    *)
 (* keccak_absorb inlined) from mldsa-native's portable C implementation      *)
-(* compiled by gcc 12 with -O2 (see mldsa_native/README.md), which XORs the  *)
+(* compiled by gcc 12 with -O2 (see mldsa/arm/README.md), which XORs the     *)
 (* message into the state from the position on, with                         *)
 (* mldsa_keccakf1600_xor_bytes, permuting it with mldsa_keccakf1600_permute  *)
 (* after each full block of 136 bytes, and stores the new position. It is    *)

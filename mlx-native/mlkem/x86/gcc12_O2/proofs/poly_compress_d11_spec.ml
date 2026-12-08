@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Compression of a polynomial to 11 bits per coefficient. This is the code  *)
 (* for mlkem_poly_compress_d11 from mlkem-native's portable C implementation *)
-(* compiled by gcc 12 with -O2 (see mlkem_native/README.md). It is verified  *)
+(* compiled by gcc 12 with -O2 (see mlkem/x86/README.md). It is verified     *)
 (* in the whole image (see libmlkem.ml). The constant vectors that it uses,  *)
 (* of 2^32s in 64-bit lanes for the rounding and of masks of 11 bits in      *)
 (* 16-bit lanes, are in the image. It saves three registers on the stack, so *)

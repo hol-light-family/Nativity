@@ -30,9 +30,9 @@
 (* of the buffers and the return (VI44_CLEANUP).                             *)
 (*                                                                           *)
 (* The aligned SSE loads of constants from the read-only data are            *)
-(* RIP-relative: IMAGE_RIPREL_TAC (utils/mldsa_native_scalar.ml) gives the   *)
-(* value and the alignment of the address in the form that the simulation   *)
-(* uses, before each of them.                                                *)
+(* RIP-relative: IMAGE_RIPREL_TAC (mldsa/x86/lib/mldsa_native_scalar.ml)     *)
+(* gives the value and the alignment of the address in the form that the    *)
+(* simulation uses, before each of them.                                     *)
 (* ========================================================================= *)
 
 needs "mldsa/x86/lib/mldsa_native_full.ml";;

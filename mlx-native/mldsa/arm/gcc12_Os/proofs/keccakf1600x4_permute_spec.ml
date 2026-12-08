@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Keccak-f1600 permutation of four consecutive states. This is the code for *)
 (* mldsa_keccakf1600x4_permute from mldsa-native's portable C implementation *)
-(* compiled by gcc 12 with -Os (see mldsa_native/README.md), which calls     *)
+(* compiled by gcc 12 with -Os (see mldsa/arm/README.md), which calls        *)
 (* mldsa_keccakf1600_permute for each of the four states, the last time as a *)
 (* tail call. It is verified in the whole image (see                         *)
 (* libmldsa.ml), using the theorems for                                      *)
@@ -83,7 +83,7 @@ let MLDSA_NATIVE_KECCAKF1600X4_PERMUTE_GCC12_OS_IMAGE_SUBROUTINE_CORRECT =
 (* The same for the states as 1600-bit words, read by wbytes, with the       *)
 (* permutation keccak_f1600 of                                               *)
 (* spec/fips202/properties/fips202_properties.ml (see                        *)
-(* utils/keccak_f1600.ml).                                                   *)
+(* lib/arm/keccak_f1600.ml).                                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let MLDSA_NATIVE_KECCAKF1600X4_PERMUTE_GCC12_OS_IMAGE_SUBROUTINE_CORRECT_F1600_STMT =

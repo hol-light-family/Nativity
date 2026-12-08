@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The encryption of K-PKE for ML-KEM-768 (FIPS 203 Algorithm 14). This is   *)
 (* the code for mlkem768_indcpa_enc from mlkem-native's portable C           *)
-(* implementation compiled by gcc 12 with -Os (see mlkem_native/README.md).  *)
+(* implementation compiled by gcc 12 with -Os (see mlkem/arm/README.md).     *)
 (* It decodes the vector t in the NTT domain from the encryption key and the *)
 (* message m from its 32 bytes, generates the transposed matrix from rho     *)
 (* (the last 32 bytes of the key), samples y, e1 and e2 from the randomness  *)

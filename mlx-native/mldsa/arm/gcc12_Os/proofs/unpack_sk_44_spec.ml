@@ -7,7 +7,7 @@
 (* Unpacking of a secret key: the statement. This is the code for            *)
 (* mldsa44_unpack_sk (mld_unpack_sk in packing.c) from mldsa-native's        *)
 (* portable C implementation compiled by gcc 12 with -Os (see                *)
-(* mldsa_native/README.md): it copies rho, key and tr out of the 2560 bytes  *)
+(* mldsa/arm/README.md): it copies rho, key and tr out of the 2560 bytes     *)
 (* of the secret key with 128-bit loads and stores, and unpacks the 4        *)
 (* polynomials of s1, the 4 of s2 and the 4 of t0 and transforms them to the *)
 (* NTT domain, calling mldsa44_polyvecl_unpack_eta, mldsa44_polyvecl_ntt,    *)

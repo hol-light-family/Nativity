@@ -17,7 +17,9 @@
 (* and parameter set, ..._IMAGE_SUBROUTINE_SAFE_FIPS204 is its SAFE theorem  *)
 (* with them discharged by MLD_FIPS204_DISCHARGE, as ..._SAFE_FIPS203 is for *)
 (* mlkem-native; it assumes only the contracts that the SAFE theorem         *)
-(* assumes.                                                                  *)
+(* assumes. The exception is prepare_domain_separation_prefix, which         *)
+(* samples nothing: its SAFE theorem has no such hypotheses, and it has      *)
+(* no ..._SAFE_FIPS204 or ..._FIPS204 theorem.                               *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;

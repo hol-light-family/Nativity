@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Uniform sampling of four polynomials from four seeds by rejection. This   *)
 (* is the code for mlkem_poly_rej_uniform_x4 from mlkem-native's portable C  *)
-(* implementation compiled by gcc 12 with -O2 (see mlkem_native/README.md),  *)
+(* implementation compiled by gcc 12 with -O2 (see mlkem/arm/README.md),     *)
 (* which absorbs the four seeds of 34 bytes, 64 bytes apart, into a fourfold *)
 (* SHAKE128 state, squeezes three blocks of 168 bytes of each and samples    *)
 (* the coefficients below 3329 from them with mlk_rej_uniform_c, and then    *)
@@ -17,8 +17,8 @@
 (* mlkem_shake128x4_init, mlkem_shake128x4_absorb_once,                      *)
 (* mlkem_shake128x4_squeezeblocks, mlkem_shake128x4_release and              *)
 (* mlk_rej_uniform_c in the image, assuming the contracts for memset in      *)
-(* utils/mlkem_native_libc.ml and utils/mlkem_native_libc_full.ml, and the   *)
-(* lemmas about the samples for mlkem_poly_rej_uniform.                      *)
+(* lib/arm/mlkem_native_libc.ml and lib/arm/mlkem_native_libc_full.ml, and   *)
+(* the lemmas about the samples for mlkem_poly_rej_uniform.                  *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;
@@ -947,7 +947,7 @@ let MLKEM_NATIVE_POLY_REJ_UNIFORM_X4_GCC12_O2_IMAGE_SUBROUTINE_CORRECT =
 (* ------------------------------------------------------------------------- *)
 (* Constant-time and memory safety proof, as for mlkem_poly_rej_uniform,     *)
 (* with the least k for which all four have 256 samples. It assumes the      *)
-(* combined contract for memset in utils/mlkem_native_libc_full.ml, as the   *)
+(* combined contract for memset in lib/arm/mlkem_native_libc_full.ml, as the *)
 (* combined theorem for mlkem_shake128x4_absorb_once does, which implies the *)
 (* safety contract for the other calls.                                      *)
 (* ------------------------------------------------------------------------- *)

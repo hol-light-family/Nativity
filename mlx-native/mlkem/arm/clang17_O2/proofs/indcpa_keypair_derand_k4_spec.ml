@@ -7,7 +7,7 @@
 (* The key generation of K-PKE for ML-KEM-1024 (FIPS 203 Algorithm 13).    *)
 (* This is the code for mlkem1024_indcpa_keypair_derand from mlkem-        *)
 (* native's portable C implementation compiled by clang 17 with -O2 (see   *)
-(* mlkem_native/README.md). It hashes the 32-byte seed d followed by the   *)
+(* mlkem/arm/README.md). It hashes the 32-byte seed d followed by the      *)
 (* byte 4 with SHA3-512 into the seeds rho and sigma, generates the matrix *)
 (* in NTT form from rho (mlkem1024_gen_matrix is inlined: the code copies  *)
 (* rho with the indices of the four entries of a row into four buffers of  *)

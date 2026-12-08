@@ -7,7 +7,7 @@
 (* The encryption of K-PKE for ML-KEM-512 (FIPS 203 Algorithm 14). This is   *)
 (* the code for mlkem512_indcpa_enc from mlkem-native's portable C           *)
 (* implementation compiled by gcc 12 with -O2 as one translation unit (see   *)
-(* mlkem_native/README.md). It decodes the vector t in the NTT domain from   *)
+(* mlkem/arm/README.md). It decodes the vector t in the NTT domain from      *)
 (* the encryption key and the message m from its 32 bytes, generates the     *)
 (* transposed matrix from rho (the last 32 bytes of the key), samples y      *)
 (* (with eta = 3), e1 and e2 (with eta = 2) from the randomness r, and       *)
@@ -37,11 +37,11 @@
 (*    polyvec_invntt_tomont, polyvec_reduce and polyvec_compress_du: the     *)
 (*    kernel is called for each polynomial, and the postcondition of the     *)
 (*    polyvec function is proved from those of the calls                     *)
-(*    (mlkem_native/indcpa_inline.ml);                                       *)
+(*    (mlkem/arm/lib/indcpa_inline.ml);                                      *)
 (*  - polyvec_add and the two calls of poly_add: the vector code of poly_add *)
 (*    is inlined as four loops (two for u, one for v += e2 and one for v +=  *)
 (*    mu), which are proved as lemmas from their head to their exit, with    *)
-(*    the events (mlkem_native/inline_loops.ml).                             *)
+(*    the events (mlkem/arm/lib/inline_loops.ml).                            *)
 (*                                                                           *)
 (* The buffers are at the same offsets from each other as with gcc 12 -O2;   *)
 (* the frame is the 8400 bytes of the function and the 3616 of               *)
@@ -400,8 +400,8 @@ let EN2_COMPRESS_DU_TAC s =
 
 (* ------------------------------------------------------------------------- *)
 (* The inlined loops of poly_add, as lemmas from their head to their exit,   *)
-(* with the events (mlkem_native/inline_loops.ml): u += e1 in two loops (one *)
-(* with pointers, one with an offset), v += e2 and v += mu.                  *)
+(* with the events (mlkem/arm/lib/inline_loops.ml): u += e1 in two loops     *)
+(* (one with pointers, one with an offset), v += e2 and v += mu.             *)
 (* ------------------------------------------------------------------------- *)
 
 let EN2_ADD1 = INLINE_PTR_LOOP "mlkem_native_libmlkem_gcc12_O2_mono_mc"

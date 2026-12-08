@@ -7,7 +7,7 @@
 (* Packing of a vector of 4 polynomials into bytes, 12 bits per coefficient. *)
 (* This is the code for mlkem1024_polyvec_tobytes from mlkem-native's        *)
 (* portable C implementation compiled by gcc 12 with -O2 (see                *)
-(* mlkem_native/README.md), which calls mlkem_poly_tobytes for each of the   *)
+(* mlkem/x86/README.md), which calls mlkem_poly_tobytes for each of the      *)
 (* polynomials, in a loop. It is verified in the whole image (see            *)
 (* libmlkem.ml), using the theorems for mlkem_poly_tobytes in the image.     *)
 (* ========================================================================= *)

@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The proof for mldsa_shake128x4_release (see shake128x4_release_spec.ml):  *)
 (* that of the same code in the gcc12_Os image of mlkem-native               *)
-(* (proofs/mlkem_native/gcc12_Os), with the names changed.                   *)
+(* (mlkem/arm/gcc12_Os), with the names changed.                             *)
 (* ========================================================================= *)
 
 needs "mldsa/arm/gcc12_Os/proofs/shake128x4_release_spec.ml";;

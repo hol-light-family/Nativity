@@ -14,10 +14,10 @@ needs "mldsa/x86/lib/mldsa_native_hints.ml";;
 (* ------------------------------------------------------------------------- *)
 (* Correctness, constant time and memory safety together, with one loop over *)
 (* the iterations of both loops of the code, as GLUE_SUH_FULL_TAC of         *)
-(* utils/mldsa_native_hints.ml does it, with the REP STOSQ of the memset of  *)
-(* the coefficients that gcc inlines at offset 0x68. At the head of the      *)
-(* first loop, rax is the position and rdx the address of its byte in the    *)
-(* signature.                                                                *)
+(* mldsa/x86/lib/mldsa_native_hints.ml does it, with the REP STOSQ of the    *)
+(* memset of the coefficients that gcc inlines at offset 0x68. At the head   *)
+(* of the first loop, rax is the position and rdx the address of its byte in *)
+(* the signature.                                                            *)
 (* ------------------------------------------------------------------------- *)
 
 let MLDSA_NATIVE_SIG_UNPACK_HINTS_65_GCC12_O2_IMAGE_SUBROUTINE_FULL = prove

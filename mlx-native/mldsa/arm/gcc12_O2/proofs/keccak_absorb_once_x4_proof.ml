@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The proof for mld_keccak_absorb_once_x4 (see                              *)
 (* keccak_absorb_once_x4_spec.ml): that of the same code in the gcc12_O2     *)
-(* image of mlkem-native (proofs/mlkem_native/gcc12_O2), with the names      *)
+(* image of mlkem-native (mlkem/arm/gcc12_O2), with the names                *)
 (* changed.                                                                  *)
 (* ========================================================================= *)
 
@@ -170,7 +170,7 @@ let ABSX4_C_LANE_TAC =
 (* 208 used by mldsa_keccakf1600x4_permute below them.                       *)
 (* ------------------------------------------------------------------------- *)
 
-(*** As in proofs/mlkem_native/gcc12_O2/keccak_absorb_once_spec.ml ***)
+(*** As in mlkem/arm/gcc12_O2/proofs/keccak_absorb_once_spec.ml    ***)
 
 let ABSX4_UNABBREV_TAC =
   W(fun (asl,w) ->

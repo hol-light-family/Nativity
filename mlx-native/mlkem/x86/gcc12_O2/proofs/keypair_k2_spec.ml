@@ -6,13 +6,14 @@
 (* ========================================================================= *)
 (* The key generation of ML-KEM-512 (FIPS 203 Algorithm 19). This is the     *)
 (* code for mlkem512_keypair from mlkem-native's portable C implementation   *)
-(* compiled by gcc 12 with -O2 (see mlkem_native/README.md). It gets 64      *)
+(* compiled by gcc 12 with -O2 (see mlkem/x86/README.md). It gets 64         *)
 (* random bytes with randombytes, through its PLT stub and GOT entry, into a *)
 (* buffer on the stack, and returns -3 if that fails, and otherwise          *)
 (* generates the keys from them with mlkem512_keypair_derand. In both cases  *)
 (* it zeroes the buffer. It is verified in the whole image (see              *)
 (* libmlkem.ml), using the theorem for mlkem512_keypair_derand in the image  *)
-(* and the contract for randombytes (see utils/mlkem_native_libc.ml).        *)
+(* and the contract for randombytes (see                                     *)
+(* mlkem/x86/lib/mlkem_native_libc.ml).                                      *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;

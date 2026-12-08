@@ -32,9 +32,10 @@
 #                and "native", the same with -march=native added;
 #      ISA       on x86_64 with AVX-512 only, where the build can use it
 #                (with -march=native, or for refs whose auto.mk turns on
-#                mlkem-native's AVX-512 Keccak-f1600, which it has since
-#                November 2026): "avx512", and "avx2" with AVX-512 turned
-#                off (-mno-avx512f, MK_COMPILER_SUPPORTS_AVX512=0).
+#                mlkem-native's AVX-512 Keccak-f1600): "avx512", and
+#                "avx2" with AVX-512 turned off
+#                (MK_COMPILER_SUPPORTS_AVX512=0, and -mno-avx512f, with
+#                AVX10.1 turned off too where -march=native turns it on).
 # It then measures each library with mlkem/tests/bench_api.c:
 # keypair_derand (key generation), keypair, enc_derand (encapsulation),
 # enc, dec (decapsulation), check_pk and check_sk, for ML-KEM-512, -768
@@ -85,7 +86,7 @@
 
 set -euo pipefail
 
-W=$(mkdir -p "${1:-mlkem-perf}" && cd "${1:-mlkem-perf}" && pwd)
+W=$(mkdir -p "${1:-mlkem-perf}" && CDPATH= cd "${1:-mlkem-perf}" && pwd)
 NATIVITY_REPO=${NATIVITY_REPO:-https://github.com/hol-light-family/nativity}
 NATIVITY_REF=${NATIVITY_REF:-main}
 MLKEM_REPO=${MLKEM_REPO:-https://github.com/pq-code-package/mlkem-native}
@@ -157,7 +158,7 @@ python3 -c "import sys; sys.exit(0 if float('$LOAD') < 1.0 else 1)" ||
 # ------------------------------------------------------------------------
 
 if [ -n "${NATIVITY_DIR:-}" ]; then
-  NAT=$(cd "$NATIVITY_DIR" && pwd)
+  NAT=$(CDPATH= cd "$NATIVITY_DIR" && pwd)
   NATIVITY_REF="checkout $NAT"
 else
   NAT=$W/nativity
@@ -231,6 +232,21 @@ cflags_of() {
     print-cflags
 }
 
+# The flags that turn AVX-512 off after -march=native for compiler $1:
+# -mno-avx512f, and where -march=native also turns on AVX10.1, which
+# implies AVX-512 (clang 18 on Granite Rapids, for example), the flags
+# that turn that off too. The first set that the compiler accepts without
+# a warning and that leaves no AVX-512 or AVX10 macro defined.
+no_avx512() {
+  local x d
+  for x in "-mno-avx512f" "-mno-avx512f -mno-avx10.1-256 -mno-avx10.1-512" \
+           "-mno-avx512f -mno-avx10.1"; do
+    d=$($1 -march=native $x -Werror -dM -E -x c /dev/null 2> /dev/null) &&
+      ! grep -qE '__AVX(512|10)' <<< "$d" && { echo "$x"; return 0; }
+  done
+  return 1
+}
+
 # Build mlkem-native from source tree $1 as library $2 with compiler $3,
 # style $4, extra CFLAGS $5 and extra make variables $6
 build_mlkem() {
@@ -283,7 +299,7 @@ for ref in $MLKEM_REFS; do
         # x86_64 with AVX-512 there are two where the build can use
         # AVX-512: "avx512", and "avx2" with AVX-512 turned off, both in
         # auto.mk and, with -march=native, in the compiler
-        # (-mno-avx512f), so that the AVX2 assembly is compared with
+        # (no_avx512), so that the AVX2 assembly is compared with
         # code that does not use AVX-512 either.
         case $fl in
           O3) xcf="" ;;
@@ -296,8 +312,15 @@ for ref in $MLKEM_REFS; do
           variants=("-|avx2|$xcf|")
         elif [ $fl = native ] || [ $knows512 = 1 ]; then
           m=""; [ $knows512 = 1 ] && m="MK_COMPILER_SUPPORTS_AVX512=0"
-          nx="$xcf"; [ $fl = native ] && nx="$xcf -mno-avx512f"
-          variants=("avx512|avx512|$xcf|" "avx2|avx2|$nx|$m")
+          variants=("avx512|avx512|$xcf|")
+          if [ $fl = O3 ]; then
+            variants+=("avx2|avx2|$xcf|$m")
+          elif n=$(no_avx512 "$cc"); then
+            variants+=("avx2|avx2|$xcf $n|$m")
+          else
+            echo "   ($cc cannot turn AVX-512 off after -march=native:" \
+                 "no avx2 variant)"
+          fi
         else
           variants=("-|avx2|$xcf|")
         fi

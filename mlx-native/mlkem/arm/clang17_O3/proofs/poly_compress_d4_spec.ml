@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Compression of a polynomial to 4 bits per coefficient. This is the code   *)
 (* for mlkem_poly_compress_d4 from mlkem-native's portable C implementation  *)
-(* compiled by clang 17 with -O3 (see mlkem_native/README.md). It is         *)
+(* compiled by clang 17 with -O3 (see mlkem/arm/README.md). It is            *)
 (* verified in the whole image (see libmlkem.ml).                            *)
 (*                                                                           *)
 (* The compiler has vectorized the loop completely, with 32-bit lanes,       *)

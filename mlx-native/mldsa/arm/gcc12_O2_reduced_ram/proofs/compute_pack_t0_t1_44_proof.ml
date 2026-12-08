@@ -243,7 +243,7 @@ let CPT44_CASE_TAC b =
 (* Correctness, constant time and memory safety, with t as the code computes *)
 (* it (mld_compute_t_lazy) and without the bound on s1hat: the statement of  *)
 (* the FULL theorem with these changes (MLD_LAZY_FULL0 of                    *)
-(* utils/mldsa_native_lazy_matrix.ml).                                       *)
+(* mldsa/arm/lib/mldsa_native_lazy_matrix.ml).                               *)
 (* ------------------------------------------------------------------------- *)
 
 let CPT44_FULL0 = prove

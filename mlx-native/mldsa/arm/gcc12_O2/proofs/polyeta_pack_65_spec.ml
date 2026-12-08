@@ -8,7 +8,7 @@
 (* statement. This is the code for mldsa65_polyeta_pack (mld_polyeta_pack in *)
 (* poly_kl.c with MLDSA_ETA = 4, for ML-DSA-65) from mldsa-native's portable *)
 (* C implementation compiled by gcc 12 with -O2 (see                         *)
-(* mldsa_native/README.md), which writes a byte for each 2 coefficients,     *)
+(* mldsa/arm/README.md), which writes a byte for each 2 coefficients,        *)
 (* with a stack protector. It has a stack frame of 32 bytes for x30, the     *)
 (* temporary array of 8 bytes and the stack guard, zeroes the array with a   *)
 (* single store, and checks the stack guard before it returns. It is         *)

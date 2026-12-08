@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The key generation of ML-KEM-512 (FIPS 203 Algorithm 19). This is the     *)
 (* code for mlkem512_keypair from mlkem-native's portable C implementation   *)
-(* compiled by gcc 12 with -Os (see mlkem_native/README.md). It gets 64      *)
+(* compiled by gcc 12 with -Os (see mlkem/arm/README.md). It gets 64         *)
 (* random bytes with randombytes into a buffer on the stack, and returns -3  *)
 (* if that fails, and otherwise generates the keys from them with            *)
 (* mlkem512_keypair_derand. In both cases it zeroes the buffer with          *)
@@ -439,7 +439,6 @@ let MLKEM_NATIVE_KEYPAIR_K2_GCC12_OS_IMAGE_SUBROUTINE_SAFE_STMT =
                          word(pc + got_memcpy),8; word(pc + got_randombytes),8;
                          ea,el;
                          word(pc + rodata_mlk_KeccakF_RoundConstants),192;
-                         word(pc + mlkem_poly_cbd3_consts),16;
                          word(pc + rodata_mlk_zetas),256]
                         [pk,800; sk,1632;
                          word_sub stackpointer (word 9696),9696]))

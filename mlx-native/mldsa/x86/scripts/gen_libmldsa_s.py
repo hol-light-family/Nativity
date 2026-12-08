@@ -6,12 +6,14 @@
 #
 # Usage: gen_libmldsa_s.py BINARY SYMBOL TITLE BINPATH INCLUDE_DIR > libmldsa.S
 #
-# For example, in mlx-native:
+# For example, in mlx-native, with <build> the binaries directory of a
+# checkout of the binary-v2.1 branch of mldsa-native (see "Source of the
+# code" in mldsa/x86/README.md):
 #
 #   python3 mldsa/x86/scripts/gen_libmldsa_s.py \
 #     <build>/multilevel/gcc12/O2/libmldsa.so \
 #     mldsa_native_libmldsa_gcc12_O2 "gcc 12, -O2" \
-#     multilevel/gcc12/O2/libmldsa.so $PWD/s2n-bignum/include \
+#     multilevel/gcc12/O2/libmldsa.so $PWD/../s2n-bignum/include \
 #     > mldsa/x86/gcc12_O2/libmldsa.S
 #
 #   SYMBOL   the symbol at the start, e.g. mldsa_native_libmldsa_gcc12_O2

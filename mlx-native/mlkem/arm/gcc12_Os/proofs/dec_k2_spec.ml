@@ -7,7 +7,7 @@
 (* The decapsulation of ML-KEM-512 (FIPS 203 Algorithm 18, with the input  *)
 (* check of Algorithm 21). This is the code for mlkem512_dec from mlkem-   *)
 (* native's portable C implementation compiled by gcc 12 with -Os (see     *)
-(* mlkem_native/README.md). It checks the decapsulation key with           *)
+(* mlkem/arm/README.md). It checks the decapsulation key with              *)
 (* mlkem512_check_sk, and returns -5 if the check fails. Otherwise it      *)
 (* decrypts the ciphertext into m' with mlkem512_indcpa_dec, computes K'   *)
 (* and r' as G of m' followed by the hash h in the key with                *)
@@ -599,17 +599,16 @@ let KD2_EXIT_B_TAC b =
 
 (* ------------------------------------------------------------------------- *)
 (* Correctness proof, assuming the contracts for memset and memcpy. The      *)
-(* decapsulation key dk of 1632 bytes is at sk and the ciphertext c of 768  *)
+(* decapsulation key dk of 1632 bytes is at sk and the ciphertext c of 768   *)
 (* bytes at ct, and if they pass the check of FIPS 203, the shared secret of *)
 (* 32 bytes written at ss is that of mlkem_decaps_internal mlkem512 dk c in  *)
 (* spec/fips203/fips203.ml and the function returns 0, and otherwise it      *)
 (* returns -5. The theorem assumes that SampleNTT terminates for each entry  *)
-(* of the matrix from the seed in the key and that the stack does not        *)
-(* contain address 0, for mlkem512_indcpa_enc. The stack is the 1360 bytes   *)
-(* of the function and the 12032 used by mlkem512_indcpa_enc below them. The  *)
+(* of the matrix from the seed in the key. The stack is the 1040 bytes of    *)
+(* the function and the 12032 used by mlkem512_indcpa_enc below them. The    *)
 (* proof is by cases on whether the stack pointer is a multiple of 32, which *)
 (* gives the address b of the buffers, at offsets 0 (c' and then z and the   *)
-(* ciphertext), 800 (K' and r') and 864 (m' and h), and on the check of the *)
+(* ciphertext), 800 (K' and r') and 864 (m' and h), and on the check of the  *)
 (* key.                                                                      *)
 (* ------------------------------------------------------------------------- *)
 
@@ -690,7 +689,6 @@ let MLKEM_NATIVE_DEC_K2_GCC12_OS_IMAGE_SUBROUTINE_CORRECT_STMT =
         (!i j. i < 2 /\ j < 2
                ==> mlkem_samplentt_terminates
                     (APPEND (mlkem_slice 1536 32 dk) [word j; word i])) /\
-        nonoverlapping (word 0,1) (word_sub stackpointer (word 13072),13072) /\
         nonoverlapping (ct,768) (word pc,libmlkem_size) /\
         nonoverlapping (sk,1632) (word pc,libmlkem_size) /\
         nonoverlapping (ss,32) (word_sub stackpointer (word 13072),13072) /\
@@ -953,8 +951,6 @@ let MLKEM_NATIVE_DEC_K2_GCC12_OS_IMAGE_SUBROUTINE_SAFE_STMT =
           (!i j. i < 2 /\ j < 2
                  ==> mlkem_samplentt_terminates
                       (APPEND (mlkem_slice 1536 32 dk) [word j; word i])) /\
-          nonoverlapping (word 0,1)
-           (word_sub stackpointer (word 13072),13072) /\
           nonoverlapping (ct,768) (word pc,libmlkem_size) /\
           nonoverlapping (sk,1632) (word pc,libmlkem_size) /\
           nonoverlapping (ss,32)
@@ -994,7 +990,6 @@ let MLKEM_NATIVE_DEC_K2_GCC12_OS_IMAGE_SUBROUTINE_SAFE_STMT =
                          word(pc + got_memset),8;
                          word(pc + got_memcpy),8; ea,el;
                          word(pc + rodata_mlk_KeccakF_RoundConstants),192;
-                         word(pc + mlkem_poly_decompress_d4_consts),16;
                          word(pc + rodata_mlk_zetas),256]
                         [ss,32; word_sub stackpointer (word 13072),13072]))
                (MAYCHANGE_REGS_AND_FLAGS_PERMITTED_BY_ABI ,, MAYCHANGE [X18] ,,

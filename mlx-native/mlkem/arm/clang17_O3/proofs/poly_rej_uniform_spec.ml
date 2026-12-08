@@ -7,7 +7,7 @@
 (* Uniform sampling of a polynomial from a seed by rejection. This is the    *)
 (* code for mlkem_poly_rej_uniform from mlkem-native's portable C            *)
 (* implementation compiled by clang 17 with -O3 (see                         *)
-(* mlkem_native/README.md), which absorbs the 34 bytes of the seed into a    *)
+(* mlkem/arm/README.md), which absorbs the 34 bytes of the seed into a       *)
 (* SHAKE128 state, squeezes three blocks of 168 bytes and samples the        *)
 (* coefficients below 3329 from them, and then squeezes one more block and   *)
 (* samples from it until there are 256, before zeroing the state and the     *)

@@ -7,7 +7,7 @@
 (* Squeezing whole blocks from four Keccak states. This is the code for the  *)
 (* static function mlk_keccak_squeezeblocks_x4 from mlkem-native's portable  *)
 (* C implementation compiled by gcc 12 with -O2 as one translation unit      *)
-(* (see mlkem_native/README.md). In the separately compiled gcc12_O2 build   *)
+(* (see mlkem/arm/README.md). In the separately compiled gcc12_O2 build      *)
 (* it exists only as mlkem_shake128x4_squeezeblocks (rate 168), and its      *)
 (* specification here is that of that function with the rate r a parameter,  *)
 (* as the 7th argument: for each of nblocks blocks it permutes the four      *)

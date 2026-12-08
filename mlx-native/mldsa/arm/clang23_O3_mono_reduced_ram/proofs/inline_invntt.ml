@@ -109,8 +109,7 @@ let INV_SXT = prove
 (* ------------------------------------------------------------------------- *)
 
 let inv_dbg = ref false;;
-let inv_mk = ref false;;   (* for development: assume the lemmas of the loops *)
-let INV_PROVE tm tac = if !inv_mk then mk_thm([],tm) else prove(tm,tac);;
+let INV_PROVE tm tac = prove(tm,tac);;
 
 type inv_const_loop =
   { iloop:string; iexit:string; iptr:string; ik0:int; icnt:string;
@@ -957,7 +956,7 @@ let INV_BLOOP_TERM mc (p:inv_block_loop) =
              (MAYCHANGE [PC; %s] ,,
               MAYCHANGE SOME_FLAGS ,, MAYCHANGE [events] ,,
               MAYCHANGE [memory :> bytes(a,1024)]%s)"
-   sp_in sp_hyp mc p.bloop sp_pre p.bptr p.bk0 p.bzptr (247592 + p.bz0) p.bcnt p.bc0 consts
+   sp_in sp_hyp mc p.bloop sp_pre p.bptr p.bk0 p.bzptr (247576 + p.bz0) p.bcnt p.bc0 consts
    p.bexit consts p.lay nit sp_in sp_reg sp_reg
    (String.concat "; " (p.bptr :: p.bzptr :: p.bcnt :: p.bregs)) sp_may);;
 
@@ -1047,7 +1046,7 @@ let INV_BLOOP mc exec (p:inv_block_loop) =
       ANTS_TAC THENL [SIMPLE_ARITH_TAC; DISCH_THEN ACCEPT_TAC];
       ALL_TAC] in
   let zidx = Printf.sprintf "%d - i" (2 * nit - 1) in
-  let zaddr = Printf.sprintf "word (pc + %d - 4 * i)" (247592 + p.bz0) in
+  let zaddr = Printf.sprintf "word (pc + %d - 4 * i)" (247576 + p.bz0) in
   let zfact =
     SUBGOAL_THEN (pt (Printf.sprintf
       "read (memory :> bytes32 (%s)) s0 = mld_zeta (%s)" zaddr zidx)) ASSUME_TAC THENL
@@ -1110,7 +1109,7 @@ let INV_BLOOP mc exec (p:inv_block_loop) =
                            mld_invntt_blocks %d i m j)"
    (String.concat " /\\ " (map (fun (r,v) -> Printf.sprintf "read %s s = word %s" r v) p.bconsts))
    (if p.bsp then " /\\ read SP s = sp" else "")
-   p.bptr p.bk0 (4 * sfac) p.bzptr (247592 + p.bz0) p.bcnt p.bc0 p.bcstep p.lay) in
+   p.bptr p.bk0 (4 * sfac) p.bzptr (247576 + p.bz0) p.bcnt p.bc0 p.bcstep p.lay) in
   let consts_asm = String.concat " /\\ "
     (map (fun (r,v) -> Printf.sprintf "read %s s = word %s" r v) p.bconsts) in
   ignore consts_asm;
@@ -1149,7 +1148,7 @@ let INV_BLOOP mc exec (p:inv_block_loop) =
     TRC "pc" (CONJ_TAC THENL [COND_CASES_TAC THEN REWRITE_TAC[]; ALL_TAC]) THEN
     TRC "ptr" (CONJ_TAC THENL [REWRITE_TAC[ptr_th] THEN AP_TERM_TAC THEN AP_TERM_TAC THEN ARITH_TAC; ALL_TAC]) THEN
     TRC "zptr" (CONJ_TAC THENL
-     [SUBGOAL_THEN (pt (Printf.sprintf "word (pc + %d - 4 * i):int64 = word_add (word (pc + %d - 4 * (i + 1))) (word 4)" (247592 + p.bz0) (247592 + p.bz0)))
+     [SUBGOAL_THEN (pt (Printf.sprintf "word (pc + %d - 4 * i):int64 = word_add (word (pc + %d - 4 * (i + 1))) (word 4)" (247576 + p.bz0) (247576 + p.bz0)))
         SUBST1_TAC THENL
        [REWRITE_TAC[GSYM WORD_ADD] THEN AP_TERM_TAC THEN SIMPLE_ARITH_TAC; ALL_TAC] THEN
       SUBGOAL_THEN `word 18446744073709551612:int64 = word_neg (word 4)` SUBST1_TAC THENL

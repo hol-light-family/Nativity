@@ -80,12 +80,19 @@ mlkem/arm/asm/fips203.native: \
   mlkem/arm/asm/proofs/keypair_derand_k2_spec.ml \
   mlkem/arm/asm/proofs/enc_derand_k2_spec.ml \
   mlkem/arm/asm/proofs/dec_k2_spec.ml \
+  mlkem/arm/asm/proofs/check_pk_k2_spec.ml \
+  mlkem/arm/asm/proofs/check_sk_k2_spec.ml \
   mlkem/arm/asm/proofs/keypair_derand_k3_spec.ml \
   mlkem/arm/asm/proofs/enc_derand_k3_spec.ml \
   mlkem/arm/asm/proofs/dec_k3_spec.ml \
+  mlkem/arm/asm/proofs/check_pk_k3_spec.ml \
+  mlkem/arm/asm/proofs/check_sk_k3_spec.ml \
   mlkem/arm/asm/proofs/keypair_derand_k4_spec.ml \
   mlkem/arm/asm/proofs/enc_derand_k4_spec.ml \
   mlkem/arm/asm/proofs/dec_k4_spec.ml \
+  mlkem/arm/asm/proofs/check_pk_k4_spec.ml \
+  mlkem/arm/asm/proofs/check_sk_k4_spec.ml \
+  mlkem/lib/mlkem_native_fips203_checks.ml \
   lib/relative.ml \
   mlkem/arm/asm/layout.ml \
   mlkem/arm/asm/proofs/hash_g_spec.ml \
@@ -130,6 +137,7 @@ mlkem/arm/asm/fips203.native: \
   mlkem/arm/asm/proofs/decompress_d5_spec.ml \
   mlkem/arm/asm/proofs/pke_encrypt_k4_spec.ml \
   mlkem/arm/asm/proofs/pke_decrypt_k4_spec.ml \
+  mlkem/lib/mlkem_native_fips203.ml \
   ../s2n-bignum/common/par.ml \
   lib/layout.ml \
   lib/arm/mlkem_native_image.ml \
@@ -147,12 +155,9 @@ mlkem/arm/asm/fips203.native: \
   ../s2n-bignum/common/consttime.ml \
   ../s2n-bignum/arm/proofs/subroutine_signatures.ml \
   lib/mlkem_native_image.ml \
-  ../s2n-bignum/arm/proofs/utils/keccak_spec.ml \
   spec/fips203/properties/fips203_properties.ml \
-  mlkem/lib/mlkem_native_fips203.ml \
+  ../s2n-bignum/arm/proofs/utils/keccak_spec.ml \
   ../s2n-bignum/common/maychange.ml \
-  ../s2n-bignum/common/keccak_spec.ml \
-  ../s2n-bignum/common/keccak_bitblast.ml \
   spec/fips203/properties/poly_remainder.ml \
   spec/fips203/properties/rq_ring.ml \
   spec/fips203/properties/ntt_sums.ml \
@@ -163,6 +168,8 @@ mlkem/arm/asm/fips203.native: \
   spec/fips203/properties/kpke_ntt_domain.ml \
   spec/fips203/properties/input_checks.ml \
   spec/fips203/properties/sampling.ml \
+  ../s2n-bignum/common/keccak_spec.ml \
+  ../s2n-bignum/common/keccak_bitblast.ml \
   spec/fips202/properties/keccak_permutation.ml \
   spec/fips202/properties/keccak_lanes.ml \
   spec/fips202/properties/keccak_theta_injective.ml \
@@ -378,6 +385,7 @@ mlkem/arm/asm/link.native: \
   mlkem/arm/asm/lib/mlkem_native2_kpke.ml \
   mlkem/arm/asm/kernels/proofs/mlkem_decompress_d11.ml \
   mlkem/arm/asm/kernels/proofs/mlkem_decompress_d5.ml \
+  mlkem/lib/mlkem_native_fips203_checks.ml \
   ../s2n-bignum/common/par.ml \
   ../s2n-bignum/common/maychange.ml \
   lib/layout.ml \

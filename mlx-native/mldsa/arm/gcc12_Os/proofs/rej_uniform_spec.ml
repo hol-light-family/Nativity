@@ -7,7 +7,7 @@
 (* Rejection sampling of coefficients mod q from groups of 3 bytes: the      *)
 (* statement. This is the code for mld_rej_uniform_c (poly.c) from           *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -Os (see *)
-(* mldsa_native/README.md), which the compiler has specialized to the target *)
+(* mldsa/arm/README.md), which the compiler has specialized to the target    *)
 (* 256 of all its calls. Before each group it tests the number of           *)
 (* coefficients and then the room for a group in the buffer. It is verified  *)
 (* in the whole image (see libmldsa.ml) against mld_rej_uniform_list and     *)

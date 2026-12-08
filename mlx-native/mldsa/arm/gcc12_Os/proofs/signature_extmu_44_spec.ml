@@ -7,7 +7,7 @@
 (* Signing with external mu (randomized): the statement. This is the code    *)
 (* for mldsa44_signature_extmu (mld_sign_signature_extmu in sign.c, an       *)
 (* external API function) from mldsa-native's portable C implementation      *)
-(* compiled by gcc 12 with -Os (see mldsa_native/README.md), which gets the  *)
+(* compiled by gcc 12 with -Os (see mldsa/arm/README.md), which gets the     *)
 (* 32 bytes of rnd with randombytes, returning -3 if that fails, and         *)
 (* otherwise signs with the given mu with mldsa44_signature_internal, and    *)
 (* then zeroes rnd with mld_zeroize (a call of memset), also if randombytes  *)
@@ -222,12 +222,7 @@ let MLDSA_NATIVE_SIGNATURE_EXTMU_44_GCC12_OS_IMAGE_SUBROUTINE_FULL_STMT =
                           word(pc + got_memset),8; word(pc + got_memcpy),8;
                           word(pc + got_randombytes),8; ea,el; word 0,0;
                           word(pc + rodata_mld_KeccakF_RoundConstants),192;
-                          word(pc + rodata_mld_zetas),1024;
-                          word(pc + mldsa_poly_invntt_tomont_consts),48;
-                          word(pc +
-                           mldsa44_polyvecl_pointwise_acc_montgomery_const1),16;
-                          word(pc +
-                           mldsa44_polyvecl_pointwise_acc_montgomery_const2),16]
+                          word(pc + rodata_mld_zetas),1024]
                          [sig,2420; word_sub stackpointer (word 49472),49472]))
                (MAYCHANGE_REGS_AND_FLAGS_PERMITTED_BY_ABI ,, MAYCHANGE [X18] ,,
                 MAYCHANGE
@@ -303,12 +298,7 @@ let MLDSA_NATIVE_SIGNATURE_EXTMU_44_GCC12_OS_IMAGE_SUBROUTINE_SAFE_STMT =
                           word(pc + got_memset),8; word(pc + got_memcpy),8;
                           word(pc + got_randombytes),8; ea,el; word 0,0;
                           word(pc + rodata_mld_KeccakF_RoundConstants),192;
-                          word(pc + rodata_mld_zetas),1024;
-                          word(pc + mldsa_poly_invntt_tomont_consts),48;
-                          word(pc +
-                           mldsa44_polyvecl_pointwise_acc_montgomery_const1),16;
-                          word(pc +
-                           mldsa44_polyvecl_pointwise_acc_montgomery_const2),16]
+                          word(pc + rodata_mld_zetas),1024]
                          [sig,2420; word_sub stackpointer (word 49472),49472]))
                (MAYCHANGE_REGS_AND_FLAGS_PERMITTED_BY_ABI ,, MAYCHANGE [X18] ,,
                 MAYCHANGE

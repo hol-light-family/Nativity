@@ -1765,9 +1765,7 @@ let TYPED_HOL_POW_MOD = prove
            INT_ARITH `&0:int < m ==> ~(m <= &0)`]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Facts hoisted from the component files. Each of these was proved          *)
-(* separately, with the same statement, in two or more component files; the  *)
-(* components use these copies.                                              *)
+(* Facts that two or more component files use, proved once here.             *)
 (* ------------------------------------------------------------------------- *)
 
 (* Single clauses of the monad and reads, as rewrites on their own.          *)

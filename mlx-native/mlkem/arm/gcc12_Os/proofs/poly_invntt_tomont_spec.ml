@@ -7,7 +7,7 @@
 (* Inverse number-theoretic transform from ML-KEM.                         *)
 (* This is the code for mlkem_poly_invntt_tomont from mlkem-native's       *)
 (* portable C implementation compiled by gcc 12 with -Os (see              *)
-(* mlkem_native/README.md), verified in the whole image (see libmlkem.ml). *)
+(* mlkem/arm/README.md), verified in the whole image (see libmlkem.ml).    *)
 (* The statements are those of the -O2 code, except that the safety        *)
 (* theorem lists no read-only block of constants.                          *)
 (*                                                                         *)

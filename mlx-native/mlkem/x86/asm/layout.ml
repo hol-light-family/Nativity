@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The image of the x86 mlkem_native2 functions, for the proofs about the    *)
 (* ones that call others: the code of the objects listed in                  *)
-(* MLKEM_ASM_IMAGE_OBJ in mlkem/x86/asm/image.mk, the API for the three      *)
+(* MLKEM_X86_ASM_IMAGE_OBJ in mlkem/x86/asm/image.mk, the API for the three  *)
 (* parameter sets, the middle layer, and the leaves and Keccak permutations  *)
 (* that they call, linked in that order at address 0 by                      *)
 (* mlkem/x86/asm/mlkem_native2_image.ld and followed by their read-only data *)

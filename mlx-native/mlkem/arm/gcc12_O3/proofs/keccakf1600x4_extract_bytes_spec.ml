@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Extraction of bytes from four Keccak states. This is the code for         *)
 (* mlkem_keccakf1600x4_extract_bytes from mlkem-native's portable C          *)
-(* implementation compiled by gcc 12 with -O3 (see mlkem_native/README.md),  *)
+(* implementation compiled by gcc 12 with -O3 (see mlkem/arm/README.md),     *)
 (* which calls mlkem_keccakf1600_extract_bytes for each of the states, the   *)
 (* last time as a tail call. It is verified in the whole image (see          *)
 (* libmlkem.ml), using the theorems for                                      *)

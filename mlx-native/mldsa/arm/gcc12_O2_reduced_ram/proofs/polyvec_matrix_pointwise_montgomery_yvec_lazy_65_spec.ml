@@ -9,7 +9,7 @@
 (* mldsa65_polyvec_matrix_pointwise_montgomery_yvec_lazy                     *)
 (* (mld_polyvec_matrix_pointwise_montgomery_yvec_lazy in polyvec_lazy.c)     *)
 (* from mldsa-native's portable C implementation compiled by gcc 12 with -O2 *)
-(* and MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md). The structure     *)
+(* and MLD_CONFIG_REDUCE_RAM (see mldsa/arm/README.md). The structure        *)
 (* mld_polymat_lazy at mat has the polynomial cur and then rho (see          *)
 (* polyvec_matrix_expand_lazy_65_spec.ml), and the structure mld_yvec_lazy   *)
 (* at y the address of rho'' and the 16-bit counter kappa. The code copies   *)
@@ -27,10 +27,10 @@
 (* (see libmldsa.ml) against mld_polyvec_matrix_yvec_lazy of                 *)
 (* mldsa/model/mldsa_native_lazy.ml and mld_sign_y of                        *)
 (* mldsa/model/mldsa_native_sign.ml, using the theorems for the callees and  *)
-(* the contract memset_full_contract of utils/mlkem_native_libc_full.ml for  *)
-(* the memsets of the samplers, assuming that the sampling of the entries    *)
-(* terminates (mld_matrix_terminates), and shown to be constant time and     *)
-(* memory safe, with the events depending on rho, which is public.           *)
+(* the contract memset_full_contract of lib/arm/mlkem_native_libc_full.ml    *)
+(* for the memsets of the samplers, assuming that the sampling of the        *)
+(* entries terminates (mld_matrix_terminates), and shown to be constant time *)
+(* and memory safe, with the events depending on rho, which is public.       *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;

@@ -8,7 +8,7 @@
 (* statement. This is the code for mldsa_poly_uniform (mld_poly_uniform in   *)
 (* poly.c) from mldsa-native's portable C implementation compiled by clang   *)
 (* 23 with -O3 and MLD_CONFIG_REDUCE_RAM (the monolithic build, see          *)
-(* mldsa_native/README.md). It absorbs the seed of 34 bytes into a SHAKE128  *)
+(* mldsa/x86/README.md). It absorbs the seed of 34 bytes into a SHAKE128     *)
 (* state on the stack, squeezes 5 blocks of 168 bytes into a buffer with     *)
 (* mldsa_keccakf1600_permute and memcpy, samples the coefficients below q    *)
 (* from them in a loop that clang made of mld_rej_uniform_c, and then        *)

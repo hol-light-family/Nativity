@@ -7,7 +7,7 @@
 (* Zeroing of a SHAKE256 context: the statement. This is the code for        *)
 (* mldsa_shake256_release (mld_shake256_release in fips202.c) from           *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -O2 and  *)
-(* MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which sets the 208    *)
+(* MLD_CONFIG_REDUCE_RAM (see mldsa/arm/README.md), which sets the 208       *)
 (* bytes of the context to zero, with the zeroing of mld_zeroize inlined as  *)
 (* stores. It is also shown to be constant time and memory safe.             *)
 (* ========================================================================= *)

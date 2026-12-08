@@ -235,6 +235,20 @@ let relative_close =
     else cth;;
 
 (* ------------------------------------------------------------------------- *)
+(* The theorems of the top-level functions, at the end of a link file, must  *)
+(* also have no free variables. A name that the layout of the build does not *)
+(* define (lib/layout.ml) parses as a variable, and a theorem with it free   *)
+(* holds for every value of the variable: true, but not what was meant.      *)
+(* ------------------------------------------------------------------------- *)
+
+let relative_close_top th =
+  let cth = relative_close th in
+  match frees(concl cth) with
+    [] -> cth
+  | vs -> failwith("relative_close_top: free variables: " ^
+                   String.concat ", " (map (fst o dest_var) vs));;
+
+(* ------------------------------------------------------------------------- *)
 (* The check at the end of a link file: every stated contract has been       *)
 (* proved, and every proved one can be closed. It prints how many contracts  *)
 (* were stated and fails, after listing them, if some were not proved.       *)

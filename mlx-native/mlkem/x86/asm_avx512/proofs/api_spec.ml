@@ -5,13 +5,12 @@
 
 (* ========================================================================= *)
 (* Tools for the proofs of the API functions of the AVX-512 version of the   *)
-(* x86 mlkem_native2 for the three parameter sets                            *)
-(* (mlkem/x86/asm_avx512/mlkem512_avx512.ml,                                 *)
-(* mlkem768_avx512.ml and mlkem1024_avx512.ml): the tables of the constants  *)
-(* block in the image, the theorems for the functions they call in the form  *)
-(* a caller needs, and the proofs of the key checks, which are the same for  *)
-(* the three sets up to the sizes. A copy of utils/mlkem_native2_api.ml for  *)
-(* the AVX2 version.                                                         *)
+(* x86 mlkem_native2 for the three parameter sets (the proof files of        *)
+(* mlkem/x86/asm_avx512 for k = 2, 3, 4): the tables of the constants block  *)
+(* in the image, the theorems for the functions they call in the form a      *)
+(* caller needs, and the proofs of the key checks, which are the same for    *)
+(* the three sets up to the sizes. A copy of                                 *)
+(* mlkem/x86/asm/proofs/api_spec.ml for the AVX2 version.                    *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;

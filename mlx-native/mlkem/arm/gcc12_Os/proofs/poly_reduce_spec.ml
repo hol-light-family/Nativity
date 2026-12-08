@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Reduction of polynomial coefficients producing nonnegative remainders.    *)
 (* This is the code for mlkem_poly_reduce from mlkem-native's portable C     *)
-(* implementation compiled by gcc 12 with -Os (see mlkem_native/README.md).  *)
+(* implementation compiled by gcc 12 with -Os (see mlkem/arm/README.md).     *)
 (* It is the scalar loop that -O2 produces, except that it indexes the       *)
 (* polynomial with a counter register instead of advancing a pointer. It is  *)
 (* verified in the whole image (see libmlkem.ml).                            *)

@@ -28,13 +28,13 @@ let YV65_PC off =
             off));;
 
 (* ------------------------------------------------------------------------- *)
-(* The events (utils/mldsa_native_lazy_matrix.ml): the prologue, the first   *)
-(* column, the loop over the columns 1, ..., 4, each with the loop over the  *)
-(* 6 rows, and the epilogue. The code aligns its frame to 32 bytes, so that  *)
-(* the addresses in it are at fixed offsets from bot                         *)
-(* (utils/mldsa_native_realign.ml), which REALIGN_UNBOT_TAC expands at the   *)
-(* end of each part, and the events of the samplings of the entries depend   *)
-(* on their seeds, functions of rho and the indices.                         *)
+(* The events (mldsa/x86/lib/mldsa_native_lazy_matrix.ml): the prologue, the *)
+(* first column, the loop over the columns 1, ..., 4, each with the loop     *)
+(* over the 6 rows, and the epilogue. The code aligns its frame to 32 bytes, *)
+(* so that the addresses in it are at fixed offsets from bot                 *)
+(* (mldsa/x86/lib/mldsa_native_realign.ml), which REALIGN_UNBOT_TAC expands  *)
+(* at the end of each part, and the events of the samplings of the entries   *)
+(* depend on their seeds, functions of rho and the indices.                  *)
 (* ------------------------------------------------------------------------- *)
 
 let YV65_TEMPLATE = LAZY_YVEC_TEMPLATE "5" "6";;

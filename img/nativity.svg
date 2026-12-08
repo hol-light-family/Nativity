@@ -19,9 +19,9 @@
   </defs>
   <g mask="url(#lead-gap)">
     <path d="M37 78C39 72 47 67 53 61Q59 54 62 46C60 38 48 29 42 15C40 10 44 9 49 12Q65 16 74 39C75 28 79 13 87 8Q93 5 91 12Q92 29 85 43L92 47L89 51L96 55L93 58Q95 73 91 82Q87 89 92 100L76 112Q70 103 68 90Q67 82 69 72Q64 73 60 79L55 88Q50 96 40 92Q33 89 37 78Z"
-          fill="#fcf0d6" mask="url(#donkey-cutouts)"/>
-    <circle cx="63" cy="76" r="4.1" fill="#fac28a"/>
+          fill="#3f6e74" mask="url(#donkey-cutouts)"/>
+    <circle cx="63" cy="76" r="4.1" fill="#b5652a"/>
   </g>
-  <use href="#lead" fill="none" stroke="#fac28a" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M161 103l3 4" fill="none" stroke="#fcf0d6" stroke-width="2.4" stroke-linecap="round"/>
+  <use href="#lead" fill="none" stroke="#b5652a" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M161 103l3 4" fill="none" stroke="#3f6e74" stroke-width="2.4" stroke-linecap="round"/>
 </svg>

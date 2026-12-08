@@ -8,7 +8,7 @@
 (* mldsa87_keypair (mld_sign_keypair in sign.c, an external API function)    *)
 (* from mldsa-native's portable C implementation compiled by clang 23 with   *)
 (* -O3 as one translation unit with MLD_CONFIG_REDUCE_RAM (see               *)
-(* mldsa_native/README.md), which gets 32 random bytes with randombytes into *)
+(* mldsa/arm/README.md), which gets 32 random bytes with randombytes into    *)
 (* a buffer on the stack, returns -3 (MLD_ERR_RNG_FAIL) if that fails, and   *)
 (* otherwise generates the keys from them with mldsa87_keypair_internal, and *)
 (* then zeroes the buffer. It is verified in the whole image (see            *)

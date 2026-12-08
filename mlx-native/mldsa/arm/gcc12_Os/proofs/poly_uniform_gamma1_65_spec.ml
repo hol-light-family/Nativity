@@ -8,7 +8,7 @@
 (* ML-DSA-65 (gamma1 = 2^19): the statement. This is the code for            *)
 (* mldsa65_poly_uniform_gamma1 (mld_poly_uniform_gamma1 in poly_kl.c) from   *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -Os (see *)
-(* mldsa_native/README.md), which extends the seed of 64 bytes with the      *)
+(* mldsa/arm/README.md), which extends the seed of 64 bytes with the         *)
 (* 16-bit nonce (the low 16 bits of the third argument), absorbs it into a   *)
 (* SHAKE256 context with mldsa_shake256_init, _absorb and _finalize,         *)
 (* squeezes 5 blocks of 136 bytes with mldsa_shake256_squeeze, unpacks the   *)
@@ -17,8 +17,8 @@
 (* mld_zeroize. It is verified in the whole image (see libmldsa.ml) against  *)
 (* mld_poly_uniform_gamma1_19 of mldsa/model/mldsa_native_sampling.ml, using *)
 (* the theorems for the callees and the contract memset_full_contract of     *)
-(* utils/mlkem_native_libc_full.ml for memset, and shown to be constant time *)
-(* and memory safe, with the events depending only on the addresses.         *)
+(* lib/arm/mlkem_native_libc_full.ml for memset, and shown to be constant    *)
+(* time and memory safe, with the events depending only on the addresses.    *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;

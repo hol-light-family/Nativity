@@ -8,7 +8,7 @@
 (* the code for mldsa_shake128_finalize (mld_shake128_finalize in fips202.c, *)
 (* with keccak_finalize inlined) from mldsa-native's portable C              *)
 (* implementation compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see *)
-(* mldsa_native/README.md), which XORs the domain separation byte 0x1F at    *)
+(* mldsa/arm/README.md), which XORs the domain separation byte 0x1F at       *)
 (* the position and the byte 0x80 at the end 167 of the block into the       *)
 (* state, by two calls of mldsa_keccakf1600_xor_bytes with the bytes on its  *)
 (* stack, and sets the position to the rate 168. It is verified in the whole *)

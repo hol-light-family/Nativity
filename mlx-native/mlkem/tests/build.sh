@@ -2,7 +2,7 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
 
-# Build the objects under test with the rules of mlx-native/Makefile
+# Build the objects under test with the rules of Makefile
 # (which preprocess from stdin, check for x18 and assemble for the SHA3
 # extension on AArch64, and build the kernels that the API takes from
 # s2n-bignum with s2n-bignum's own Makefiles), and collect them in WORK/obj,

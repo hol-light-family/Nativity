@@ -7,7 +7,7 @@
 (* The encapsulation of ML-KEM-1024 (FIPS 203 Algorithm 17, with the input   *)
 (* check of Algorithm 20). This is the code for mlkem1024_enc_derand from    *)
 (* mlkem-native's portable C implementation compiled by gcc 12 with -Os (see *)
-(* mlkem_native/README.md). It checks the encapsulation key with             *)
+(* mlkem/arm/README.md). It checks the encapsulation key with                *)
 (* mlkem1024_check_pk, and returns -4 if the check fails. Otherwise it       *)
 (* hashes the key with mlkem_sha3_256, computes K and r as G of the message  *)
 (* m (the 32 bytes at coins) followed by that hash with mlkem_sha3_512,      *)

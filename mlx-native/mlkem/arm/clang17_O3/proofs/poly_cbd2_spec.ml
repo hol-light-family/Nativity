@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Centered binomial distribution with eta = 2. This is the code for         *)
 (* mlkem_poly_cbd2 from mlkem-native's portable C implementation compiled by *)
-(* clang 17 with -O3 (see mlkem_native/README.md). It is verified in the     *)
+(* clang 17 with -O3 (see mlkem/arm/README.md). It is verified in the        *)
 (* whole image (see libmlkem.ml).                                            *)
 (*                                                                           *)
 (* The compiler has vectorized the loop, 32 coefficients per iteration from  *)

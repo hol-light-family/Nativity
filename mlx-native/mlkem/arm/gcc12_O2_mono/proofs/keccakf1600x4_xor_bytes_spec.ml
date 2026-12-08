@@ -7,7 +7,7 @@
 (* XOR of bytes into four Keccak states. This is the code for                *)
 (* mlk_keccakf1600x4_xor_bytes_c from mlkem-native's portable C              *)
 (* implementation compiled by gcc 12 with -O2 as one translation unit (see   *)
-(* mlkem_native/README.md). It is what mlkem_keccakf1600x4_xor_bytes is in   *)
+(* mlkem/arm/README.md). It is what mlkem_keccakf1600x4_xor_bytes is in      *)
 (* the separately compiled gcc12_O2 build, with the specification of that    *)
 (* function, with three differences. The compiler has inlined the four       *)
 (* calls of mlkem_keccakf1600_xor_bytes into it as four loops, which do not  *)

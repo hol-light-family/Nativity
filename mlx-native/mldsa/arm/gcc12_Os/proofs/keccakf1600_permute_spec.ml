@@ -7,7 +7,7 @@
 (* Keccak-f1600 permutation.                                                 *)
 (* This is the code for mldsa_keccakf1600_permute from mldsa-native's        *)
 (* portable C implementation compiled by gcc 12 with -Os (see                *)
-(* mldsa_native/README.md). Unlike the hand-written kernels, it reads its    *)
+(* mldsa/arm/README.md). Unlike the hand-written kernels, it reads its       *)
 (* table of round constants from the read-only data rather than taking it    *)
 (* as an argument. Its loop does two rounds in each of 12 iterations, with   *)
 (* the 25 lanes of the state in registers and on the stack and the round     *)
@@ -899,8 +899,8 @@ let MLDSA_NATIVE_KECCAKF1600_PERMUTE_GCC12_OS_IMAGE_SUBROUTINE_SAFE =
 (* ------------------------------------------------------------------------- *)
 (* The same for the state as a 1600-bit word, read by wbytes, with the       *)
 (* permutation keccak_f1600 of spec/fips202/fips202.ml (see                  *)
-(* utils/keccak_f1600.ml), and tactics for callers, which carry the state  *)
-(* between calls as 200 bytes.                                               *)
+(* lib/arm/keccak_f1600.ml), and tactics for callers, which carry the      *)
+(* state between calls as 200 bytes.                                         *)
 (* ------------------------------------------------------------------------- *)
 
 let MLDSA_NATIVE_KECCAKF1600_PERMUTE_GCC12_OS_IMAGE_SUBROUTINE_CORRECT_F1600_STMT =

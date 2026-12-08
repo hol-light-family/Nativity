@@ -14,9 +14,9 @@ needs "mldsa/arm/lib/mldsa_native_hints.ml";;
 (* ------------------------------------------------------------------------- *)
 (* Correctness, constant time and memory safety together, with one loop over *)
 (* the iterations of both loops of the code, as GLUE_SUH_FULL_TAC of         *)
-(* utils/mldsa_native_hints.ml does it. At the head of the first loop, x1 is *)
-(* the address of the byte of the hints at the position and w3 the           *)
-(* position.                                                                 *)
+(* mldsa/arm/lib/mldsa_native_hints.ml does it. At the head of the first     *)
+(* loop, x1 is the address of the byte of the hints at the position and w3   *)
+(* the position.                                                             *)
 (* ------------------------------------------------------------------------- *)
 
 let MLDSA_NATIVE_SIG_UNPACK_HINTS_87_GCC12_O2_REDUCED_RAM_IMAGE_SUBROUTINE_FULL = prove

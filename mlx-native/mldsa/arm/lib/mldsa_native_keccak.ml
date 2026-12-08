@@ -5,8 +5,8 @@
 
 (* ========================================================================= *)
 (* Lemmas for the proofs of mldsa-native's Keccak code that do not depend on *)
-(* the build, copied from utils/mlkem_native.ml (which is not loaded, see    *)
-(* utils/mldsa_native.ml).                                                   *)
+(* the build, the same as those of mlkem/arm/lib/mlkem_native.ml (which is   *)
+(* not loaded, see mldsa/arm/lib/mldsa_native.ml).                           *)
 (* ========================================================================= *)
 
 needs "mldsa/arm/lib/mldsa_native.ml";;

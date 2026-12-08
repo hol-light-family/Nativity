@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Squeezing whole blocks from four Keccak states. This is the code for the  *)
 (* static function mlk_keccak_squeezeblocks_x4 from mlkem-native's portable  *)
-(* C implementation compiled by gcc 12 with -Os (see mlkem_native/README.md),*)
+(* C implementation compiled by gcc 12 with -Os (see mlkem/arm/README.md),*)
 (* which is used by its fourfold SHAKE128 and SHAKE256 functions. For each   *)
 (* of nblocks blocks it permutes the four states and then extracts the first *)
 (* r bytes of each. It is verified in the whole image (see libmlkem.ml),     *)

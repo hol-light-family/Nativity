@@ -7,7 +7,7 @@
 (* Finalizing the absorbing into a SHAKE256 context: the statement. This is  *)
 (* the code for mldsa_shake256_finalize (mld_shake256_finalize in fips202.c, *)
 (* with keccak_finalize inlined) from mldsa-native's portable C              *)
-(* implementation compiled by gcc 12 with -O2 (see mldsa_native/README.md),  *)
+(* implementation compiled by gcc 12 with -O2 (see mldsa/x86/README.md),     *)
 (* which XORs the domain separation byte 0x1F at the position and the byte   *)
 (* 0x80 at the end 135 of the block into the state, by two calls of          *)
 (* mldsa_keccakf1600_xor_bytes with the bytes on its stack, and sets the     *)
@@ -15,7 +15,7 @@
 (* libmldsa.ml) against mld_keccak_finalize of                               *)
 (* mldsa/model/mldsa_native_fips202.ml, for a position up to the rate, as    *)
 (* the C code requires. Unlike the AArch64 code, it has no stack guard (see  *)
-(* mldsa_native/README.md). It is also shown to be constant time and memory  *)
+(* mldsa/x86/README.md). It is also shown to be constant time and memory     *)
 (* safe.                                                                     *)
 (* ========================================================================= *)
 

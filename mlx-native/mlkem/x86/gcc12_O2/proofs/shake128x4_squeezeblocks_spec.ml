@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Squeezing whole blocks from four SHAKE128 states. This is the code for    *)
 (* mlkem_shake128x4_squeezeblocks from mlkem-native's portable C             *)
-(* implementation compiled by gcc 12 with -O2 (see mlkem_native/README.md),  *)
+(* implementation compiled by gcc 12 with -O2 (see mlkem/x86/README.md),     *)
 (* which for each of nblocks blocks permutes the four states with            *)
 (* mlkem_keccakf1600x4_permute and then extracts the first 168 bytes of each *)
 (* with mlkem_keccakf1600x4_extract_bytes, passing its seventh argument on   *)

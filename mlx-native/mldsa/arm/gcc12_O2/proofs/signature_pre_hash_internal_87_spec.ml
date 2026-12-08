@@ -7,7 +7,7 @@
 (* Signing a pre-hash (HashML-DSA): the statement. This is the code for      *)
 (* mldsa87_signature_pre_hash_internal (mld_sign_signature_pre_hash_internal *)
 (* in sign.c, an external API function) from mldsa-native's portable C       *)
-(* implementation compiled by gcc 12 with -O2 (see mldsa_native/README.md),  *)
+(* implementation compiled by gcc 12 with -O2 (see mldsa/arm/README.md),     *)
 (* which returns -9 if hashalg is MLD_PREHASH_NONE (0) or if                 *)
 (* mldsa87_prepare_domain_separation_prefix rejects the context or the       *)
 (* pre-hash, and otherwise signs the prefix 1 || ctxlen || ctx || OID || ph  *)

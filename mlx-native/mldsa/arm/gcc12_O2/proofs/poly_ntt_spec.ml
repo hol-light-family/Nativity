@@ -7,7 +7,7 @@
 (* Forward number-theoretic transform: the statement. This is the code for   *)
 (* mldsa_poly_ntt (mld_poly_ntt in poly.c, which calls mld_poly_ntt_c) from  *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -O2 (see *)
-(* mldsa_native/README.md): three nested loops over the 8 layers, the blocks *)
+(* mldsa/arm/README.md): three nested loops over the 8 layers, the blocks    *)
 (* of a layer and the butterflies of a block, with the table mld_zetas from  *)
 (* the read-only data. It is verified in the whole image (see libmldsa.ml)   *)
 (* against mld_poly_ntt of mldsa/model/mldsa_native_poly.ml. It is also      *)

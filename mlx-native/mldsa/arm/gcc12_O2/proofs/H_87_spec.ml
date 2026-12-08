@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* SHAKE256 of up to three inputs: the statement. This is the code for       *)
 (* mld_H87 (mld_H in sign.c, for ML-DSA-87) from mldsa-native's portable C   *)
-(* implementation compiled by gcc 12 with -O2 (see mldsa_native/README.md),  *)
+(* implementation compiled by gcc 12 with -O2 (see mldsa/arm/README.md),     *)
 (* where the output length is fixed at 64 bytes: all the calls in ML-DSA-87  *)
 (* have outlen = 64 (the lengths of tr, mu, rhoprime and the challenge), so  *)
 (* the compiler has dropped the argument. It initializes a context on its    *)

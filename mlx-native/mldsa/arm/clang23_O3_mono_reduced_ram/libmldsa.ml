@@ -6,16 +6,16 @@
 (* ========================================================================= *)
 (* The code and read-only data of mldsa-native's libmldsa.so compiled by     *)
 (* clang 23 with -O3, in the monolithic layout and with                      *)
-(* MLD_CONFIG_REDUCE_RAM (see mldsa_native/clang23_O3_mono_reduced_ram/      *)
+(* MLD_CONFIG_REDUCE_RAM (see mldsa/arm/clang23_O3_mono_reduced_ram/         *)
 (* README.md), as one image, and the versions for it of the rules in         *)
-(* utils/mlkem_native_image.ml that transfer the results for the individual  *)
-(* functions to the same code in the image. Those rules do not depend on the *)
-(* library, only on the image. All the theorems about the image assume that  *)
-(* it is loaded at an address pc that is a multiple of 4096, as the dynamic  *)
-(* loader does, and that it does not wrap around the end of the address      *)
-(* space, i.e. pc + libmldsa_size <= 2 EXP 64. A function f in it is then at *)
-(* pc + f, with the names for the addresses and sizes in the binary that are *)
-(* listed in layout.ml.                                                      *)
+(* lib/arm/mlkem_native_image.ml that transfer the results for the           *)
+(* individual functions to the same code in the image. Those rules do not    *)
+(* depend on the library, only on the image. All the theorems about the      *)
+(* image assume that it is loaded at an address pc that is a multiple of     *)
+(* 4096, as the dynamic loader does, and that it does not wrap around the    *)
+(* end of the address space, i.e. pc + libmldsa_size <= 2 EXP 64. A function *)
+(* f in it is then at pc + f, with the names for the addresses and sizes in  *)
+(* the binary that are listed in layout.ml.                                  *)
 (* ========================================================================= *)
 
 needs "arm/proofs/base.ml";;
@@ -39,7 +39,7 @@ let () =
   then failwith "The size of the image is not libmldsa_size";;
 
 (* ------------------------------------------------------------------------- *)
-(* The rules of utils/mlkem_native_image.ml for this image.                  *)
+(* The rules of lib/arm/mlkem_native_image.ml for this image.                *)
 (* ------------------------------------------------------------------------- *)
 
 let MLDSA_NATIVE_IMAGE_CODE_RULE =
@@ -51,6 +51,6 @@ let MLDSA_NATIVE_IMAGE_DATA_RULE =
 let MLDSA_NATIVE_IMAGE_CONST_RULE =
   MLKEM_NATIVE_IMAGE_CONST_RULE_FOR mldsa_native_libmldsa_clang23_O3_mono_reduced_ram_mc;;
 
-(* The image for the tools of utils/ that simulate calls in it.             *)
+(* The image for the tools of mldsa/arm/lib/ that simulate calls in it.     *)
 
 mldsa_native_image := mldsa_native_libmldsa_clang23_O3_mono_reduced_ram_mc;;

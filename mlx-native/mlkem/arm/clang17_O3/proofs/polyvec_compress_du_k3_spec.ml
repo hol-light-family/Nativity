@@ -7,7 +7,7 @@
 (* Compression of a vector of 3 polynomials to 10 bits per coefficient. This *)
 (* is the code for mlkem768_polyvec_compress_du from mlkem-native's portable *)
 (* C implementation compiled by clang 17 with -O3 (see                         *)
-(* mlkem_native/README.md), which calls mlkem_poly_compress_d10 for each of  *)
+(* mlkem/arm/README.md), which calls mlkem_poly_compress_d10 for each of     *)
 (* the polynomials, the last time as a tail call. It is verified in the      *)
 (* whole image (see libmlkem.ml), using the theorems                         *)
 (* for mlkem_poly_compress_d10 in the image. Besides its own 32 bytes, the   *)

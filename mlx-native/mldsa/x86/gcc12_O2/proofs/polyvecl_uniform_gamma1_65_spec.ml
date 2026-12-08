@@ -7,7 +7,7 @@
 (* Sampling of the vector y of signing: the statement. This is the code for  *)
 (* mldsa65_polyvecl_uniform_gamma1 (mld_polyvecl_uniform_gamma1 in           *)
 (* polyvec.c) from mldsa-native's portable C implementation compiled by gcc  *)
-(* 12 with -O2 (see mldsa_native/README.md), which samples the first four    *)
+(* 12 with -O2 (see mldsa/x86/README.md), which samples the first four       *)
 (* polynomials with mldsa65_poly_uniform_gamma1_4x, with the nonces kappa to *)
 (* kappa + 3, and the fifth with mldsa65_poly_uniform_gamma1, in a tail      *)
 (* call, with kappa + 4 (all modulo 2^16, kappa being the low 16 bits of the *)

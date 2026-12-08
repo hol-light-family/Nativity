@@ -8,7 +8,7 @@
 (* into the functions of the clang23_O3_mono_reduced_ram image: XORing of    *)
 (* bytes into the Keccak state and extraction of bytes from it. Part 1: the  *)
 (* arithmetic of the state as a number and as bytes, and the tactics for     *)
-(* stepping code that XORs, copied from the proof of                         *)
+(* stepping code that XORs, the same as in the proof of                      *)
 (* mlkem_keccakf1600_xor_bytes of mlkem-native's clang17_O3 build            *)
 (* (mlkem/arm/clang17_O3/proofs/keccakf1600_xor_bytes_*.ml). Part 2: lemmas, *)
 (* from the head of a loop to its exit, for the four shapes of loop that     *)
@@ -16,8 +16,8 @@
 (* loops with a post-incremented pointer and with an index, the loop over    *)
 (* blocks of 8 bytes with D registers and the loop over blocks of 32 bytes   *)
 (* with Q registers), as generators of the lemma and its proof for the loop  *)
-(* labels and registers of an instance, like inline_loops.ml of              *)
-(* mlkem_native. Each lemma has the correctness and the events.              *)
+(* labels and registers of an instance, like mlkem/arm/lib/inline_loops.ml.  *)
+(* Each lemma has the correctness and the events.                            *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;

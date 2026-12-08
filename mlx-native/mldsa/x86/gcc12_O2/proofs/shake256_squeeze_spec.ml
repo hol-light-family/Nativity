@@ -7,7 +7,7 @@
 (* Squeezing bytes from a SHAKE256 context: the statement. This is the code  *)
 (* for mldsa_shake256_squeeze (mld_shake256_squeeze in fips202.c, with       *)
 (* keccak_squeeze inlined) from mldsa-native's portable C implementation     *)
-(* compiled by gcc 12 with -O2 (see mldsa_native/README.md), which copies    *)
+(* compiled by gcc 12 with -O2 (see mldsa/x86/README.md), which copies       *)
 (* the bytes of the state from the position on with                          *)
 (* mldsa_keccakf1600_extract_bytes, permuting it with                        *)
 (* mldsa_keccakf1600_permute whenever the position reaches the rate 136 and  *)

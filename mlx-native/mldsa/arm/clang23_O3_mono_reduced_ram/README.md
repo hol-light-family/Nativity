@@ -53,7 +53,7 @@ python3 mldsa/arm/scripts/gen_libmldsa_s.py \
   <mldsa-native>/binaries/aarch64/reduced-ram/multilevel-mono/clang23/O3/libmldsa.so \
   mldsa_native_libmldsa_clang23_O3_mono_reduced_ram \
   "clang 23, -O3, monolithic, reduced RAM" \
-  binaries/aarch64/reduced-ram/multilevel-mono/clang23/O3/libmldsa.so $PWD/s2n-bignum/include \
+  binaries/aarch64/reduced-ram/multilevel-mono/clang23/O3/libmldsa.so $PWD/../s2n-bignum/include \
   > mldsa/arm/clang23_O3_mono_reduced_ram/libmldsa.S
 python3 mldsa/arm/scripts/gen_layout.py --dwarf \
   --name aarch64/reduced-ram/multilevel-mono/clang23/O3/libmldsa.so \
@@ -115,9 +115,10 @@ unchanged. What differs is what the code forces:
    `prepare_domain_separation_prefix` and the pre-hash functions that call
    it.
 
-The instructions of this build that the model did not decode before are
-LDPSW, LDP and STP of S registers, LDUR and STUR of B registers and NEG
-(vector).
+This build uses LDPSW, LDP and STP of S registers, LDUR and STUR of B
+registers and NEG (vector), which are among the instructions that the
+commits of `nativity-base` add to the model (see "The s2n-bignum
+submodule" in `mlx-native/README.md`).
 
 The code of a function inlined into its callers cannot be proved once, as a
 subroutine. As for mlkem-native's monolithic build
@@ -138,6 +139,6 @@ It states, proves and closes 212 contracts, and gives the FULL, CORRECT
 and SAFE theorems of the 42 API functions and the 78 FIPS 204 theorems
 with no assumptions. The lemma files that only one proof file loads run
 inside its job; the others are loaded, and their lemmas proved, one after
-the other before the jobs. The link took 8814 s with `HOL_PAR=1` on 8
+the other before the jobs. The link takes 8814 s with `HOL_PAR=1` on 8
 domains of CPUs 0-31 of the machine of the reference configuration in
-`mlx-native/README.md`, of which the 68 jobs took 6603 s.
+`mlx-native/README.md`, of which the 68 jobs take 6603 s.

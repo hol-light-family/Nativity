@@ -17,10 +17,11 @@ let KPA44_EXEC = MLDSA_NATIVE_KEYPAIR_44_GCC12_O2_EXEC;;
 (* bottom of the 28331 bytes of stack below the return address, at           *)
 (* stackpointer + 28331; the code pushes RBP (the frame pointer), R13, R12   *)
 (* and RBX, from stackpointer + 28323 down to stackpointer + 28299, aligns   *)
-(* RSP to 32 bytes, at bot + 28268 (see utils/mldsa_native_realign.ml), and  *)
-(* reserves 32 bytes for the buffer of the random bytes, at bot + 28236,     *)
-(* below which mldsa44_keypair_internal uses the stack down to bot. The      *)
-(* events before a call are functions of the variables KPA44_ALLOWED.        *)
+(* RSP to 32 bytes, at bot + 28268 (see                                      *)
+(* mldsa/x86/lib/mldsa_native_realign.ml), and reserves 32 bytes for the     *)
+(* buffer of the random bytes, at bot + 28236, below which                   *)
+(* mldsa44_keypair_internal uses the stack down to bot. The events before a  *)
+(* call are functions of the variables KPA44_ALLOWED.                        *)
 (* ------------------------------------------------------------------------- *)
 
 let KPA44_ALLOWED =

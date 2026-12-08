@@ -6,7 +6,7 @@
 // AVX-512 version
 //
 // mlkem_gen_matrix_avx512 is the function mlkem_gen_matrix of
-// ../asm, from the same source assembled with
+// mlkem/x86/asm, from the same source assembled with
 // MLKEM_NATIVE2_AVX512 defined: it has the same contract, but calls the
 // AVX-512 Keccak-f1600 permutations sha3_keccak_f1600_avx512 and
 // sha3_keccak4_f1600_avx512 and the AVX-512 versions of the other

@@ -7,7 +7,7 @@
 (* SHAKE256 of up to three inputs: the statement. This is the code for       *)
 (* mld_H87 (mld_H in sign.c, for ML-DSA-87) from mldsa-native's portable C   *)
 (* implementation compiled by clang 23 with -O3 as a monolithic build with   *)
-(* MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), where the output      *)
+(* MLD_CONFIG_REDUCE_RAM (see mldsa/arm/README.md), where the output         *)
 (* length is fixed at 64 bytes: all the calls in ML-DSA-87 have outlen = 64  *)
 (* (the lengths of tr, mu, rhoprime and the challenge), so the compiler has  *)
 (* dropped the argument. Clang inlined the SHAKE256 functions: the function  *)

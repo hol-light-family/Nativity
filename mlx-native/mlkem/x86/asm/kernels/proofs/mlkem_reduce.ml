@@ -683,7 +683,7 @@ let MLKEM_REDUCE_NOIBT_WINDOWS_SUBROUTINE_SAFE = prove
   ASSUME_CALLEE_SAFETY_TAC MLKEM_REDUCE_SAFE "H_subth" THEN
   META_EXISTS_TAC THEN
 
-  (* Copied from functional correctness *)
+  (* As in the proof of functional correctness *)
   REPLICATE_TAC 3 GEN_TAC THEN
   WORD_FORALL_OFFSET_TAC 96 THEN
   REPEAT GEN_TAC THEN

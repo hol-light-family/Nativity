@@ -8,7 +8,7 @@
 (* code for mldsa65_signature (mld_sign_signature in sign.c, an external API *)
 (* function) from mldsa-native's portable C implementation compiled by clang *)
 (* 23 with -O3 as one translation unit with MLD_CONFIG_REDUCE_RAM (see       *)
-(* mldsa_native/README.md), which builds the prefix 0 || ctxlen || ctx of    *)
+(* mldsa/arm/README.md), which builds the prefix 0 || ctxlen || ctx of       *)
 (* pure ML-DSA in a buffer on the stack, with two byte stores and memcpy,    *)
 (* returning -9 (MLD_ERR_INVALID_ARG) if ctxlen > 255, gets the 32 bytes of  *)
 (* rnd with randombytes, returning -3 if that fails, and signs the message   *)

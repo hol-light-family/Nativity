@@ -10,7 +10,7 @@
 (* so is this proof (mlkem_native_keccakf1600_permute_gcc12_O2.ml of the x86 *)
 (* proofs of mlkem-native), with the statements in the form of those for     *)
 (* AArch64: the code is first verified as a separate object, transcribed in  *)
-(* mldsa_native/gcc12_O2/keccakf1600_permute.S with its table of round       *)
+(* mldsa/x86/gcc12_O2/keccakf1600_permute.S with its table of round          *)
 (* constants as a parameter, and the result is transferred to the image.     *)
 (* ========================================================================= *)
 

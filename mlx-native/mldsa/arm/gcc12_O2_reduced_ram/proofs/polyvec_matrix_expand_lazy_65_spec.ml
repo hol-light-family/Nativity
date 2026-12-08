@@ -8,7 +8,7 @@
 (* code for mldsa65_polyvec_matrix_expand_lazy                               *)
 (* (mld_polyvec_matrix_expand_lazy in polyvec_lazy.c) from mldsa-native's    *)
 (* portable C implementation compiled by gcc 12 with -O2 and                 *)
-(* MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md). With                  *)
+(* MLD_CONFIG_REDUCE_RAM (see mldsa/arm/README.md). With                     *)
 (* MLD_CONFIG_REDUCE_RAM the matrix is not stored: the structure             *)
 (* mld_polymat_lazy at mat has a polynomial cur (1024 bytes) for one entry   *)
 (* at a time, and the 32 bytes of rho at offset 1024, from which             *)

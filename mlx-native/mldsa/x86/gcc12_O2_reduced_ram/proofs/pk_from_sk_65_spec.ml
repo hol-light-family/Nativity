@@ -7,7 +7,7 @@
 (* The public key of a secret key: the statement. This is the code for       *)
 (* mldsa65_pk_from_sk (mld_sign_pk_from_sk in sign.c) from mldsa-native's    *)
 (* portable C implementation compiled by gcc 12 with -O2 and                 *)
-(* MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which copies rho, the *)
+(* MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md), which copies rho, the    *)
 (* key and tr from the secret key, unpacks s1 with                           *)
 (* mldsa65_polyvecl_unpack_eta and checks it and s2 with                     *)
 (* mldsa65_polyvecl_chknorm and mldsa65_polyveck_unpack_eta_chknorm,         *)

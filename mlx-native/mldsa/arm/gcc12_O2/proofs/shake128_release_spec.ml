@@ -7,7 +7,7 @@
 (* Zeroing of a SHAKE128 context: the statement. This is the code for        *)
 (* mldsa_shake128_release (mld_shake128_release in fips202.c) from           *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -O2 (see *)
-(* mldsa_native/README.md), which sets the 208 bytes of the context to zero, *)
+(* mldsa/arm/README.md), which sets the 208 bytes of the context to zero,    *)
 (* with the zeroing of mld_zeroize inlined as stores. It is also shown to be *)
 (* constant time and memory safe.                                            *)
 (* ========================================================================= *)

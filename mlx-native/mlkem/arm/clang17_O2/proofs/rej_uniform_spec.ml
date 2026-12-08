@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Uniform rejection sampling for ML-KEM, as inlined by clang 17 with -O2.   *)
 (* At gcc -O2 the sampling is the function mlk_rej_uniform_c.constprop.0     *)
-(* (see mlkem_native/README.md), but clang -O2, like gcc -O3, inlines it     *)
+(* (see mlkem/arm/README.md), but clang -O2, like gcc -O3, inlines it        *)
 (* into its callers, mlkem_poly_rej_uniform and mlkem_poly_rej_uniform_x4,  *)
 (* which contain two and eight copies of its loop with different registers. *)
 (* This file has the lemmas about the samples, as at gcc -O3, and a tool     *)
@@ -355,7 +355,8 @@ let VAL_WORD64_EQ = assume_spec VAL_WORD64_EQ_STMT;;
 (*** Express the carry and zero flags of the comparisons of small 32-bit ***)
 (*** and 64-bit numbers in terms of the numbers, and decide them where   ***)
 (*** possible, keeping the facts used (which DECIDE_FLAGS_TAC in         ***)
-(*** utils/mlkem_native.ml does not, e.g. 255 <= c deciding a carry)     ***)
+(*** mlkem/arm/lib/mlkem_native.ml does not, e.g. 255 <= c deciding a    ***)
+(*** carry)                                                              ***)
 
 let rej_undecided_czflags asl =
   mapfilter (fun (_,th) ->

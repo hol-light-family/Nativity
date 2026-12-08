@@ -12,11 +12,11 @@ needs "mldsa/arm/lib/mldsa_native_top.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Correctness, constant time and memory safety together, by PFS_FULL_TAC of *)
-(* utils/mldsa_native_top.ml, given the parameter set (k = 4, l = 4, eta =   *)
-(* 2, 96 bytes for a packed polynomial of s1 and s2), the sizes of the keys, *)
-(* the stack (30736 bytes, 7120 of them for the function), the theorems for  *)
-(* the callees, and the value of x28 in the loop over the 104 chunks of t0   *)
-(* (sk + 512, the packed s2).                                                *)
+(* mldsa/arm/lib/mldsa_native_top.ml, given the parameter set (k = 4, l = 4, *)
+(* eta = 2, 96 bytes for a packed polynomial of s1 and s2), the sizes of the *)
+(* keys, the stack (30736 bytes, 7120 of them for the function), the         *)
+(* theorems for the callees, and the value of x28 in the loop over the 104   *)
+(* chunks of t0 (sk + 512, the packed s2).                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let MLDSA_NATIVE_PK_FROM_SK_44_GCC12_O2_IMAGE_SUBROUTINE_FULL = prove

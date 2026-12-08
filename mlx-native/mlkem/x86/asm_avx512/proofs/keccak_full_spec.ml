@@ -10,10 +10,10 @@
 (* sha3_keccak4_f1600_avx512 (four states), for callers that need both facts *)
 (* about the same final state, e.g. when their later control flow depends on *)
 (* the permuted states: those of                                             *)
-(* mlkem/x86/asm_avx512/keccak_avx512_full.ml in the forms of                *)
-(* utils/mlkem_native2_keccak_full.ml for the AVX2 version, the x4 one in    *)
-(* the form of the theorem for sha3_keccak4_f1600_alt as in                  *)
-(* utils/mlkem_native2_avx512_noise.ml.                                      *)
+(* mlkem/x86/asm_avx512/proofs/keccak_avx512_full_spec.ml in the forms of    *)
+(* mlkem/x86/asm/proofs/keccak_full_spec.ml for the AVX2 version, the x4 one *)
+(* in the form of the theorem for sha3_keccak4_f1600_alt as in               *)
+(* mlkem/x86/asm_avx512/proofs/noise_spec.ml.                                *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;
@@ -91,7 +91,7 @@ let SHA3_KECCAK_F1600_AVX512_IMAGE_FULL_F1600 = assume_spec SHA3_KECCAK_F1600_AV
 (* words, from SHA3_KECCAK4_F1600_AVX512_SUBROUTINE_FULL in the form of the  *)
 (* theorem for sha3_keccak4_f1600_alt (the two rho tables and its stack), as *)
 (* SHA3_KECCAK4_F1600_AVX512_SUBROUTINE_CORRECT_F1600 and                    *)
-(* _SUBROUTINE_SAFE_ALTFORM in utils/mlkem_native2_avx512_noise.ml.          *)
+(* _SUBROUTINE_SAFE_ALTFORM in mlkem/x86/asm_avx512/proofs/noise_spec.ml.    *)
 (* ------------------------------------------------------------------------- *)
 
 let SHA3_KECCAK4_F1600_AVX512_SUBROUTINE_FULL_F1600_STMT =

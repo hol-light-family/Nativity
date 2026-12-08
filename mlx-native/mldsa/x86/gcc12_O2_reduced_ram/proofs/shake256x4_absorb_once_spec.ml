@@ -7,7 +7,7 @@
 (* Absorbing four messages of the same length into four SHAKE256 states: the *)
 (* statement. This is the code for mldsa_shake256x4_absorb_once from         *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -O2 and  *)
-(* MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which zeroes the 800  *)
+(* MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md), which zeroes the 800     *)
 (* bytes of the context, inlined with REP STOSQ, so the direction flag must  *)
 (* be clear, as the ABI requires on entry, and then absorbs the messages     *)
 (* with the rate 136 of SHAKE256 as mld_keccak_absorb_once_x4 does, which    *)

@@ -13,7 +13,7 @@ needs "mldsa/arm/lib/mldsa_native_hints.ml";;
 (* ------------------------------------------------------------------------- *)
 (* Correctness, constant time and memory safety together, with one loop over *)
 (* the 1536 positions of the vector, as GLUE_PSH_FULL_TAC of                 *)
-(* utils/mldsa_native_hints.ml does it.                                      *)
+(* mldsa/arm/lib/mldsa_native_hints.ml does it.                              *)
 (* ------------------------------------------------------------------------- *)
 
 let MLDSA_NATIVE_PACK_SIG_H_65_GCC12_O2_IMAGE_SUBROUTINE_FULL = prove

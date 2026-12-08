@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Generation of the ML-KEM-768 matrix from a seed. This is the code for     *)
 (* mlkem768_gen_matrix from mlkem-native's portable C implementation         *)
-(* compiled by gcc 12 with -O3 (see mlkem_native/README.md), which copies    *)
+(* compiled by gcc 12 with -O3 (see mlkem/arm/README.md), which copies       *)
 (* the seed of 32 bytes into four buffers of 64 bytes on the stack, appends  *)
 (* the two indices of each entry of the matrix to it, samples the first      *)
 (* eight of the nine entries four at a time with mlkem_poly_rej_uniform_x4   *)

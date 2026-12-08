@@ -19,7 +19,7 @@
 # The scripts run on AArch64 (for mlkem/arm/asm) and on x86_64 (for
 # mlkem/x86/asm), chosen by the machine they run on (ARCH).
 
-T=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+T=$(CDPATH= cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 REPO=$(cd "$T/../.." && pwd)
 ARCH=${ARCH:-$(uname -m)}
 case $ARCH in
@@ -29,6 +29,9 @@ case $ARCH in
 esac
 WORK=${WORK:-$T/work}
 MLKEM_NATIVE_COMMIT=9b96caa137514c82a097a4251783769657826f6c
+# The release tag of https://github.com/usnistgov/ACVP-Server whose
+# ML-KEM files the ACVP tests use; fetch_vectors.py has their SHA-256
+ACVP_TAG=v1.1.0.43
 MLKEM_NATIVE=${MLKEM_NATIVE:-$WORK/mlkem-native}
 VECTORS=${VECTORS:-$WORK/vectors}
 if [ -z "${VALGRIND+set}" ]; then
@@ -44,9 +47,10 @@ CC=${CC:-gcc}
 if [ $ARCH = aarch64 ]; then
 
 # The objects of a build (see build.sh): the API, the middle layer and
-# the constants in mlkem/arm/asm, the new leaves in arm/mlkem, and
-# the existing functions they call (and mlkem_rej_uniform_VARIABLE_TIME,
-# which test_leaf compares with the new sampler).
+# the constants in mlkem/arm/asm, the new leaves in
+# mlkem/arm/asm/kernels, and the existing functions they call (and
+# mlkem_rej_uniform_VARIABLE_TIME, which test_leaf compares with the new
+# sampler).
 
 NATIVE2_OBJS="mlkem512 mlkem768 mlkem1024 mlkem_gen_matrix mlkem_getnoise
   mlkem_hash_h mlkem_hash_g mlkem_native2_constants"
@@ -69,30 +73,32 @@ ABI_STUB=$T/abi_stub.S
 # The directory of the code, and how to assemble a per-level file
 # preprocessed with extra flags (build.sh with CTFLAGS): asm_with FILE
 # FLAGS OUTPUT [WINDOWS_ABI], the last for x86_64 only (default 0), run
-# in mlx-native (REPO)
+# in mlx-native (REPO) and with the include paths of its Makefile,
+# failing if any step does
 
 ARCHDIR=arm
 asm_with() {
-  cat "$1" | gcc -E -I../s2n-bignum/include -Imlkem/arm/asm $2 \
-    -xassembler-with-cpp - | tr ';' '\n' |
-    as -march=armv8.2-a+sha3 -march=armv8-a+crypto -o "$3" -
+  (set -o pipefail
+   cat "$1" | gcc -E -I../s2n-bignum/include -Imlkem/arm/asm $2 \
+     -xassembler-with-cpp - | tr ';' '\n' |
+     as -march=armv8.2-a+sha3 -march=armv8-a+crypto -o "$3" -)
 }
 
 else
 
-# On x86_64 the objects are those of mlkem/x86/asm, x86/mlkem and
-# x86/sha3 (filled in as they are written): the new leaves, with the same
-# names and contracts as on AArch64, mlkem-native's compress and
-# decompress kernels (mlkem_compress_d4_x86 and so on, which take their
-# tables from the constants block), and the existing x86 kernels
-# (mlkem_frombytes and mlkem_tobytes in the custom NTT order of the x86
-# backend, and mlkem_unpack into it), and among the Keccak kernels also
+# On x86_64 the objects are those of mlkem/x86/asm,
+# mlkem/x86/asm/kernels, x86/mlkem and x86/sha3 (filled in as they are
+# written): the new leaves, with the same names and contracts as on
+# AArch64, mlkem-native's compress and decompress kernels
+# (mlkem_compress_d4_x86 and so on, which take their tables from the
+# constants block), and the existing x86 kernels (mlkem_frombytes and
+# mlkem_tobytes in the custom NTT order of the x86 backend, and
+# mlkem_unpack into it), and among the Keccak kernels also
 # sha3_keccak_f1600_alt2, which mlkem_native2 does not use, for
-# test_leaf. There is no enforcement of IBT on
-# hosts without CET, so instead of the BTI runs the scripts check
-# statically that every global function starts with endbr64
-# (check_endbr.sh); leafmid.sh also checks that no instruction uses fs
-# or gs (check_noseg.sh).
+# test_leaf. There is no enforcement of IBT on hosts without CET, so
+# instead of the BTI runs the scripts check statically that every global
+# function starts with endbr64 (check_endbr.sh); leafmid.sh also checks
+# that no instruction uses fs or gs (check_noseg.sh).
 
 NATIVE2_OBJS="mlkem512 mlkem768 mlkem1024 mlkem_gen_matrix mlkem_getnoise
   mlkem_hash_h mlkem_hash_g mlkem_native2_constants"
@@ -118,8 +124,10 @@ AVX512_LEAF_OBJS="sha3_keccak_f1600_avx512 sha3_keccak4_f1600_avx512"
 
 ARCHDIR=x86
 asm_with() {
-  cat "$1" | gcc -E -I../s2n-bignum/include -Imlkem/x86/asm -DWINDOWS_ABI=${4:-0} $2 \
-    -xassembler-with-cpp - | tr ';' '\n' | as -o "$3" -
+  (set -o pipefail
+   cat "$1" | gcc -E -I../s2n-bignum/include -Imlkem/x86/asm \
+     -DWINDOWS_ABI=${4:-0} $2 -xassembler-with-cpp - | tr ';' '\n' |
+     as -o "$3" -)
 }
 
 fi

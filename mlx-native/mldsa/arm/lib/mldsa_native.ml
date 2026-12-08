@@ -6,9 +6,9 @@
 (* ========================================================================= *)
 (* Tools for the proofs of mldsa-native's compiled code that do not depend   *)
 (* on the build. The tactics for flags, small 32-bit numbers and ensures     *)
-(* goals are those of utils/mlkem_native.ml, which is not loaded here since  *)
-(* it loads common/mlkem_mldsa.ml, which the mldsa-native proofs do not      *)
-(* need.                                                                     *)
+(* goals are those of mlkem/arm/lib/mlkem_native.ml, which is not loaded     *)
+(* here since it loads common/mlkem_mldsa.ml, which the mldsa-native proofs  *)
+(* do not need.                                                              *)
 (* ========================================================================= *)
 
 (* The part that depends on AArch64; the rest is in                          *)

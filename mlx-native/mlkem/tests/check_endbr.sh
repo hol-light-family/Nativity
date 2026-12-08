@@ -10,7 +10,10 @@
 # usage: check_endbr.sh OBJECT...
 st=0; n=0
 for o in "$@"; do
-  for f in $(nm -g --defined-only "$o" | awk '$2 == "T" {print $3}'); do
+  if ! syms=$(nm -g --defined-only "$o"); then
+    echo "$o: nm failed"; st=1; continue
+  fi
+  for f in $(echo "$syms" | awk '$2 == "T" {print $3}'); do
     n=$((n + 1))
     first=$(objdump -d --no-show-raw-insn "$o" |
             awk -v f="<$f>:" '$2 == f {getline; print $2; exit}')
@@ -20,4 +23,5 @@ for o in "$@"; do
   done
 done
 echo "$n global functions checked"
+[ $n = 0 ] && { echo "no global function found"; st=1; }
 exit $st

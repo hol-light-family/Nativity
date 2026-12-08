@@ -5,12 +5,11 @@
 
 (* ========================================================================= *)
 (* The algorithms of FIPS 203 for the proofs of the API functions of         *)
-(* mlkem_native2 (mlkem/x86/asm/mlkem512.ml, mlkem768.ml and                 *)
-(* mlkem1024.ml): K-PKE key generation, encryption and decryption from the   *)
-(* coefficients the kernels compute, given as congruences mod q with bounds, *)
-(* for the three parameter sets. The lemmas are those of the proofs of the   *)
-(* compiled C of mlkem-native, with the vectors also given as blocks of      *)
-(* polynomials.                                                              *)
+(* mlkem_native2 (the proof files of mlkem/x86/asm for k = 2, 3, 4): K-PKE   *)
+(* key generation, encryption and decryption from the coefficients the       *)
+(* kernels compute, given as congruences mod q with bounds, for the three    *)
+(* parameter sets. The lemmas are those of the proofs of the compiled C of   *)
+(* mlkem-native, with the vectors also given as blocks of polynomials.       *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;

@@ -7,14 +7,14 @@
 (* Packing polynomial i of z into a signature: the statement. This is the    *)
 (* code for mldsa44_pack_sig_z (mld_pack_sig_z in packing.c) from            *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -Os      *)
-(* (see mldsa_native/README.md), a tail call of mldsa44_polyz_pack at offset *)
+(* (see mldsa/arm/README.md), a tail call of mldsa44_polyz_pack at offset    *)
 (* 32 + 576 * i of the signature. It is verified in the whole image (see     *)
 (* libmldsa.ml), using the theorems for mldsa44_polyz_pack, and shown to be  *)
 (* constant time and memory safe. As mldsa44_polyz_pack, it has a stack      *)
 (* frame, uses the stack guard and calls memset (through mld_zeroize), so    *)
 (* its statements carry the contract memset_full_contract of                 *)
-(* utils/mlkem_native_libc_full.ml and the address of the stack guard in the *)
-(* global offset table.                                                      *)
+(* lib/arm/mlkem_native_libc_full.ml and the address of the stack guard in   *)
+(* the global offset table.                                                  *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;

@@ -6,10 +6,10 @@ hand-written kernels in `../s2n-bignum/arm/mlkem`. The proofs of this code
 are done in the same way as for those kernels, with the same
 specifications. The aim is to explore what is involved in verifying
 compiler-generated rather than hand-written code. The code here is only
-used for the proofs and is not part of the s2n-bignum library. It also
-contains, as the build `asm`, an implementation of mlkem-native's API in
-hand-written assembly, on the kernels in `mlkem/arm/asm/kernels/` and
-s2n-bignum's `sha3_keccak_f1600` (see `asm/README.md`).
+used for the proofs. It also contains, as the build `asm`, an
+implementation of mlkem-native's API in hand-written assembly, on the
+kernels in `mlkem/arm/asm/kernels/` and s2n-bignum's `sha3_keccak_f1600`
+(see `asm/README.md`).
 
 [1]: https://github.com/pq-code-package/mlkem-native
 
@@ -40,7 +40,8 @@ compiler and the optimization level, `<build>` = `<compiler>_<level>`:
    `../s2n-bignum/arm/sha3/`) are proved from their standalone proofs (in
    `mlkem/arm/asm/kernels/proofs/` and `../s2n-bignum/arm/proofs/`), which
    the proof file of each kernel runs as its job. The rest of this file is
-   about the compiled builds.
+   about the compiled builds; "Hypotheses" in `asm/README.md` gives the
+   hypotheses and the trusted base of the theorems of `asm`.
 
 For a build, the directory `mlkem/arm/<build>` has the code and the
 claims at its top, and the spec and proof files in `proofs/`:
@@ -139,9 +140,10 @@ To add the proof of a function f to a build:
  - `python3 tools/native_proofs_mk.py mlkem arm <build> >
    mlkem/arm/<build>/proofs.mk` and `python3 tools/native_link.py mlkem
    arm <build> > mlkem/arm/<build>/link.ml` update the targets and the
-   link file. CI checks that these two files are what the generators
-   write (`tools/check-native-generated.py`, which checks all the builds
-   of both families and instruction sets).
+   link file. `make check-generated` checks that these two files are
+   what the generators write (`tools/check-native-generated.py`, which
+   checks all the builds of both families and instruction sets); it is
+   run by hand.
 
 `make mlkem/arm/<build>/proofs/f_proof.correct` runs the proofs of f, and
 `make mlkem/arm/<build>/link.correct` checks the whole build; the latter
@@ -154,9 +156,7 @@ build-proof.sh finds no new axiom).
 The proofs can run parts at the same time on several OCaml 5 domains,
 with the parallel backend of `../s2n-bignum/common/par.ml`; "Running proofs
 in parallel" in `../s2n-bignum/README.md` says how to enable it and what it
-needs of HOL Light, and "Reference run times" in the top-level
-`README.md` gives the reference configuration and the run time of each
-build. For example:
+needs of HOL Light. For example:
 
 ```
 make clean
@@ -196,7 +196,7 @@ general.
    in `../s2n-bignum/SOUNDNESS.md`).
  - That the machine code proved is the machine code of the binary. The
    proofs are about the code in `<build>/libmlkem.S` and in the `.S` files
-   of single functions, as assembled into the `.o` files by the top-level
+   of single functions, as assembled into the `.o` files by mlx-native's
    `Makefile`. `check_transcription.py` compares that code, byte for byte,
    with the code of the pre-built `libmlkem.so` (see "Checking a
    transcription"); it is run by hand against a checkout of mlkem-native,
@@ -237,6 +237,9 @@ of the link file (e.g. those of `mlkem768_keypair_derand` in
 `mlkem/arm/gcc12_O2/proofs/keypair_derand_k3_spec.ml`) and, for the
 functions that expand the matrix A, the `_IMAGE_SUBROUTINE_FIPS203` and
 `_IMAGE_SUBROUTINE_SAFE_FIPS203` theorems of `fips203.ml` of the build.
+The `_IMAGE_SUBROUTINE_FIPS203` theorems of `check_pk` and `check_sk`
+have the hypotheses of their `_CORRECT` theorems, and that the key (and,
+for `check_sk`, the ciphertext) has the length of the parameter set.
 
  - The image is loaded at a 4096-aligned `pc` and fits in the address space
    (`pc + libmlkem_size <= 2 EXP 64`), and the stack pointer is 16-aligned.
@@ -298,14 +301,8 @@ mlkem-native (commit `ce25e8a8d`, "binaries: Build the ML-KEM v2.1.0
 matrices"). These were built from the v2.1.0 release of mlkem-native
 (commit `4d69d6b03`) by its `scripts/build-binaries`, as recorded in
 `binaries/builds.json` there. All six binaries are in that commit of the
-branch, built with the same script from the same source commit. Their
-code and read-only data are byte for byte those of the binaries of
-commit `f6988e31` of the `binary` branch, built from commit `3979073e`
-shortly before the release: v2.1.0 changes the C sources only in
-comments, and its other changes are to the native backends, which these
-builds do not use. Only the build directory, which the linker records as
-`RUNPATH` in the dynamic string table of each image, differs. We use the
-"multilevel" builds (`examples/multilevel_build`), compiled with
+branch, built with the same script from the same source commit. We use
+the "multilevel" builds (`examples/multilevel_build`), compiled with
 `CFLAGS` set to `-O<level> -g -gdwarf-4 -gsplit-dwarf -fPIC`. The file
 `<compiler>_<level>/<function>.S`, with the symbol
 `mlkem_native_<function>_<compiler>_<level>`, contains the code of the
@@ -858,10 +855,8 @@ and otherwise it returns -5. The comparison of the ciphertexts and the
 selection of the shared secret are loops in constant time, which are
 verified with invariants. The code selects the shared secret in a buffer
 on its stack and copies it to `ss` once at the end, so `ss` is written
-only with the final value (this is the change of mlkem-native commit
-`948be12f5`, "Don't write rejection key to output buffer in decaps"). It
-has the same hypotheses as `mlkem768_indcpa_enc`, for the matrix from the
-seed in `dk`. Its theorem of
+only with the final value. It has the same hypotheses as
+`mlkem768_indcpa_enc`, for the matrix from the seed in `dk`. Its theorem of
 constant time and memory safety, with the same contracts, states that its
 events depend only on the addresses and on the encapsulation key and the
 hash stored in `dk`, which are public, and not on the rest of the key or on
@@ -915,6 +910,23 @@ and `..._IMAGE_SUBROUTINE_SAFE_FIPS203` (e.g.
 `MLKEM_FIPS203_DISCHARGE` of
 `mlkem/lib/mlkem_native_fips203_terminates.ml`;
 `link.ml` closes and prints them too.
+
+`fips203.ml` also states the CORRECT theorems of `mlkem<n>_check_pk` and
+`mlkem<n>_check_sk` with the input checks of FIPS 203, as
+`..._IMAGE_SUBROUTINE_FIPS203`, with `MLKEM_CHECK_PK_FIPS203` and
+`MLKEM_CHECK_SK_FIPS203` of `mlkem/lib/mlkem_native_fips203_checks.ml`.
+For an encapsulation key `ek` of 384 * k + 32 bytes at `pk`, `check_pk`
+returns 0 if `mlkem_ek_check p ek` holds, for the parameter set `p`, and
+-4 otherwise. For a decapsulation key `dk` of 768 * k + 96 bytes at
+`sk`, `check_sk` returns 0 if `mlkem_decaps_check p dk c` holds and -5
+otherwise, for every ciphertext `c` of 32 * (du * k + dv) bytes:
+`mlkem_decaps_check` is the check of Section 7.3 on both inputs, and of
+`c` it checks only the length, so the result does not depend on `c`,
+which `check_sk` does not read. The other hypotheses are those of the
+CORRECT theorems; in particular, those of `check_pk` on where the key
+lies cover only the 384 * k bytes that it reads. There are no such
+theorems of constant time and memory safety: those of `check_pk` and
+`check_sk` are not about the values of the key.
 
 ## The clang 17 -O3 image
 

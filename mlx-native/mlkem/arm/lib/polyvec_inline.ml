@@ -19,7 +19,7 @@
 (* of the polynomials as the result of the vector (the JOIN lemmas), so that *)
 (* the rest of the proof can use the specification of the wrapper. The       *)
 (* lemmas are for any k; the coefficients of a vector are as in              *)
-(* utils/mlkem_native_image.ml (POLYVEC_SPLIT_TAC and POLYVEC_JOIN_TAC).     *)
+(* lib/arm/mlkem_native_image.ml (POLYVEC_SPLIT_TAC and POLYVEC_JOIN_TAC).   *)
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)

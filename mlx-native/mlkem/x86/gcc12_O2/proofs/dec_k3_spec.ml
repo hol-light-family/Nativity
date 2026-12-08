@@ -7,7 +7,7 @@
 (* The decapsulation of ML-KEM-768 (FIPS 203 Algorithm 18, with the input    *)
 (* check of Algorithm 21). This is the code for mlkem768_dec from            *)
 (* mlkem-native's portable C implementation compiled by gcc 12 with -O2 (see *)
-(* mlkem_native/README.md). It checks the decapsulation key with             *)
+(* mlkem/x86/README.md). It checks the decapsulation key with                *)
 (* mlkem768_check_sk, and returns -5 if the check fails. Otherwise it        *)
 (* decrypts the ciphertext into m' with mlkem768_indcpa_dec, computes K' and *)
 (* r' as G of m' followed by the hash h in the key with mlkem_sha3_512,      *)

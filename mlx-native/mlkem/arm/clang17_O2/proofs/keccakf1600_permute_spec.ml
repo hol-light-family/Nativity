@@ -7,7 +7,7 @@
 (* Keccak-f1600 permutation.                                                 *)
 (* This is the code for mlkem_keccakf1600_permute from mlkem-native's        *)
 (* portable C implementation compiled by clang 17 with -O2 (see              *)
-(* mlkem_native/README.md). Like the gcc code it does two rounds in each     *)
+(* mlkem/arm/README.md). Like the gcc code it does two rounds in each        *)
 (* iteration of its loop and reads the round constants from the table in the *)
 (* read-only data, but it computes the address of the table inside the loop, *)
 (* keeps the round counter 2 * i in a register, and spills several lanes to  *)
@@ -842,8 +842,8 @@ let MLKEM_NATIVE_KECCAKF1600_PERMUTE_CLANG17_O2_IMAGE_SUBROUTINE_SAFE =
 (* ------------------------------------------------------------------------- *)
 (* The same for the state as a 1600-bit word, read by wbytes, with the       *)
 (* permutation keccak_f1600 of spec/fips202/fips202.ml (see                  *)
-(* utils/keccak_fips202.ml), and tactics for callers, which carry the state  *)
-(* between calls as 200 bytes.                                               *)
+(* lib/arm/keccak_fips202.ml), and tactics for callers, which carry the      *)
+(* state between calls as 200 bytes.                                         *)
 (* ------------------------------------------------------------------------- *)
 
 needs "lib/arm/keccak_fips202.ml";;

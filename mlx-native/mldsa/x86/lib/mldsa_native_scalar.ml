@@ -137,7 +137,7 @@ let XMM_EXISTSTOP_TAC top y =
 (* (and val(word n) = n is in the assumptions, from VAL_INT64_TAC), so       *)
 (* INDEX4_ADDR_TAC restates the assumptions about the coefficients at        *)
 (* word_add a (word(4 * i)) in that form, as INDEX_ADDR_TAC of               *)
-(* utils/mldsa_native.ml does for the 128-bit words at word_add a            *)
+(* mldsa/x86/lib/mldsa_native.ml does for the 128-bit words at word_add a    *)
 (* (word(16 * i)).                                                           *)
 (* ------------------------------------------------------------------------- *)
 
@@ -151,11 +151,11 @@ let INDEX4_ADDR_TAC =
 
 (* ------------------------------------------------------------------------- *)
 (* 32-bit values that the compiled code computes in 64-bit registers, as in  *)
-(* utils/mldsa_native.ml: a 32-bit value sign-extended (MOVSXD, CDQE) and    *)
-(* read back as 32 bits, the mask of the sign of a 32-bit value z, computed  *)
-(* by sign-extending it and shifting right by 31 (as mld_ct_cmask_neg_i32    *)
-(* does), and the 32-bit sums that LEA computes in 64 bits and truncates, as *)
-(* the simulation gives them.                                                *)
+(* mldsa/x86/lib/mldsa_native.ml: a 32-bit value sign-extended (MOVSXD,      *)
+(* CDQE) and read back as 32 bits, the mask of the sign of a 32-bit value z, *)
+(* computed by sign-extending it and shifting right by 31 (as                *)
+(* mld_ct_cmask_neg_i32 does), and the 32-bit sums that LEA computes in 64   *)
+(* bits and truncates, as the simulation gives them.                         *)
 (* ------------------------------------------------------------------------- *)
 
 let WORD_ZX_SX_32_64_32 = prove

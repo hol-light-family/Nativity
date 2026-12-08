@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Compression of a polynomial to 10 bits per coefficient. This is the code  *)
 (* for mlkem_poly_compress_d10 from mlkem-native's portable C implementation *)
-(* compiled by gcc 12 with -O2 (see mlkem_native/README.md). It is verified  *)
+(* compiled by gcc 12 with -O2 (see mlkem/x86/README.md). It is verified     *)
 (* in the whole image (see libmlkem.ml). It saves four registers on the      *)
 (* stack and computes the four 10-bit values for each five bytes of the      *)
 (* result into the eight bytes below them, in the red zone, so it is         *)

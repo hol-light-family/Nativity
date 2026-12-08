@@ -7,7 +7,7 @@
 (* Signing with external mu (randomized): the statement. This is the code    *)
 (* for mldsa65_signature_extmu (mld_sign_signature_extmu in sign.c, an       *)
 (* external API function) from mldsa-native's portable C implementation      *)
-(* compiled by gcc 12 with -O2 (see mldsa_native/README.md), which gets the  *)
+(* compiled by gcc 12 with -O2 (see mldsa/arm/README.md), which gets the     *)
 (* 32 bytes of rnd with randombytes, returning -3 if that fails, and         *)
 (* otherwise signs with the given mu with mldsa65_signature_internal, and    *)
 (* then zeroes rnd. It is verified in the whole image (see libmldsa.ml),     *)

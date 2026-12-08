@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* XOR of bytes into a Keccak state. This is the code for                    *)
 (* mldsa_keccakf1600_xor_bytes from mldsa-native's portable C implementation *)
-(* compiled by gcc 12 with -O2 (see mldsa_native/README.md), which XORs len  *)
+(* compiled by gcc 12 with -O2 (see mldsa/x86/README.md), which XORs len     *)
 (* bytes of data into the 200-byte state starting at byte off. It is         *)
 (* verified in the whole image (see libmldsa.ml). It is also shown to be     *)
 (* constant time and memory safe.                                            *)

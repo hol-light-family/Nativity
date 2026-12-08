@@ -20,10 +20,10 @@ let SPHI87_EXEC =
 (* bottom of the 16164 bytes of stack below the return address, at           *)
 (* stackpointer + 16164, with sk and hashalg above it; the code first        *)
 (* aligns RSP to 32 bytes, at bot + 16133 (see                               *)
-(* utils/mldsa_native_realign.ml), with R10 keeping the original RSP + 8,    *)
-(* and then pushes a copy of the return address, RBP (at bot + 16117, the    *)
-(* frame pointer), R14, R13, R12, R10 and RBX, and reserves the prefix, at   *)
-(* bot + 15717 with RSP. The call of the prefix has its return address at    *)
+(* mldsa/x86/lib/mldsa_native_realign.ml), with R10 keeping the original RSP *)
+(* + 8, and then pushes a copy of the return address, RBP (at bot + 16117,   *)
+(* the frame pointer), R14, R13, R12, R10 and RBX, and reserves the prefix,  *)
+(* at bot + 15717 with RSP. The call of the prefix has its return address at *)
 (* bot + 15709 (its frame the 64 bytes below it), and that of                *)
 (* mldsa87_signature_internal, above its two arguments on the stack (sk and  *)
 (* ext = 0), at bot + 15693, its frame the 15693 bytes at bot. The events    *)
@@ -61,7 +61,7 @@ let SPHI87_LE =
 let SPHI87_R_TAC j = X86_STEPS_TAC SPHI87_EXEC (j--(j + 14));;
 
 (*** From join2 at step k: the zeroing of the signature (see               ***)
-(*** utils/mldsa_native_signing.ml), and then join3                        ***)
+(*** mldsa/x86/lib/mldsa_native_signing.ml), and then join3                ***)
 
 let SPHI87_Z_TAC k =
   X86_STEPS_TAC SPHI87_EXEC (k--(k + 8)) THEN

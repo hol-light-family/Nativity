@@ -9,7 +9,7 @@
 (* (mld_poly_use_hint_c in poly_kl.c, with mld_use_hint of rounding.h for    *)
 (* gamma2 = (q - 1) / 32, for ML-DSA-87) from mldsa-native's portable C      *)
 (* implementation compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see *)
-(* mldsa_native/README.md), which replaces each coefficient of a by its      *)
+(* mldsa/arm/README.md), which replaces each coefficient of a by its         *)
 (* corrected high part, branching on each hint. It is verified in the whole  *)
 (* image (see libmldsa.ml) against mld_poly_use_hint_32 of                   *)
 (* mldsa/model/mldsa_native_rounding.ml. It is also shown to be memory safe  *)

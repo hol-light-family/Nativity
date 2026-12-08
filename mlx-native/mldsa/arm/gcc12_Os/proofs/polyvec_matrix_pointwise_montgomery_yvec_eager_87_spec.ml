@@ -9,7 +9,7 @@
 (* mldsa87_polyvec_matrix_pointwise_montgomery_yvec_eager                    *)
 (* (mld_polyvec_matrix_pointwise_montgomery_yvec_eager in polyvec_lazy.c)    *)
 (* from mldsa-native's portable C implementation compiled by gcc 12 with -Os *)
-(* (see mldsa_native/README.md), which copies the vector y to the scratch    *)
+(* (see mldsa/arm/README.md), which copies the vector y to the scratch       *)
 (* vector with memcpy, transforms it with mldsa87_polyvecl_ntt, computes     *)
 (* each polynomial of the product with                                       *)
 (* mldsa87_polyvec_matrix_pointwise_montgomery_row_eager in a loop, and      *)
@@ -17,8 +17,9 @@
 (* call. It is verified in the whole image (see libmldsa.ml) against         *)
 (* mld_polyvec_matrix_pointwise_montgomery of                                *)
 (* mldsa/model/mldsa_native_polyvec.ml, using the theorems for the callees   *)
-(* and the contract memcpy_full_contract of utils/mldsa_native_libc.ml for   *)
-(* memcpy, and shown to be constant time and memory safe.                    *)
+(* and the contract memcpy_full_contract of                                  *)
+(* mldsa/arm/lib/mldsa_native_libc.ml for memcpy, and shown to be constant   *)
+(* time and memory safe.                                                     *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;
@@ -186,12 +187,7 @@ let MLDSA_NATIVE_POLYVEC_MATRIX_POINTWISE_MONTGOMERY_YVEC_EAGER_87_GCC12_OS_IMAG
                         [w,8192; mat,57344; y,7168; scratch,7168;
                          word_sub stackpointer (word 80),80;
                          word(pc + got_memcpy),8; ea,el;
-                         word(pc + rodata_mld_zetas),1024;
-                         word(pc + mldsa_poly_invntt_tomont_consts),48;
-                         word(pc +
-                           mldsa87_polyvecl_pointwise_acc_montgomery_const1),16;
-                         word(pc +
-                           mldsa87_polyvecl_pointwise_acc_montgomery_const2),16]
+                         word(pc + rodata_mld_zetas),1024]
                         [w,8192; scratch,7168;
                          word_sub stackpointer (word 80),80]))
                (MAYCHANGE_REGS_AND_FLAGS_PERMITTED_BY_ABI ,, MAYCHANGE [X18] ,,
@@ -240,12 +236,7 @@ let MLDSA_NATIVE_POLYVEC_MATRIX_POINTWISE_MONTGOMERY_YVEC_EAGER_87_GCC12_OS_IMAG
                         [w,8192; mat,57344; y,7168; scratch,7168;
                          word_sub stackpointer (word 80),80;
                          word(pc + got_memcpy),8; ea,el;
-                         word(pc + rodata_mld_zetas),1024;
-                         word(pc + mldsa_poly_invntt_tomont_consts),48;
-                         word(pc +
-                           mldsa87_polyvecl_pointwise_acc_montgomery_const1),16;
-                         word(pc +
-                           mldsa87_polyvecl_pointwise_acc_montgomery_const2),16]
+                         word(pc + rodata_mld_zetas),1024]
                         [w,8192; scratch,7168;
                          word_sub stackpointer (word 80),80]))
                (MAYCHANGE_REGS_AND_FLAGS_PERMITTED_BY_ABI ,, MAYCHANGE [X18] ,,

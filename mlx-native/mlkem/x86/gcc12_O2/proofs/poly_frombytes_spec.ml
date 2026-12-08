@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Unpacking of a polynomial from bytes, 12 bits per coefficient. This is    *)
 (* the code for mlkem_poly_frombytes from mlkem-native's portable C          *)
-(* implementation compiled by gcc 12 with -O2 (see mlkem_native/README.md).  *)
+(* implementation compiled by gcc 12 with -O2 (see mlkem/x86/README.md).     *)
 (* It is verified in the whole image (see libmlkem.ml). As in mlkem_decode   *)
 (* in spec/fips203/fips203.ml, the bytes are given as a number n, with       *)
 (* coefficient i being bits 12 * i to 12 * i + 11 of n.                      *)

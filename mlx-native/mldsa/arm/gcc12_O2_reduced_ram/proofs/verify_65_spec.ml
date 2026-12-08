@@ -7,7 +7,7 @@
 (* Verifying a signature of a message (pure ML-DSA): the statement. This is  *)
 (* the code for mldsa65_verify (mld_sign_verify in sign.c, an external API   *)
 (* function) from mldsa-native's portable C implementation compiled by gcc   *)
-(* 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which *)
+(* 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see mldsa/arm/README.md), which    *)
 (* builds the prefix 0 || ctxlen || ctx of pure ML-DSA with                  *)
 (* mldsa65_prepare_domain_separation_prefix, returning -9 if ctxlen > 255,   *)
 (* and otherwise verifies with mldsa65_verify_internal, and zeroes the       *)

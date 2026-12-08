@@ -374,10 +374,10 @@ let MLD_PREFIX_HASH_SPLIT0 = prove
 (* events, in the goal and in a copy of the assumption on the events before  *)
 (* the split (with e2 = ... used there), so that each part is discharged by  *)
 (* the assumption on it (cf. MLD_H_DISCHARGE_TAC of                          *)
-(* utils/mldsa_native_hash.ml), after tac (e.g. an abbreviation of a value   *)
-(* in the addresses, as CONTAINED_TAC ignores the assumptions with val). The *)
-(* variable e2 must stay in the assumptions, so that the meta-variable for   *)
-(* the events of the postcondition gets another name.                        *)
+(* mldsa/x86/lib/mldsa_native_hash.ml), after tac (e.g. an abbreviation of a *)
+(* value in the addresses, as CONTAINED_TAC ignores the assumptions with     *)
+(* val). The variable e2 must stay in the assumptions, so that the           *)
+(* meta-variable for the events of the postcondition gets another name.      *)
 (* ------------------------------------------------------------------------- *)
 
 let MLD_PREFIX_DISCHARGE_TAC tac =

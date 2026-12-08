@@ -1163,21 +1163,6 @@ let ETA2_PROVE_ALL execth b =
   { labs = abs; lscan = sc; loscan = oc; lgs01 = g01; lgs2 = g2; lgs3 = g3;
     lt0 = t0; lt1 = t1 };;
 
-(*** The same statements as mk_thm stubs, for developing the main proof ***)
-
-let ETA2_STUB_ALL b =
-  let ss,os = ETA2_SCANS b in
-  let st tm = mk_thm([],tm) in
-  { labs = st(ETA_ABS_TM (b + 0xbc) (b + 0x290));
-    lscan = map (st o ESCAN_TM) ss; loscan = map (st o ESCAN_TM) os;
-    lgs01 = st(ETA_GS01_TM (b + 0x72c) (b + 0x85c) (el 0 os) (el 1 os));
-    lgs2 = st(ETA_GS1_TM (b + 0x85c) (b + 0x8dc) ETA2_GS2_FLAG (el 2 os) "" "" []);
-    lgs3 = st(ETA_GS1_TM (b + 0x8dc) (b + 0x960) ETA2_GS3_FLAG (el 3 os)
-               " /\\ nonoverlapping (a,1024) (word_add sp (word 76),4)" "; word_add sp (word 76),4" []);
-    lt0 = st(ETA_TST_TM (b + 0x618) ["X26";"X25";"X24";"X19"] [] (b + 0x638) (b + 0x99c));
-    lt1 = st(ETA_TST_TM (b + 0x960) ["X26";"X25";"X24";"X19"]
-               ["X1",1; "X16",2; "X11",3; "X2",0] (b + 0x644) (b + 0x99c)) };;
-
 let ETA_SQ1 = prove(`!S:1600 word. keccak_f1600 S = keccak_squeeze 1 S`,
   REWRITE_TAC[keccak_squeeze; ARITH_RULE `1 = SUC 0`] THEN REWRITE_TAC[keccak_squeeze]);;
 
@@ -1297,18 +1282,6 @@ let ETA4_PROVE_ALL execth b =
   let t1 = ETA_TIMED "T1" (fun () -> ETA_TST_PROVE execth e1 c1 s1 k1 x1) in
   { labs = abs; lscan = sc; loscan = oc; lgs01 = g01; lgs2 = g2; lgs3 = g3;
     lt0 = t0; lt1 = t1 };;
-
-let ETA4_STUB_ALL b =
-  let ss,os = ETA4_SCANS b in
-  let (e0,c0,s0,k0,x0),(e1,c1,s1,k1,x1) = ETA4_TSTS b in
-  let st tm = mk_thm([],tm) in
-  { labs = st(ETA_ABS_GEN_TM ETA4_ABS (b + 0xc0) (b + 0x29c));
-    lscan = map (st o ESCAN_TM) ss; loscan = map (st o ESCAN_TM) os;
-    lgs01 = st(ETA_GS01_GEN_TM ETA4_GS (b + 0x78c) (b + 0x87c) (el 0 os) (el 1 os));
-    lgs2 = st(ETA_GS1_TM (b + 0x87c) (b + 0x8dc) ETA2_GS2_FLAG (el 2 os) "" "" []);
-    lgs3 = st(ETA_GS1_TM (b + 0x8dc) (b + 0x940) ETA2_GS3_FLAG (el 3 os)
-               " /\\ nonoverlapping (a,1024) (word_add sp (word 76),4)" "; word_add sp (word 76),4" []);
-    lt0 = st(ETA_TST_TM e0 c0 s0 k0 x0); lt1 = st(ETA_TST_TM e1 c1 s1 k1 x1) };;
 
 (* ------------------------------------------------------------------------- *)
 (* The parameters of the main lemma of inline_eta4x_main.ml for each code:    *)

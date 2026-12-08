@@ -8,7 +8,7 @@
 (* mldsa65_verify_internal (mld_sign_verify_internal in sign.c) from         *)
 (* mldsa-native's portable C implementation compiled by clang 23 with -O3    *)
 (* and MLD_CONFIG_REDUCE_RAM, as one monolithic image (see                   *)
-(* mldsa_native/README.md). Clang has inlined most of the callees: the       *)
+(* mldsa/arm/README.md). Clang has inlined most of the callees: the          *)
 (* unpacking of z and of t1, the SHAKE256 sponge (init, absorb, finalize,    *)
 (* squeeze, release, with calls to keccakf1600_permute) and the hashing of   *)
 (* mu and of c~, the shift, pointwise product, subtraction, reduction and    *)
@@ -27,9 +27,9 @@
 (* mldsa/model/mldsa_native_sign.ml, using the theorems for the callees, the *)
 (* lemmas for the inlined loops of inline_sign.ml, and the contracts         *)
 (* memset_ret_full_contract and memcpy_full_contract (which mld_H calls) of  *)
-(* utils/mldsa_native_libc.ml, assuming that the sampling of the entries of  *)
-(* the matrix and of the challenge terminate, and shown to be constant time  *)
-(* and memory safe, with events depending on the                             *)
+(* mldsa/arm/lib/mldsa_native_libc.ml, assuming that the sampling of the     *)
+(* entries of the matrix and of the challenge terminate, and shown to be     *)
+(* constant time and memory safe, with events depending on the               *)
 (* signature, the message, the prefix and the public key, which are all      *)
 (* public.                                                                   *)
 (* ========================================================================= *)
@@ -46,7 +46,7 @@ needs "mldsa/arm/clang23_O3_mono_reduced_ram/proofs/poly_invntt_tomont_spec.ml";
 needs "mldsa/arm/clang23_O3_mono_reduced_ram/proofs/H_65_spec.ml";;
 needs "mldsa/arm/clang23_O3_mono_reduced_ram/libmldsa.ml";;
 
-(*** The code is in layout.ml (see mldsa_native/README.md for the binary). ***)
+(*** The code is in layout.ml (see mldsa/arm/README.md for the binary).    ***)
 
 let MLDSA_NATIVE_VERIFY_INTERNAL_65_CLANG23_O3_MONO_REDUCED_RAM_EXEC =
   ARM_MK_EXEC_RANGES_RULE mldsa_native_libmldsa_clang23_O3_mono_reduced_ram_mc

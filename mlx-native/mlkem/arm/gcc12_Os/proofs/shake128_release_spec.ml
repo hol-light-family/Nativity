@@ -6,11 +6,11 @@
 (* ========================================================================= *)
 (* Release of a SHAKE128 context. This is the code for                       *)
 (* mlkem_shake128_release from mlkem-native's portable C implementation      *)
-(* compiled by gcc 12 with -Os (see mlkem_native/README.md), which zeroes    *)
+(* compiled by gcc 12 with -Os (see mlkem/arm/README.md), which zeroes       *)
 (* the 224 bytes of the context with memset from the C library, called       *)
 (* through the PLT of the image. It is verified in the whole image (see      *)
 (* libmlkem.ml), assuming the contracts for memset in                        *)
-(* utils/mlkem_native_libc.ml.                                               *)
+(* lib/arm/mlkem_native_libc.ml.                                             *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;

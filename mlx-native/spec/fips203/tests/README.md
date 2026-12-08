@@ -25,8 +25,13 @@ material for the formal specifications in `spec/`:
  - `mlkem_eval.ml`: evaluation of the ML-KEM functions by proof
    (`MLKEM_EVAL_CONV`, `MLKEM_TOP_EVAL_CONV`), via the `KPKE_*_FIPS` theorems.
  - `mlkem_kat.ml`: known-answer tests on NIST ACVP vectors.
- - `vectors/*.ml`: the ACVP vectors used, as HOL terms.
+ - `vectors/*.ml`: the ACVP vectors used, as HOL terms. They are NIST's
+   data, under the license that ACVP-Server's README states for its
+   content, the NIST Software License (SPDX identifier `NIST-Software`).
+   Each file names its source and repeats the license notice.
  - `make_vectors.py`: generates `vectors/` from the ACVP JSON files.
+ - `acvp_files.py`: the ACVP-Server tag and the SHA-256 of the ACVP JSON
+   files that the Python scripts read.
  - `ref_mlkem.py`: a direct Python transcription of the HOL definitions in
    `spec/fips203/fips203.ml`, used for fast (non-formal) cross-checking.
  - `check_acvp.py`, `check_keychecks.py`: run `ref_mlkem.py` on all the ACVP
@@ -46,38 +51,53 @@ mlkem_kat "keygen512";;
 
 `mlkem_kat id` returns a theorem such as
 `|- mlkem_keygen_internal mlkem512 d z = (ek,dk)` with explicit byte lists
-and prints whether the result matches the expected value. The tests are
+and prints whether the result matches the expected value (`PASS` or
+`FAIL`); if it does not, `mlkem_kat` fails. The tests are
 named in `mlkem_kat_ids`: `keygenN`, `encapsN`, `decapsN_valid` and
 `decapsN_reject` for N = 512, 768 and 1024, where the last two use a valid
 ciphertext and an implicitly rejected one. Each takes from about 10 minutes
 to over an hour, almost all of it evaluating Keccak, so `mlkem_kat_all()`
 takes many hours, but the tests are independent and can be run in parallel
-HOL sessions.
+HOL sessions. `mlkem_kat_all()` runs every test, also after one has
+failed, and then fails, naming the failed tests, if any did.
 
 ## Running the Python checks
 
-These need the ACVP JSON files in a directory `ACVPDIR`, named
-`keygen_prompt.json` and `keygen_expected.json` (`prompt.json` and
-`expectedResults.json` from `gen-val/json-files/ML-KEM-keyGen-FIPS203` in
-https://github.com/usnistgov/ACVP-Server), and `encdec_prompt.json` and
-`encdec_expected.json` (the same from `ML-KEM-encapDecap-FIPS203`):
+These need the files `prompt.json` and `expectedResults.json` of
+`ML-KEM-keyGen-FIPS203` and `ML-KEM-encapDecap-FIPS203` in
+`gen-val/json-files` of https://github.com/usnistgov/ACVP-Server at the
+release tag v1.1.0.43, in a directory `ACVPDIR` laid out like
+`gen-val/json-files` (`ACVPDIR/ML-KEM-keyGen-FIPS203/prompt.json` and so
+on). `acvp_files.py` names the tag and the SHA-256 of each file, and the
+scripts fail unless the files have them. To fetch the files and run the
+checks:
 
 ```
+for d in ML-KEM-keyGen-FIPS203 ML-KEM-encapDecap-FIPS203; do
+  for f in prompt expectedResults; do
+    curl -sSfL --create-dirs -o ACVPDIR/$d/$f.json \
+      https://raw.githubusercontent.com/usnistgov/ACVP-Server/v1.1.0.43/gen-val/json-files/$d/$f.json
+  done
+done
 python3 -B spec/fips203/tests/check_acvp.py ACVPDIR 1000
 python3 -B spec/fips203/tests/check_keychecks.py ACVPDIR
 python3 -B spec/fips203/tests/make_vectors.py ACVPDIR spec/fips203/tests/vectors
 ```
 
 The second argument of `check_acvp.py` limits the number of test cases used
-from each test group. The vectors in `vectors/` were made from the files of
-the ACVP-Server master branch as of 2026-10-25.
+from each test group. The vectors in `vectors/` are made from these files.
+`make_vectors.py` takes, for each parameter set, the first keyGen and the
+first encapsulation test case and the first valid and the first rejected
+decapsulation test case, checks their expected results with
+`ref_mlkem.py`, and fails without writing anything unless the files give
+exactly one test case for each test.
 
 ## Results
 
-`check_acvp.py` and `check_keychecks.py` pass all 240 ACVP test cases (75
-keyGen, 105 encapsulation/decapsulation, 60 key checks). All 12 HOL tests
-pass. These are their CPU times when all 12 were run in parallel on one
-machine (alone, `keygen512` takes about 700 seconds):
+`check_acvp.py` and `check_keychecks.py` pass all 240 test cases of these
+files (75 keyGen, 105 encapsulation/decapsulation, 60 key checks). All 12
+HOL tests pass. These are their CPU times when all 12 run in parallel on
+one machine (alone, `keygen512` takes about 700 seconds):
 
 | Test          | ML-KEM-512 | ML-KEM-768 | ML-KEM-1024 |
 |---------------|-----------:|-----------:|------------:|

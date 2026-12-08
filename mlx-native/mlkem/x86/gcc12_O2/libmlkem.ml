@@ -5,17 +5,17 @@
 
 (* ========================================================================= *)
 (* The code and read-only data of mlkem-native's libmlkem.so for x86-64      *)
-(* compiled by gcc 12 with -O2 (see mlkem_native/README.md), as one image,   *)
-(* and the versions for it of the rules in utils/mlkem_native_image.ml       *)
-(* that transfer the results for the individual functions to the same code   *)
-(* in the image. The code refers to other code and data in the image only    *)
-(* by displacements from the instruction pointer, so the image works in the  *)
-(* same way wherever it is loaded, at an address pc, and a function f in it  *)
-(* is then at pc + f, with the names for the addresses and sizes in the      *)
-(* binary that are listed in layout.ml. The theorems about the image only    *)
-(* assume that pc is a multiple of 16, since the vectors of constants read   *)
-(* by SSE instructions must be aligned. (The dynamic loader puts it at a     *)
-(* multiple of 4096.)                                                        *)
+(* compiled by gcc 12 with -O2 (see mlkem/x86/README.md), as one image,      *)
+(* and the versions for it of the rules in                                   *)
+(* mlkem/x86/lib/mlkem_native_image.ml that transfer the results for the     *)
+(* individual functions to the same code in the image. The code refers to    *)
+(* other code and data in the image only by displacements from the           *)
+(* instruction pointer, so the image works in the same way wherever it is    *)
+(* loaded, at an address pc, and a function f in it is then at pc + f, with  *)
+(* the names for the addresses and sizes in the binary that are listed in    *)
+(* layout.ml. The theorems about the image only assume that pc is a multiple *)
+(* of 16, since the vectors of constants read by SSE instructions must be    *)
+(* aligned. (The dynamic loader puts it at a multiple of 4096.)              *)
 (* ========================================================================= *)
 
 needs "x86/proofs/base.ml";;
@@ -38,7 +38,7 @@ let () =
   then failwith "The size of the image is not libmlkem_size";;
 
 (* ------------------------------------------------------------------------- *)
-(* The rules of utils/mlkem_native_image.ml for this image.                  *)
+(* The rules of mlkem/x86/lib/mlkem_native_image.ml for this image.          *)
 (* ------------------------------------------------------------------------- *)
 
 let MLKEM_NATIVE_IMAGE_CODE_RULE =

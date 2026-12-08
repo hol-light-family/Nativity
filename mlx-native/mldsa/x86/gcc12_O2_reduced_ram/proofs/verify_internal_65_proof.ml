@@ -29,8 +29,8 @@ let VI65_ROW_FULL =
 (* after the hash and the compare of c~ otherwise. The number of rows done   *)
 (* is K: 6, or the first failing row plus 1. The code aligns its frame to 32 *)
 (* bytes, so that the addresses in it are at fixed offsets from bot          *)
-(* (utils/mldsa_native_realign.ml), a function of stackpointer, as the       *)
-(* events are once bot is expanded.                                          *)
+(* (mldsa/x86/lib/mldsa_native_realign.ml), a function of stackpointer, as   *)
+(* the events are once bot is expanded.                                      *)
 (* ------------------------------------------------------------------------- *)
 
 let VI65_ARGS =

@@ -7,7 +7,7 @@
 (* The decapsulation of ML-KEM-1024 (FIPS 203 Algorithm 18, with the input   *)
 (* check of Algorithm 21). This is the code for mlkem1024_dec from mlkem-    *)
 (* native's portable C implementation compiled by clang 17 with -O3 (see     *)
-(* mlkem_native/README.md). It checks the decapsulation key with             *)
+(* mlkem/arm/README.md). It checks the decapsulation key with                *)
 (* mlkem1024_check_sk, and returns -5 if the check fails. Otherwise it       *)
 (* decrypts the ciphertext into m' with mlkem1024_indcpa_dec, computes K'    *)
 (* and r' as G of m' followed by the hash h in the key with mlkem_sha3_512,  *)

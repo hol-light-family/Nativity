@@ -552,16 +552,16 @@ let PROVE_ETA2U fn loop exit ob regs =
 
 (* ------------------------------------------------------------------------- *)
 (* The squeezing of the 5 blocks (680 bytes) of SHAKE256 in the sampling of  *)
-(* y (mldsa_shake256_squeeze inlined into mld_poly_uniform_gamma1), as       *)
-(* x86-A's PU_B of inline_pu.ml for poly_uniform: from the test of the       *)
-(* position at the head (pos = 136, so the state is permuted before each     *)
-(* block), each iteration permutes the state at rsp0 + st with              *)
-(* mldsa_keccakf1600_permute and copies its first 136 bytes with memcpy to   *)
-(* rsp0 + buf + 136 i. The position, the number of bytes left, the offset    *)
-(* in the output, the length of the copy and the pointer to the state are in *)
-(* the registers pos, rem, off, len and sp (callee-saved, as the calls       *)
-(* preserve them); the callees use the 296 bytes of stack below rsp0. The    *)
-(* code of the loop starts at the label lo, below the head.                  *)
+(* y (mldsa_shake256_squeeze inlined into mld_poly_uniform_gamma1), as PU_B  *)
+(* of inline_pu.ml for poly_uniform: from the test of the position at the    *)
+(* head (pos = 136, so the state is permuted before each block), each        *)
+(* iteration permutes the state at rsp0 + st with mldsa_keccakf1600_permute  *)
+(* and copies its first 136 bytes with memcpy to rsp0 + buf + 136 i. The     *)
+(* position, the number of bytes left, the offset in the output, the length  *)
+(* of the copy and the pointer to the state are in the registers pos, rem,   *)
+(* off, len and sp (callee-saved, as the calls preserve them); the callees   *)
+(* use the 296 bytes of stack below rsp0. The code of the loop starts at the *)
+(* label lo, below the head.                                                 *)
 (* ------------------------------------------------------------------------- *)
 
 type sqz_cfg =
@@ -850,7 +850,7 @@ let PROVE_SQZ c = prove(SQZ_STMT c, SQZ_TAC c);;
 (* 0x80, the position 136 stored after the state, and the registers pos,     *)
 (* rem and off of the squeezing set to 136, 680 and 0. The state is then     *)
 (* mld_keccak_absorb_once 136 0x1F 66 M of mld_shake256_stream, assembled    *)
-(* from its pieces as x86-A's PU_A of inline_pu.ml does it.                  *)
+(* from its pieces as PU_A of inline_pu.ml does it.                          *)
 (* ------------------------------------------------------------------------- *)
 
 type g1a_cfg =

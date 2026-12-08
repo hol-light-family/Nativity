@@ -19,11 +19,12 @@ let SGX65_EXEC = MLDSA_NATIVE_SIGNATURE_EXTMU_65_CLANG23_O3_MONO_REDUCED_RAM_EXE
 (* bottom of the 14277 bytes of stack below the return address, at           *)
 (* stackpointer + 14277; the code pushes RBP (the frame pointer), R15, R14   *)
 (* and RBX, from stackpointer + 14269 down to stackpointer + 14245, aligns   *)
-(* RSP to 32 bytes, at bot + 14214 (see utils/mldsa_native_realign.ml), and  *)
-(* reserves the buffer rnd at bot + 14150, above the two arguments of        *)
-(* mldsa65_signature_internal on the stack (sk and ext = 1), whose frame is  *)
-(* the 14126 bytes at bot. The SSE stores that zero rnd need its alignment.  *)
-(* The events before a call are functions of the variables SGX65_ALLOWED.    *)
+(* RSP to 32 bytes, at bot + 14214 (see                                      *)
+(* mldsa/x86/lib/mldsa_native_realign.ml), and reserves the buffer rnd at    *)
+(* bot + 14150, above the two arguments of mldsa65_signature_internal on the *)
+(* stack (sk and ext = 1), whose frame is the 14126 bytes at bot. The SSE    *)
+(* stores that zero rnd need its alignment. The events before a call are     *)
+(* functions of the variables SGX65_ALLOWED.                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let SGX65_ALLOWED =

@@ -8,7 +8,7 @@
 (* rejection: the statement. This is the code for                            *)
 (* mldsa87_poly_uniform_eta_4x (mld_poly_uniform_eta_4x in poly_kl.c) from   *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -O2 (see *)
-(* mldsa_native/README.md), which extends the seed of 64 bytes with each of  *)
+(* mldsa/x86/README.md), which extends the seed of 64 bytes with each of     *)
 (* the four nonce bytes and a zero byte, absorbs the four into a fourfold    *)
 (* SHAKE256 state, squeezes 1 block of 136 bytes of each and samples the     *)
 (* coefficients from them with mld_rej_eta_c87, and then squeezes one more   *)

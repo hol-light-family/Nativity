@@ -6,11 +6,12 @@
 (* ========================================================================= *)
 (* Signing with the secret key, all the attempts (ML-DSA-87): the proof (see *)
 (* signature_internal_87_spec.ml), with the tools of                         *)
-(* utils/mldsa_native_signing.ml and utils/mldsa_native_signing_rr.ml, as    *)
-(* for AArch64, with the x86 code, whose frame is aligned to 32 bytes (see   *)
-(* utils/mldsa_native_realign.ml), the buffers and the pointers to them that *)
-(* the code saves being at fixed offsets from bot, the bottom of the aligned *)
-(* frame.                                                                    *)
+(* mldsa/x86/lib/mldsa_native_signing.ml and                                 *)
+(* mldsa/x86/lib/mldsa_native_signing_rr.ml, as for AArch64, with the x86    *)
+(* code, whose frame is aligned to 32 bytes (see                             *)
+(* mldsa/x86/lib/mldsa_native_realign.ml), the buffers and the pointers to   *)
+(* them that the code saves being at fixed offsets from bot, the bottom of   *)
+(* the aligned frame.                                                        *)
 (* ========================================================================= *)
 
 needs "mldsa/x86/gcc12_O2_reduced_ram/proofs/signature_internal_87_spec.ml";;
@@ -49,7 +50,7 @@ let SIGN87_MC = mldsa_native_libmldsa_gcc12_O2_reduced_ram_mc;;
 (* and the saved registers at + 15598 to + 15646. s1, s2 and t0 in the NTT   *)
 (* domain and y, which the code does not keep, are the vectors of the model  *)
 (* (SIGN87_S1H, SIGN87_S2H, SIGN87_T0H and mld_sign_y), polynomial by        *)
-(* polynomial (see utils/mldsa_native_signing_rr.ml).                        *)
+(* polynomial (see mldsa/x86/lib/mldsa_native_signing_rr.ml).                *)
 (* ------------------------------------------------------------------------- *)
 
 (* ------------------------------------------------------------------------- *)
@@ -1954,9 +1955,9 @@ let SIGN87_DECLASS_FACTS = prove
 (* is followed by another (i + 1 < N), the successful last one, or the last  *)
 (* one after which the signature is zeroed (9361 attempts, all rejected),    *)
 (* then those of the epilogue. The buffers are at fixed offsets from bot,    *)
-(* the bottom of the aligned frame (see utils/mldsa_native_realign.ml),      *)
-(* which REALIGN_UNBOT_TAC expands before the events are matched with the    *)
-(* template.                                                                 *)
+(* the bottom of the aligned frame (see                                      *)
+(* mldsa/x86/lib/mldsa_native_realign.ml), which REALIGN_UNBOT_TAC expands   *)
+(* before the events are matched with the template.                          *)
 (* ------------------------------------------------------------------------- *)
 
 let SIGN87_TEMPLATE =
@@ -2067,10 +2068,10 @@ let SIGN87_MCALL_TAC name ilist n =
 (* ------------------------------------------------------------------------- *)
 (* The start: the callees as assumptions, the template, the frame (with the  *)
 (* stack pointer at its bottom, the aligned part (bot,15662) of              *)
-(* utils/mldsa_native_realign.ml, since the code aligns the stack pointer    *)
-(* first, and the alignment of its buffers), the abbreviations rh and D (the *)
-(* arguments of the events), mu, the preserved registers and the facts about *)
-(* the attempts.                                                             *)
+(* mldsa/x86/lib/mldsa_native_realign.ml, since the code aligns the stack    *)
+(* pointer first, and the alignment of its buffers), the abbreviations rh    *)
+(* and D (the arguments of the events), mu, the preserved registers and the  *)
+(* facts about the attempts.                                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let SIGN87_START_TAC =

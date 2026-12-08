@@ -7,7 +7,7 @@
 (* Reduction of polynomial coefficients producing nonnegative remainders.    *)
 (* This is the code for mlk_poly_reduce_c from mlkem-native's portable C     *)
 (* implementation compiled by gcc 12 with -O2 as one translation unit (see   *)
-(* mlkem_native/README.md), which is the same as mlkem_poly_reduce of the    *)
+(* mlkem/arm/README.md), which is the same as mlkem_poly_reduce of the       *)
 (* separate -O2 and the -O3 builds, except for a NOP before the loop. It is  *)
 (* verified in the whole image (see libmlkem.ml), with the loop invariants   *)
 (* of the proof for the -O3 image.                                           *)

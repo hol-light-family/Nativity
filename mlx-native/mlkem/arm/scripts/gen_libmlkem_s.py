@@ -6,17 +6,19 @@
 #
 # Usage: gen_libmlkem_s.py BINARY SYMBOL TITLE BINPATH INCLUDE_DIR > libmlkem.S
 #
-# For example, in mlx-native:
+# For example, in mlx-native, with <mlkem-native> a checkout of the
+# binary-v2.1 branch of mlkem-native (see "Source of the code" in
+# mlkem/arm/README.md):
 #
 #   python3 mlkem/arm/scripts/gen_libmlkem_s.py \
-#     <mlkem-native>/binaries/multilevel/gcc12/O3/libmlkem.so \
+#     <mlkem-native>/binaries/aarch64/multilevel/gcc12/O3/libmlkem.so \
 #     mlkem_native_libmlkem_gcc12_O3 "gcc 12, -O3" \
-#     binaries/multilevel/gcc12/O3/libmlkem.so $PWD/s2n-bignum/include \
-#     > mlkem/arm/gcc12_O3/libmlkem.S
+#     binaries/aarch64/multilevel/gcc12/O3/libmlkem.so \
+#     $PWD/../s2n-bignum/include > mlkem/arm/gcc12_O3/libmlkem.S
 #
 #   SYMBOL   the symbol at the start, e.g. mlkem_native_libmlkem_clang17_O3
 #   TITLE    e.g. "clang 17, -O3"
-#   BINPATH  e.g. binaries/multilevel/clang17/O3/libmlkem.so
+#   BINPATH  e.g. binaries/aarch64/multilevel/clang17/O3/libmlkem.so
 #   INCLUDE_DIR  s2n-bignum's include directory, for assembling the result
 #
 # Every instruction is first written as objdump shows it, with branch

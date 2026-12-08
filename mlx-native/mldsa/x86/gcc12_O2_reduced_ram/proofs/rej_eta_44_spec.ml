@@ -8,7 +8,7 @@
 (* This is the code for mld_rej_eta_c44 (mld_rej_eta_c in poly_kl.c with     *)
 (* MLDSA_ETA = 2, for ML-DSA-44) from mldsa-native's portable C              *)
 (* implementation compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see *)
-(* mldsa_native/README.md), the function mld_rej_eta_c44.constprop.0 of the  *)
+(* mldsa/x86/README.md), the function mld_rej_eta_c44.constprop.0 of the     *)
 (* binary, which the compiler has specialized to the target 256 and the      *)
 (* buffer length 136 of all its calls. It is verified in the whole image     *)
 (* (see libmldsa.ml) against mld_rej_eta_list and mld_rej_eta_ctr of         *)

@@ -13,10 +13,10 @@
 (* test branches and which the calls get, are numbers of T in initial        *)
 (* segments of these lists, and the values that a call declassifies are a    *)
 (* sublist. As for the x86 code of mldsa_poly_uniform_4x, the frame is       *)
-(* aligned to 32 bytes (see utils/mldsa_native_realign.ml), and the test of  *)
-(* the loop takes one of two paths. The code copies the seed with 128-bit    *)
-(* SSE loads and stores, the stores aligned (MOVAPS), and loads the nonces   *)
-(* that the caller puts on the stack as 32-bit words.                        *)
+(* aligned to 32 bytes (see mldsa/x86/lib/mldsa_native_realign.ml), and the  *)
+(* test of the loop takes one of two paths. The code copies the seed with    *)
+(* 128-bit SSE loads and stores, the stores aligned (MOVAPS), and loads the  *)
+(* nonces that the caller puts on the stack as 32-bit words.                 *)
 (* ========================================================================= *)
 
 needs "mldsa/x86/gcc12_O2/proofs/poly_uniform_eta_4x_87_spec.ml";;

@@ -6,15 +6,16 @@
 (* ========================================================================= *)
 (* Known-answer tests: evaluate the HOL definitions of                       *)
 (* spec/fips203/fips203.ml by proof on NIST ACVP vectors (converted to HOL   *)
-(* terms in vectors/ by make_vectors.py), and check the results against the  *)
-(* expected values. For example                                              *)
+(* terms in spec/fips203/tests/vectors/ by make_vectors.py), and check the   *)
+(* results against the expected values. For example                          *)
 (*                                                                           *)
 (*   mlkem_kat "keygen512";;                                                 *)
 (*                                                                           *)
 (* returns a theorem |- mlkem_keygen_internal mlkem512 d z = (ek,dk) with    *)
-(* explicit byte lists, and reports whether ek and dk are as expected. Each  *)
-(* test takes 10-70 minutes, almost all of it in Keccak, so mlkem_kat_all    *)
-(* takes several hours; independent tests can be run in separate sessions.   *)
+(* explicit byte lists, and reports whether ek and dk are as expected; if    *)
+(* they are not, it fails. Each test takes 10-70 minutes, almost all of it   *)
+(* in Keccak, so mlkem_kat_all takes several hours; independent tests can be *)
+(* run in separate sessions.                                                 *)
 (* ========================================================================= *)
 
 needs "spec/fips203/tests/mlkem_eval.ml";;
@@ -58,6 +59,16 @@ let mlkem_kat id =
   let ok = rand(concl th) = expected && hyp th = [] in
   Printf.printf "KAT %s: %s (%.0f s)\n%!"
     id (if ok then "PASS" else "FAIL") (Sys.time() -. t0);
-  th;;
+  if ok then th else failwith ("mlkem_kat: " ^ id ^ ": unexpected result");;
 
-let mlkem_kat_all () = map mlkem_kat mlkem_kat_ids;;
+(* Run all the tests, also after one has failed, and then fail if any did.   *)
+
+let mlkem_kat_all () =
+  let run id =
+    try [mlkem_kat id]
+    with Failure s -> (Printf.printf "KAT %s: %s\n%!" id s; []) in
+  let results = map (fun id -> id,run id) mlkem_kat_ids in
+  match filter (fun (_,ths) -> ths = []) results with
+    [] -> flat (map snd results)
+  | failed -> failwith ("mlkem_kat_all: failed " ^
+                        String.concat ", " (map fst failed));;

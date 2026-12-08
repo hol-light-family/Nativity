@@ -7,7 +7,7 @@
 (* Absorbing a whole message into a Keccak state, with the padding. This is  *)
 (* the code for the static function mlk_keccak_absorb_once from mlkem-       *)
 (* native's portable C implementation compiled by gcc 12 with -O3 (see       *)
-(* mlkem_native/README.md), which is used by its SHA3-256 and SHAKE256       *)
+(* mlkem/arm/README.md), which is used by its SHA3-256 and SHAKE256          *)
 (* functions. At -O3, gcc has replaced it by a specialized copy              *)
 (* mlk_keccak_absorb_once.constprop.1 with the rate r fixed at 136, the rate *)
 (* of SHA3-256 and SHAKE256, so that it takes the arguments st, m, mlen and  *)

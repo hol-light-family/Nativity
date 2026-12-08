@@ -59,7 +59,7 @@ python3 mldsa/x86/scripts/gen_libmldsa_s.py \
   <build>/reduced-ram/multilevel/gcc12/O2/libmldsa.so \
   mldsa_native_libmldsa_gcc12_O2_reduced_ram \
   "gcc 12, -O2, MLD_CONFIG_REDUCE_RAM" \
-  reduced-ram/multilevel/gcc12/O2/libmldsa.so $PWD/s2n-bignum/include \
+  reduced-ram/multilevel/gcc12/O2/libmldsa.so $PWD/../s2n-bignum/include \
   > mldsa/x86/gcc12_O2_reduced_ram/libmldsa.S
 python3 mldsa/x86/scripts/gen_layout.py \
   --name reduced-ram/multilevel/gcc12/O2/libmldsa.so \
@@ -74,7 +74,7 @@ python3 tools/native_link.py mldsa x86 gcc12_O2_reduced_ram \
 ## Compared with the gcc 12 -O2 build
 
 The image has 176 functions, with the same names as the AArch64
-reduced-RAM binary of the `binary` branch, against 192:
+reduced-RAM build (`mldsa/arm/gcc12_O2_reduced_ram`), against 192:
 
  - 149 functions have the same code as in the gcc12_O2 build, up to
    addresses. For 113 of them the stack frame is also the same, and the

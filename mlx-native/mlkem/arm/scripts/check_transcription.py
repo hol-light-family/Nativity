@@ -13,7 +13,7 @@
 #   python3 mlkem/arm/scripts/check_transcription.py \
 #     mlkem/arm/gcc12_O2/poly_reduce.o \
 #     mlkem_native_poly_reduce_gcc12_O2 \
-#     <mlkem-native>/binaries/multilevel/gcc12/O2/libmlkem.so \
+#     <mlkem-native>/binaries/aarch64/multilevel/gcc12/O2/libmlkem.so \
 #     mlkem_poly_reduce
 #
 # If the code refers to read-only data using ADRP and ADD or LDR with

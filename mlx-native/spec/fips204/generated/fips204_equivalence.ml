@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
  *)
 
-(* Printed from the proved theorems; core/check.ml checks that each          *)
-(* statement is the conclusion of its theorem.                               *)
+(* Printed from the proved theorems; spec/fips204/generated/core/check.ml    *)
+(* checks that each statement is the conclusion of its theorem.              *)
 
 (* ========================================================================= *)
 (* The statements of the equivalence between the FIPS 204 model generated    *)
@@ -13,10 +13,11 @@
 (*                                                                           *)
 (* For the right input lengths, the generated ML-DSA function returns what   *)
 (* the handwritten function computes. The proofs and their tools are in      *)
-(* core/; none of the statements below mentions anything from there, except  *)
-(* the definitions that they use: xof_ok, top_prehash, lift_sign_result,     *)
-(* lift_sign_internal_result, lift_verify_result and lift_verify_bool (see   *)
-(* core/README.md).                                                          *)
+(* spec/fips204/generated/core/; none of the statements below mentions       *)
+(* anything from there, except the definitions that they use: xof_ok,        *)
+(* top_prehash, lift_sign_result, lift_sign_internal_result,                 *)
+(* lift_verify_result and lift_verify_bool (see                              *)
+(* spec/fips204/generated/core/README.md).                                   *)
 (*                                                                           *)
 (* Reading the statements:                                                   *)
 (*  - The handwritten signing functions take a bound on the attempts of the  *)

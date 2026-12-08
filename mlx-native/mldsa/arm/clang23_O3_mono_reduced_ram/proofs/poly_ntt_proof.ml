@@ -202,7 +202,7 @@ let NTT_FULL_TAC =
     if k = 8 then
       ARM_STEPS_TAC NTT_EXEC ((t+1) -- (t+5)) THEN MLKEM_NATIVE_ADRP_TAC THEN
       ARM_STEPS_TAC NTT_EXEC ((t+6) -- (t+7)) THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[SPECL [`pc:num`; `247592`] WORD_ADD])
+      RULE_ASSUM_TAC(REWRITE_RULE[SPECL [`pc:num`; `247576`] WORD_ADD])
     else ARM_STEPS_TAC NTT_EXEC ((t+1) -- (t+m)) in
   MAP_EVERY (fun k -> ASSUME_CALLEE_SAFETY_TAILED_TAC (el (k-1) NTT_LS) (hname k))
             (1 -- 12) THEN
@@ -221,7 +221,7 @@ let NTT_FULL_TAC =
      if k > 12 then
        ARM_STEPS_TAC NTT_EXEC ((t+1) -- (t+NTT_EPI)) THEN
        ENSURES_FINAL_STATE_TAC THEN ASM_REWRITE_TAC[mld_poly_ntt] THEN
-       RULE_ASSUM_TAC(REWRITE_RULE[SPECL [`pc:num`; `247592`] WORD_ADD]) THEN
+       RULE_ASSUM_TAC(REWRITE_RULE[SPECL [`pc:num`; `247576`] WORD_ADD]) THEN
        NTT_EVENTS_TAC
      else
        steps_before k t THEN

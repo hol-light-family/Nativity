@@ -7,7 +7,7 @@
 (* Packing the hints of a signature: the statement. This is the code for     *)
 (* mldsa87_pack_sig_h (mld_pack_sig_h in packing.c) from mldsa-native's      *)
 (* portable C implementation compiled by gcc 12 with -O2 (see                *)
-(* mldsa_native/README.md): for each of the 8 polynomials it unpacks w1 into *)
+(* mldsa/arm/README.md): for each of the 8 polynomials it unpacks w1 into    *)
 (* the scratch polynomial with mldsa_polyw1_unpack_32 and records the        *)
 (* coefficients with a hint, from w0 and w1, in the 83 bytes of the hints    *)
 (* (at offset 4544 of the signature), returning -1 if there are more than 75 *)

@@ -8,7 +8,7 @@
 (* in [-2,2]: the statement. This is the code for                            *)
 (* mldsa44_polyveck_unpack_eta_chknorm (mld_polyveck_unpack_eta_chknorm in   *)
 (* polyvec.c) from mldsa-native's portable C implementation compiled by gcc  *)
-(* 12 with -Os (see mldsa_native/README.md), which, for each polynomial in a *)
+(* 12 with -Os (see mldsa/arm/README.md), which, for each polynomial in a    *)
 (* loop, unpacks it to the scratch polynomial with mldsa44_polyeta_unpack    *)
 (* and ORs the result of mldsa_poly_chknorm for it. It is verified in the    *)
 (* whole image (see libmldsa.ml) against mld_polyvec_chknorm and             *)

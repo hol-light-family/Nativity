@@ -7,7 +7,7 @@
 (* Key generation with random bytes: the statement. This is the code for     *)
 (* mldsa87_keypair (mld_sign_keypair in sign.c, an external API function)    *)
 (* from mldsa-native's portable C implementation compiled by gcc 12 with -Os *)
-(* (see mldsa_native/README.md), which gets 32 random bytes with randombytes *)
+(* (see mldsa/arm/README.md), which gets 32 random bytes with randombytes    *)
 (* into a buffer on the stack, returns -3 (MLD_ERR_RNG_FAIL) if that fails,  *)
 (* and otherwise generates the keys from them with mldsa87_keypair_internal, *)
 (* and then zeroes the buffer with mld_zeroize_6 (a call of memset). It is   *)
@@ -211,13 +211,7 @@ let MLDSA_NATIVE_KEYPAIR_87_GCC12_OS_IMAGE_SUBROUTINE_FULL_STMT =
                           word(pc + got_memset),8;
                           word(pc + got_randombytes),8; ea,el;
                           word(pc + rodata_mld_KeccakF_RoundConstants),192;
-                          word(pc + rodata_mld_zetas),1024;
-                          word(pc + mldsa_poly_invntt_tomont_consts),48;
-                          word(pc + mldsa_poly_reduce_consts),16;
-                          word(pc +
-                           mldsa87_polyvecl_pointwise_acc_montgomery_const1),16;
-                          word(pc +
-                           mldsa87_polyvecl_pointwise_acc_montgomery_const2),16]
+                          word(pc + rodata_mld_zetas),1024]
                          [pk,2592; sk,4896;
                           word_sub stackpointer (word 72304),72304]))
                (MAYCHANGE_REGS_AND_FLAGS_PERMITTED_BY_ABI ,, MAYCHANGE [X18] ,,
@@ -289,13 +283,7 @@ let MLDSA_NATIVE_KEYPAIR_87_GCC12_OS_IMAGE_SUBROUTINE_SAFE_STMT =
                           word(pc + got_memset),8;
                           word(pc + got_randombytes),8; ea,el;
                           word(pc + rodata_mld_KeccakF_RoundConstants),192;
-                          word(pc + rodata_mld_zetas),1024;
-                          word(pc + mldsa_poly_invntt_tomont_consts),48;
-                          word(pc + mldsa_poly_reduce_consts),16;
-                          word(pc +
-                           mldsa87_polyvecl_pointwise_acc_montgomery_const1),16;
-                          word(pc +
-                           mldsa87_polyvecl_pointwise_acc_montgomery_const2),16]
+                          word(pc + rodata_mld_zetas),1024]
                          [pk,2592; sk,4896;
                           word_sub stackpointer (word 72304),72304]))
                (MAYCHANGE_REGS_AND_FLAGS_PERMITTED_BY_ABI ,, MAYCHANGE [X18] ,,

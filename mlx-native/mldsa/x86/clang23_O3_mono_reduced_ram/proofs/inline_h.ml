@@ -8,11 +8,11 @@
 (* 23 -O3 build (see H_*_spec.ml), which inline the SHAKE256 of up to three  *)
 (* inputs. The absorb of the first input starts at position 0 and has the    *)
 (* shape of the inlined SHAKE256 of mldsa*_signature_pre_hash_shake256, for  *)
-(* which x86-B's inline_sponge_*.ml have the lemmas; here they are stated    *)
-(* for any registers and any offset of the state from the stack pointer      *)
-(* (mld_H44 and mld_H65: data RBP, length R15, state at RSP + 16 in R14;     *)
-(* mld_H87: data RBP, length R15, state at RSP in RBX). So far: the loop     *)
-(* over the full blocks of 136 bytes (loop1), SPONGE_L1G.                    *)
+(* which inline_sponge_*.ml have the lemmas; here they are stated for any    *)
+(* registers and any offset of the state from the stack pointer (mld_H44 and *)
+(* mld_H65: data RBP, length R15, state at RSP + 16 in R14; mld_H87: data    *)
+(* RBP, length R15, state at RSP in RBX). This file has the lemma for the    *)
+(* loop over the full blocks of 136 bytes (loop1), SPONGE_L1G.               *)
 (* ========================================================================= *)
 
 needs "mldsa/x86/lib/mldsa_native_top.ml";;

@@ -10,7 +10,7 @@
 (* Besides __stack_chk_fail, which is only called when the check of the      *)
 (* stack guard fails, and so never in the proofs, the binary calls the C     *)
 (* library functions memset and memcpy and the function randombytes,         *)
-(* through its PLT and GOT (see mlkem_native/README.md). Their code is not   *)
+(* through its PLT and GOT (see mlkem/arm/README.md). Their code is not      *)
 (* part of the image, so their behaviour is assumed, as a notional           *)
 (* high-level contract for each of them. A contract states the behaviour of  *)
 (* the function at an address f (which a caller reads from the GOT) in any   *)

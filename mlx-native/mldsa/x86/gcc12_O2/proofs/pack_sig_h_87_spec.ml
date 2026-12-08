@@ -7,7 +7,7 @@
 (* Packing the hints of a signature: the statement. This is the code for     *)
 (* mldsa87_pack_sig_h (mld_pack_sig_h in packing.c) from mldsa-native's      *)
 (* portable C implementation compiled by gcc 12 with -O2 (see                *)
-(* mldsa_native/README.md): it zeroes the 83 bytes of the hints (at offset   *)
+(* mldsa/x86/README.md): it zeroes the 83 bytes of the hints (at offset      *)
 (* 4544 of the signature) with two quadword stores and a REP STOSQ, the      *)
 (* memset of the C code that gcc inlines, which needs the direction flag     *)
 (* clear, as the ABI guarantees on entry, then for each of the 8 polynomials *)

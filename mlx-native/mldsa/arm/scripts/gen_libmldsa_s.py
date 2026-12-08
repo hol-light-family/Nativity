@@ -6,17 +6,19 @@
 #
 # Usage: gen_libmldsa_s.py BINARY SYMBOL TITLE BINPATH INCLUDE_DIR > libmldsa.S
 #
-# For example, in mlx-native:
+# For example, in mlx-native, with <mldsa-native> a checkout of the
+# binary-v2.1 branch of mldsa-native (see "Source of the code" in
+# mldsa/arm/README.md):
 #
 #   python3 mldsa/arm/scripts/gen_libmldsa_s.py \
-#     <mldsa-native>/binaries/multilevel/gcc12/O3/libmldsa.so \
-#     mldsa_native_libmldsa_gcc12_O3 "gcc 12, -O3" \
-#     binaries/multilevel/gcc12/O3/libmldsa.so $PWD/s2n-bignum/include \
-#     > mldsa/arm/gcc12_O3/libmldsa.S
+#     <mldsa-native>/binaries/aarch64/multilevel/gcc12/O2/libmldsa.so \
+#     mldsa_native_libmldsa_gcc12_O2 "gcc 12, -O2" \
+#     binaries/aarch64/multilevel/gcc12/O2/libmldsa.so \
+#     $PWD/../s2n-bignum/include > mldsa/arm/gcc12_O2/libmldsa.S
 #
-#   SYMBOL   the symbol at the start, e.g. mldsa_native_libmldsa_clang17_O3
-#   TITLE    e.g. "clang 17, -O3"
-#   BINPATH  e.g. binaries/multilevel/clang17/O3/libmldsa.so
+#   SYMBOL   the symbol at the start, e.g. mldsa_native_libmldsa_gcc12_Os
+#   TITLE    e.g. "gcc 12, -Os"
+#   BINPATH  e.g. binaries/aarch64/multilevel/gcc12/Os/libmldsa.so
 #   INCLUDE_DIR  s2n-bignum's include directory, for assembling the result
 #
 # Every instruction is first written as objdump shows it, with branch

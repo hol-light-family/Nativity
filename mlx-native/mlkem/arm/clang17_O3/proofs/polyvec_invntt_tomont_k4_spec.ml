@@ -8,7 +8,7 @@
 (* conversion to Montgomery form. This is the code for                       *)
 (* mlkem1024_polyvec_invntt_tomont from mlkem-native's portable C            *)
 (* implementation compiled by clang 17 with -O3 (see                         *)
-(* mlkem_native/README.md), which calls mlkem_poly_invntt_tomont for each of *)
+(* mlkem/arm/README.md), which calls mlkem_poly_invntt_tomont for each of    *)
 (* the polynomials, the last time as a tail call. It is verified in the      *)
 (* whole image (see libmlkem.ml), using the theorems for                     *)
 (* mlkem_poly_invntt_tomont in the image. The stack frame is 704 bytes: 16   *)

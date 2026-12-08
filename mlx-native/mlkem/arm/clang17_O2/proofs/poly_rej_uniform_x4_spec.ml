@@ -7,7 +7,7 @@
 (* Uniform sampling of four polynomials from four seeds by rejection. This   *)
 (* is the code for mlkem_poly_rej_uniform_x4 from mlkem-native's portable C  *)
 (* implementation compiled by clang 17 with -O2 (see                         *)
-(* mlkem_native/README.md), which absorbs the four seeds of 34 bytes, 64     *)
+(* mlkem/arm/README.md), which absorbs the four seeds of 34 bytes, 64        *)
 (* bytes apart, into a fourfold SHAKE128 state, squeezes three blocks of 168 *)
 (* bytes of each and samples the coefficients below 3329 from them, and then *)
 (* squeezes one more block of each and samples from those polynomials that   *)
@@ -525,7 +525,7 @@ let MLKEM_NATIVE_POLY_REJ_UNIFORM_X4_CLANG17_O2_IMAGE_SUBROUTINE_CORRECT =
 
 (* ------------------------------------------------------------------------- *)
 (* Constant-time and memory safety, assuming the combined contract for       *)
-(* memset in utils/mlkem_native_libc_full.ml, as the combined theorem for    *)
+(* memset in lib/arm/mlkem_native_libc_full.ml, as the combined theorem for  *)
 (* mlkem_shake128x4_absorb_once does, which implies the safety contract for  *)
 (* the other calls. The events depend only on the addresses and on the       *)
 (* seeds, which are public, through the samples and the number of            *)

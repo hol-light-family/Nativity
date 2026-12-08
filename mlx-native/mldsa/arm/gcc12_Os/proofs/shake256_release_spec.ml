@@ -7,11 +7,11 @@
 (* Release of a SHAKE256 context. This is the code for                       *)
 (* mldsa_shake256_release (mld_shake256_release in fips202.c) from           *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -Os (see *)
-(* mldsa_native/README.md), which is a tail call of mldsa_shake128_release:  *)
+(* mldsa/arm/README.md), which is a tail call of mldsa_shake128_release:     *)
 (* the context has the same layout for both. It is verified in the whole     *)
 (* image (see libmldsa.ml), using the theorems for mldsa_shake128_release in *)
 (* the image and assuming the contracts for memset in                        *)
-(* utils/mlkem_native_libc.ml. It is also shown to be constant time and      *)
+(* lib/arm/mlkem_native_libc.ml. It is also shown to be constant time and    *)
 (* memory safe.                                                              *)
 (* ========================================================================= *)
 
@@ -64,9 +64,9 @@ let MLDSA_NATIVE_SHAKE256_RELEASE_GCC12_OS_IMAGE_SUBROUTINE_CORRECT =
 
 (* ------------------------------------------------------------------------- *)
 (* Correctness, constant time and memory safety together, with the combined  *)
-(* contract of memset of utils/mlkem_native_libc_full.ml, and constant time  *)
-(* and memory safety alone. The correctness theorem above keeps the weaker   *)
-(* contract memset_contract and has its own proof.                           *)
+(* contract of memset of lib/arm/mlkem_native_libc_full.ml, and constant     *)
+(* time and memory safety alone. The correctness theorem above keeps the     *)
+(* weaker contract memset_contract and has its own proof.                    *)
 (* ------------------------------------------------------------------------- *)
 
 needs "lib/arm/mlkem_native_libc_full.ml";;

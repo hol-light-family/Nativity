@@ -7,7 +7,7 @@
 (* Scalar product of 3-element polynomial vectors in NTT domain.             *)
 (* This is the code for mlkem768_polyvec_basemul_acc_montgomery_cached from  *)
 (* mlkem-native's portable C implementation compiled by gcc 12 with -O2      *)
-(* (see mlkem_native/README.md).                                             *)
+(* (see mlkem/arm/README.md).                                                *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;

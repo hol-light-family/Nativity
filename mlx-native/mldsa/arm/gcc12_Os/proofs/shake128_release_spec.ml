@@ -7,10 +7,10 @@
 (* Zeroing of a SHAKE128 context. This is the code for                       *)
 (* mldsa_shake128_release (mld_shake128_release in fips202.c) from           *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -Os (see *)
-(* mldsa_native/README.md), which zeroes the 208 bytes of the context with   *)
+(* mldsa/arm/README.md), which zeroes the 208 bytes of the context with      *)
 (* memset from the C library, called through the PLT of the image. It is     *)
 (* verified in the whole image (see libmldsa.ml), assuming the contracts for *)
-(* memset in utils/mlkem_native_libc.ml. It is also shown to be constant     *)
+(* memset in lib/arm/mlkem_native_libc.ml. It is also shown to be constant   *)
 (* time and memory safe.                                                     *)
 (* ========================================================================= *)
 
@@ -75,9 +75,9 @@ let MLDSA_NATIVE_SHAKE128_RELEASE_GCC12_OS_IMAGE_SUBROUTINE_CORRECT =
 
 (* ------------------------------------------------------------------------- *)
 (* Correctness, constant time and memory safety together, with the combined  *)
-(* contract of memset of utils/mlkem_native_libc_full.ml, and constant time  *)
-(* and memory safety alone. The correctness theorem above keeps the weaker   *)
-(* contract memset_contract and has its own proof.                           *)
+(* contract of memset of lib/arm/mlkem_native_libc_full.ml, and constant     *)
+(* time and memory safety alone. The correctness theorem above keeps the     *)
+(* weaker contract memset_contract and has its own proof.                    *)
 (* ------------------------------------------------------------------------- *)
 
 needs "lib/arm/mlkem_native_libc_full.ml";;

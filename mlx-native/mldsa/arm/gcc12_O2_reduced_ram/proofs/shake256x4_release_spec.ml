@@ -7,10 +7,10 @@
 (* Zeroing a context of four SHAKE256 states. This is the code for           *)
 (* mldsa_shake256x4_release from mldsa-native's portable C implementation    *)
 (* compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see                *)
-(* mldsa_native/README.md), which zeroes the 800 bytes of the context with   *)
+(* mldsa/arm/README.md), which zeroes the 800 bytes of the context with      *)
 (* memset from the C library, called through the PLT of the image. It is     *)
 (* verified in the whole image (see libmldsa.ml), assuming the contracts for *)
-(* memset in utils/mlkem_native_libc.ml. It is also shown to be constant     *)
+(* memset in lib/arm/mlkem_native_libc.ml. It is also shown to be constant   *)
 (* time and memory safe.                                                     *)
 (* ========================================================================= *)
 
@@ -75,9 +75,9 @@ let MLDSA_NATIVE_SHAKE256X4_RELEASE_GCC12_O2_REDUCED_RAM_IMAGE_SUBROUTINE_CORREC
 
 (* ------------------------------------------------------------------------- *)
 (* Correctness, constant time and memory safety together, with the combined  *)
-(* contract of memset of utils/mlkem_native_libc_full.ml, and constant time  *)
-(* and memory safety alone. The correctness theorem above keeps the weaker   *)
-(* contract memset_contract and has its own proof.                           *)
+(* contract of memset of lib/arm/mlkem_native_libc_full.ml, and constant     *)
+(* time and memory safety alone. The correctness theorem above keeps the     *)
+(* weaker contract memset_contract and has its own proof.                    *)
 (* ------------------------------------------------------------------------- *)
 
 needs "lib/arm/mlkem_native_libc_full.ml";;

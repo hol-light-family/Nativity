@@ -6,7 +6,7 @@
 /*
  * The linker script for the image of the x86 mlkem_native2 functions used
  * in their proofs, built by the rule for
- * mlkem_native/asm/mlkem_native2_image.elf in proofs.mk: the code of the
+ * mlkem/x86/asm/mlkem_native2_image.elf in proofs.mk: the code of the
  * objects in the order given there, linked at address 0, followed by the
  * constants block, all in the one section .text.
  */

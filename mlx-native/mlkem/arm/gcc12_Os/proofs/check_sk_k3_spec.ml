@@ -6,14 +6,14 @@
 (* ========================================================================= *)
 (* The hash check of an ML-KEM-768 decapsulation key. This is the code for   *)
 (* mlkem768_check_sk from mlkem-native's portable C implementation compiled  *)
-(* by gcc 12 with -Os (see mlkem_native/README.md), which computes the       *)
+(* by gcc 12 with -Os (see mlkem/arm/README.md), which computes the          *)
 (* SHA3-256 hash of the encapsulation key in the decapsulation key into a    *)
 (* buffer on the stack, compares it with the hash stored in the              *)
 (* decapsulation key by calling mlk_ct_memcmp_3, and zeroes the buffer by    *)
 (* calling mlk_zeroize_8. It is verified in the whole image (see             *)
 (* libmlkem.ml), using the theorems for mlkem_sha3_256, mlk_ct_memcmp_3 and  *)
 (* mlk_zeroize_8 in the image, and assuming the contracts for memset in      *)
-(* utils/mlkem_native_libc.ml.                                               *)
+(* lib/arm/mlkem_native_libc.ml.                                             *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;

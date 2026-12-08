@@ -8,8 +8,8 @@
 (* poly_uniform_spec.ml). The prologue saves six registers, aligns RSP to 32 *)
 (* bytes and reserves 1088 bytes; with the callee stacks they are the 1384   *)
 (* bytes (bot,1384) of the aligned part of the frame (see                    *)
-(* utils/mldsa_native_realign.ml), which is the region bq of PU_MAIN of      *)
-(* inline_pu.ml, and the epilogue restores the registers. Everything in      *)
+(* mldsa/x86/lib/mldsa_native_realign.ml), which is the region bq of PU_MAIN *)
+(* of inline_pu.ml, and the epilogue restores the registers. Everything in   *)
 (* between is PU_MAIN.                                                       *)
 (* ========================================================================= *)
 

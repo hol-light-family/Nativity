@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Unpacking of polynomial coefficients from 12-bit chunks of a byte array.  *)
 (* This is the code for mlkem_poly_frombytes from mlkem-native's portable C  *)
-(* implementation compiled by clang 17 with -O3 (see mlkem_native/README.md).*)
+(* implementation compiled by clang 17 with -O3 (see mlkem/arm/README.md).*)
 (* It is verified in the whole image (see libmlkem.ml).                      *)
 (*                                                                           *)
 (* The compiler has vectorized the loop completely, with LD3 and ST2, after  *)

@@ -12,7 +12,7 @@
 (* the signature, the public key, the message, the prefix, the context, mu   *)
 (* and the pre-hash as byte strings, and the return code that of             *)
 (* mld_verify_status (mldsa/model/mldsa_native_errors.ml) for the result of  *)
-(* ML- DSA.Verify_internal or of the verification from mu                    *)
+(* ML-DSA.Verify_internal or of the verification from mu                     *)
 (* (mldsa_verify_internal, mldsa_verify_mu), of ML-DSA.Verify (mldsa_verify) *)
 (* or of HashML-DSA.Verify (hash_mldsa_verify); verify_pre_hash_internal     *)
 (* returns MLD_ERR_INVALID_ARG first for a hash algorithm that is unknown or *)

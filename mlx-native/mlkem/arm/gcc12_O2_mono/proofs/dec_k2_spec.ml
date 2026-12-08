@@ -7,7 +7,7 @@
 (* The decapsulation of ML-KEM-512 (FIPS 203 Algorithm 18, with the input    *)
 (* check of Algorithm 21). This is the code for mlkem512_dec from mlkem-     *)
 (* native's portable C implementation compiled by gcc 12 with -O2 as one     *)
-(* translation unit (see mlkem_native/README.md). It checks the              *)
+(* translation unit (see mlkem/arm/README.md). It checks the                 *)
 (* decapsulation key with mlkem512_check_sk, and returns -5 if the check     *)
 (* fails. Otherwise it decrypts the ciphertext into m' (the inlined          *)
 (* mlkem512_indcpa_dec), computes K' and r' as G of m' followed by the hash  *)

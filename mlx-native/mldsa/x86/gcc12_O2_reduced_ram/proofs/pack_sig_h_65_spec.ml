@@ -7,7 +7,7 @@
 (* Packing the hints of a signature: the statement. This is the code for     *)
 (* mldsa65_pack_sig_h (mld_pack_sig_h in packing.c) from mldsa-native's      *)
 (* portable C implementation compiled by gcc 12 with -O2 and                 *)
-(* MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md): it zeroes the 61      *)
+(* MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md): it zeroes the 61         *)
 (* bytes of the hints (at offset 3248 of the signature) with four            *)
 (* (overlapping) 128-bit stores, the memset of the C code that gcc inlines,  *)
 (* then for each of the 6 polynomials it unpacks w1 into the scratch         *)

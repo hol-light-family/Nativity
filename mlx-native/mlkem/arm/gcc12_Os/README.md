@@ -45,7 +45,10 @@ The code differs from `-O2` and `-O3` as follows:
    `mlkem_shake128_release`, `mlkem_shake128x4_release` and the clearing of
    the API functions.
  - `mlkem_shake256x4` divides with `UDIV`, which the other builds
-   of mlkem-native do not use.
+   of mlkem-native do not use: the output length by the rate 136.
+   `arm_UDIV` records the dividend and the divisor in an `EventDIV`
+   event, so the SAFE theorem of `mlkem_shake256x4` covers them as it
+   covers the memory accesses and branches.
 
 ## The proofs
 
@@ -54,7 +57,8 @@ each of the 129 functions, with the theorems that the `-O2` build has for
 the function (`..._IMAGE_SUBROUTINE_CORRECT` and `..._SAFE`, and
 `..._FULL` where callers need it, see `../README.md`), and `fips203.ml`
 has the theorems of the API functions without the hypothesis that
-SampleNTT terminates. The theorem names contain `GCC12_OS`, e.g.
+SampleNTT terminates, and those of `check_pk` and `check_sk` with the
+input checks of FIPS 203. The theorem names contain `GCC12_OS`, e.g.
 `MLKEM_NATIVE_POLY_NTT_GCC12_OS_IMAGE_SUBROUTINE_CORRECT`; the files
 `zeroize_1` to `zeroize_8`, `ct_memcmp_1` to `ct_memcmp_3`,
 `keccak_squeeze_once` and `keccak_squeezeblocks_x4` are for the 13 new

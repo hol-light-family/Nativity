@@ -5,7 +5,7 @@
 
 (* ========================================================================= *)
 (* Forward NTT: the proof (see poly_ntt_spec.ml). As for the C code compiled *)
-(* from mlkem-native (proofs/mlkem_native/gcc12_O2/poly_ntt_proof.ml), whose *)
+(* from mlkem-native (mlkem/arm/gcc12_O2/proofs/poly_ntt_proof.ml), whose    *)
 (* loop structure this follows, a lemma for one block covers the inner loop, *)
 (* a lemma for each layer the loop over its blocks, and the main proof the 8 *)
 (* layers one after the other. Each of them states the values and the events *)

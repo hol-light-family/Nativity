@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Extraction of bytes from a Keccak state. This is the code for             *)
 (* mlkem_keccakf1600_extract_bytes from mlkem-native's portable C            *)
-(* implementation compiled by gcc 12 with -O3 (see mlkem_native/README.md),  *)
+(* implementation compiled by gcc 12 with -O3 (see mlkem/arm/README.md),     *)
 (* which copies len bytes of the 200-byte state starting at byte off. Unlike *)
 (* at -O2, where it is a loop over the bytes, gcc has vectorized the copy:   *)
 (* if len >= 8 and the output does not start within 15 bytes after byte      *)

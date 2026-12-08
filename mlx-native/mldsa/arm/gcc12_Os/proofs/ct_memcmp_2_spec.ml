@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Constant-time comparison of two byte arrays. This is the code for         *)
 (* mld_ct_memcmp_2 from mldsa-native's portable C implementation compiled by *)
-(* gcc 12 with -Os (see mldsa_native/README.md), which XORs the bytes of the *)
+(* gcc 12 with -Os (see mldsa/arm/README.md), which XORs the bytes of the    *)
 (* two arrays pairwise and collects the results into two bytes: the OR of    *)
 (* all of them, which is zero if and only if the arrays are equal, and their *)
 (* XOR. It turns them into a result that is 0 for equal arrays and 255       *)

@@ -66,11 +66,11 @@ let API_SAFE_TAC fullth =
 (* A constant of the image read RIP-relative by an instruction without an    *)
 (* alignment check (e.g. MOVZX): IMAGE_RIPREL_CONST_TAC th r, before the     *)
 (* simulation of the instruction that ends at pc + r and loads the constant  *)
-(* of th (from IMAGE_CONST_RULE_FOR of utils/mldsa_native_scalar.ml, at      *)
-(* pc + d), adds the value of the constant at the address in the form of the *)
-(* simulation, word(val(word(pc + r)) + (d - r)), as IMAGE_RIPREL_TAC does   *)
-(* without the alignment of the address, which a constant at an address that *)
-(* is not a multiple of 16 does not have.                                    *)
+(* of th (from IMAGE_CONST_RULE_FOR of mldsa/x86/lib/mldsa_native_scalar.ml, *)
+(* at pc + d), adds the value of the constant at the address in the form of  *)
+(* the simulation, word(val(word(pc + r)) + (d - r)), as IMAGE_RIPREL_TAC    *)
+(* does without the alignment of the address, which a constant at an address *)
+(* that is not a multiple of 16 does not have.                               *)
 (* ------------------------------------------------------------------------- *)
 
 let IMAGE_RIPREL_CONST_TAC =

@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* SHA3-256. This is the code for mlkem_sha3_256 from mlkem-native's         *)
 (* portable C implementation compiled by clang 17 with -O2 (see              *)
-(* mlkem_native/README.md), which absorbs the input into a state on the      *)
+(* mlkem/arm/README.md), which absorbs the input into a state on the         *)
 (* stack with mlk_keccak_absorb_once, with the rate 136 of SHA3-256,         *)
 (* permutes it and extracts the 32 bytes of the hash, and then zeroes the    *)
 (* state. The specifications are those of gcc12_O2, except for the stack:    *)

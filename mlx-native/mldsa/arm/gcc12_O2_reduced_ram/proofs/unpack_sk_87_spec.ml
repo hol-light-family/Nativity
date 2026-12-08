@@ -7,7 +7,7 @@
 (* Unpacking of a secret key: the statement. This is the code for            *)
 (* mldsa87_unpack_sk (mld_unpack_sk in packing.c) from mldsa-native's        *)
 (* portable C implementation compiled by gcc 12 with -O2 and                 *)
-(* MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md). With                  *)
+(* MLD_CONFIG_REDUCE_RAM (see mldsa/arm/README.md). With                     *)
 (* MLD_CONFIG_REDUCE_RAM, s1, s2 and t0 are kept packed in the secret key    *)
 (* (mld_sk_s1hat_lazy and so on, in polyvec_lazy.h): the code copies rho,    *)
 (* key and tr out of the 4896 bytes of the secret key with 128-bit loads and *)

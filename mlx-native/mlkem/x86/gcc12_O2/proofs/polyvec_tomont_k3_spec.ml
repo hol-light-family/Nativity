@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Conversion of a vector of 3 polynomials to Montgomery form. This is the   *)
 (* code for mlkem768_polyvec_tomont from mlkem-native's portable C           *)
-(* implementation compiled by gcc 12 with -O2 (see mlkem_native/README.md),  *)
+(* implementation compiled by gcc 12 with -O2 (see mlkem/x86/README.md),     *)
 (* which calls mlkem_poly_tomont for each of the polynomials, the last time  *)
 (* as a tail call. It is verified in the whole image (see libmlkem.ml),      *)
 (* using the theorems for mlkem_poly_tomont in the image.                    *)

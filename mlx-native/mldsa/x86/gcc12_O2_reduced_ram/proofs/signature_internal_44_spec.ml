@@ -8,7 +8,7 @@
 (* (mld_sign_signature_internal in sign.c, with                              *)
 (* mld_attempt_signature_generation and mld_compute_pack_z inlined) from     *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -O2 and  *)
-(* MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which aligns its      *)
+(* MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md), which aligns its         *)
 (* stack frame to 32 bytes, unpacks the secret key (keeping only pointers    *)
 (* into it for s1, s2 and t0), computes mu (or takes it from m if ext is     *)
 (* nonzero) and rho'', copies rho into the structure of the matrix, which it *)

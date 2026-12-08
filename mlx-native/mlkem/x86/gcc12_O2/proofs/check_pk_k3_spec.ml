@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The modulus check of an ML-KEM-768 encapsulation key. This is the code    *)
 (* for mlkem768_check_pk from mlkem-native's portable C implementation       *)
-(* compiled by gcc 12 with -O2 (see mlkem_native/README.md), which decodes   *)
+(* compiled by gcc 12 with -O2 (see mlkem/x86/README.md), which decodes      *)
 (* the vector of the key from its first 1152 bytes into a buffer on the      *)
 (* stack, reduces it, encodes it again into another buffer, compares the     *)
 (* result in constant time with the key, and zeroes the buffers. Its code is *)

@@ -7,7 +7,7 @@
 (* Uniform sampling of four polynomials mod q from four seeds by rejection:  *)
 (* the statement. This is the code for mldsa_poly_uniform_4x                 *)
 (* (mld_poly_uniform_4x in poly.c) from mldsa-native's portable C            *)
-(* implementation compiled by gcc 12 with -O2 (see mldsa_native/README.md),  *)
+(* implementation compiled by gcc 12 with -O2 (see mldsa/x86/README.md),     *)
 (* which absorbs the four seeds of 34 bytes, 64 bytes apart, into a fourfold *)
 (* SHAKE128 state, squeezes 5 blocks of 168 bytes of each and samples the    *)
 (* coefficients below q from them with mld_rej_uniform_c, and then squeezes  *)

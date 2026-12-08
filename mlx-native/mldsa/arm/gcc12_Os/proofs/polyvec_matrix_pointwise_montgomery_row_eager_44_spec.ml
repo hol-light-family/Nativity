@@ -9,7 +9,7 @@
 (* mldsa44_polyvec_matrix_pointwise_montgomery_row_eager                     *)
 (* (mld_polyvec_matrix_pointwise_montgomery_row_eager in polyvec_lazy.c)     *)
 (* from mldsa-native's portable C implementation compiled by gcc 12 with -Os *)
-(* (see mldsa_native/README.md), which computes the address of row i of the  *)
+(* (see mldsa/arm/README.md), which computes the address of row i of the     *)
 (* matrix and calls mldsa44_polyvecl_pointwise_acc_montgomery as a tail      *)
 (* call. It is verified in the whole image (see libmldsa.ml), using the      *)
 (* theorems for the callee, and shown to be constant time and memory safe.   *)

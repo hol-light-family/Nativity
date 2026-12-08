@@ -5,11 +5,11 @@
 
 (* ========================================================================= *)
 (* Tools for the proofs of the API wrappers of mldsa-native in the clang 23  *)
-(* -O3 image (see utils/mldsa_native_wrap.ml for those of the gcc images).   *)
-(* Clang aligns the stack pointer itself, to 32 bytes, after saving its      *)
-(* registers, and inlines the prefix 0 || ctxlen || ctx of pure ML-DSA into  *)
-(* the wrappers of signature and verify as two byte stores and a call of     *)
-(* memcpy, and the zeroing of its buffers as stores of zero vectors.         *)
+(* -O3 image (see mldsa/arm/lib/mldsa_native_wrap.ml for those of the gcc    *)
+(* images). Clang aligns the stack pointer itself, to 32 bytes, after saving *)
+(* its registers, and inlines the prefix 0 || ctxlen || ctx of pure ML-DSA   *)
+(* into the wrappers of signature and verify as two byte stores and a call   *)
+(* of memcpy, and the zeroing of its buffers as stores of zero vectors.      *)
 (* ========================================================================= *)
 
 needs "mldsa/arm/lib/mldsa_native_wrap.ml";;

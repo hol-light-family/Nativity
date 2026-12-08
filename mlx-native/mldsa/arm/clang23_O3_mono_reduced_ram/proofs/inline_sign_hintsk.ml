@@ -21,7 +21,7 @@
 (* The terms of the tactics are written with the variables OM (omega), KK    *)
 (* (K), K1 (K - 1), OK1 (omega - 1) and HB (omega + K), which hk_inst         *)
 (* replaces by the numerals of the instance, as glue_suh_inst does for the   *)
-(* gcc builds (utils/mldsa_native_hints.ml).                                 *)
+(* gcc builds (mldsa/arm/lib/mldsa_native_hints.ml).                         *)
 (* ========================================================================= *)
 
 needs "mldsa/arm/clang23_O3_mono_reduced_ram/proofs/inline_sign_hints_tac.ml";;

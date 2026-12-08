@@ -8,7 +8,7 @@
 (* the statement. This is the code for mldsa65_polyvecl_unpack_z             *)
 (* (mld_polyvecl_unpack_z in polyvec.c) from mldsa-native's portable C       *)
 (* implementation compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM      *)
-(* (see mldsa_native/README.md), which calls mldsa65_polyz_unpack for each   *)
+(* (see mldsa/x86/README.md), which calls mldsa65_polyz_unpack for each      *)
 (* polynomial in a loop. It is verified in the whole image (see libmldsa.ml) *)
 (* against mld_polyvec_unpack 640 mld_polyz_unpack_19 of                     *)
 (* mldsa/model/mldsa_native_polyvec.ml, using the theorems for               *)

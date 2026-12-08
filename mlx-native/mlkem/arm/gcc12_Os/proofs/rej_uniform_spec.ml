@@ -8,7 +8,7 @@
 (* This is the code for mlk_rej_uniform_c from mlkem-native's portable C     *)
 (* implementation as specialized and compiled by gcc 12 with -Os, the        *)
 (* function mlk_rej_uniform_c.constprop.0 in the binary (see                 *)
-(* mlkem_native/README.md). Unlike the hand-written kernel, it appends to    *)
+(* mlkem/arm/README.md). Unlike the hand-written kernel, it appends to       *)
 (* the coefficients already sampled, from a given offset, and does not use a *)
 (* table or a temporary buffer on the stack. It is verified in the whole     *)
 (* image (see libmlkem.ml). The code has the same arguments and results as   *)

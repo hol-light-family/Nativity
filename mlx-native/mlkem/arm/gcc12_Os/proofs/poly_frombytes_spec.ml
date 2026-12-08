@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Unpacking of 12-bit coefficients from bytes, without reduction. This is   *)
 (* the code for mlkem_poly_frombytes from mlkem-native's portable C          *)
-(* implementation compiled by gcc 12 with -Os (see mlkem_native/README.md).  *)
+(* implementation compiled by gcc 12 with -Os (see mlkem/arm/README.md).     *)
 (* It is verified in the whole image (see libmlkem.ml). It is the loop of    *)
 (* gcc12_O2 with other registers and without the NOP before the loop.        *)
 (* ========================================================================= *)

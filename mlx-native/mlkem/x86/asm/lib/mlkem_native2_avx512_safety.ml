@@ -9,7 +9,7 @@
 (* theorems of the callees as assumptions, their calls as steps of the       *)
 (* simulation, statements that are correctness and safety in one ("FULL"),   *)
 (* and the discharge of the safety property. A copy of                       *)
-(* utils/mlkem_native2_safety.ml for the AVX2 version.                       *)
+(* mlkem/x86/asm/lib/mlkem_native2_safety.ml for the AVX2 version.           *)
 (* ========================================================================= *)
 
 needs "mlkem/x86/asm_avx512/proofs/noise_spec.ml";;

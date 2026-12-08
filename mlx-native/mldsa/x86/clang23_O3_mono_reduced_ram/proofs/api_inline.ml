@@ -93,8 +93,8 @@ let API_JA_255 = prove
 (* the fact about the bytes at i must be carried over the store for every i. *)
 (* API_MEMSET_BYTES_TAC replaces it, for memset of 0, by the zero bytes as a *)
 (* number (read (memory :> bytes(a,len)) s = 0), which is a single fact; the *)
-(* individual bytes follow by SIGN_BYTES8_ZERO of utils/mldsa_native_signing *)
-(* .ml when they are needed.                                                 *)
+(* individual bytes follow by SIGN_BYTES8_ZERO of                            *)
+(* mldsa/x86/lib/mldsa_native_signing.ml when they are needed.               *)
 (* ------------------------------------------------------------------------- *)
 
 let API_BYTES_ZERO_OF_BYTES8 = prove

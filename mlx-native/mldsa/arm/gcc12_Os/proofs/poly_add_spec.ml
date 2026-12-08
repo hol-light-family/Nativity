@@ -7,7 +7,7 @@
 (* Addition of polynomials, coefficientwise with wraparound: the statement.  *)
 (* This is the code for mldsa_poly_add (mld_poly_add in poly.c) from         *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -Os (see *)
-(* mldsa_native/README.md), as a loop of 256 scalar additions. It is         *)
+(* mldsa/arm/README.md), as a loop of 256 scalar additions. It is            *)
 (* verified in the whole image (see libmldsa.ml) against mld_poly_add of     *)
 (* mldsa/model/mldsa_native_poly.ml, and shown to be constant time and       *)
 (* memory safe.                                                              *)

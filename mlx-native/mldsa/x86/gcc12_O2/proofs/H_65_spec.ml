@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* SHAKE256 of up to three inputs: the statement. This is the code for       *)
 (* mld_H65 (mld_H in sign.c, for ML-DSA-65) from mldsa-native's portable C   *)
-(* implementation compiled by gcc 12 with -O2 (see mldsa_native/README.md),  *)
+(* implementation compiled by gcc 12 with -O2 (see mldsa/x86/README.md),     *)
 (* which initializes a context on its stack, absorbs in1, and in2 and in3    *)
 (* unless their lengths are zero, finalizes, squeezes outlen bytes and       *)
 (* releases the context, by calls of mldsa_shake256_init, _absorb,           *)

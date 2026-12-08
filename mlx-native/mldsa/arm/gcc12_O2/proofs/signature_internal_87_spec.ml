@@ -8,7 +8,7 @@
 (* (mld_sign_signature_internal in sign.c, with                              *)
 (* mld_attempt_signature_generation and mld_compute_pack_z inlined) from     *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -O2 (see *)
-(* mldsa_native/README.md), which unpacks the secret key, computes mu (or    *)
+(* mldsa/arm/README.md), which unpacks the secret key, computes mu (or       *)
 (* takes it from m if ext is nonzero) and rho'', expands the matrix from     *)
 (* rho, and makes up to 9361 attempts: each samples y, computes w = A y, w1  *)
 (* packed, c~ and the challenge, then z, checking and packing each           *)

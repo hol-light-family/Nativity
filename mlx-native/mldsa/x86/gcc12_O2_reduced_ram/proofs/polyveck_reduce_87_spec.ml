@@ -8,7 +8,7 @@
 (* statement. This is the code for mldsa87_polyveck_reduce                   *)
 (* (mld_polyveck_reduce in polyvec.c) from mldsa-native's portable C         *)
 (* implementation compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see *)
-(* mldsa_native/README.md), which calls mldsa_poly_reduce for each           *)
+(* mldsa/x86/README.md), which calls mldsa_poly_reduce for each              *)
 (* polynomial in a loop. It is verified in the whole image (see libmldsa.ml) *)
 (* against mld_polyvec_map mld_poly_reduce of                                *)
 (* mldsa/model/mldsa_native_polyvec.ml, using the theorems for               *)

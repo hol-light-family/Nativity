@@ -7,7 +7,7 @@
 (* SHAKE256 of four inputs of the same length, with four outputs of any      *)
 (* length. This is the code for mlkem_shake256x4 from mlkem-native's         *)
 (* portable C implementation compiled by gcc 12 with -O2 (see                *)
-(* mlkem_native/README.md), which realigns the stack to 32 bytes, zeroes a   *)
+(* mlkem/x86/README.md), which realigns the stack to 32 bytes, zeroes a      *)
 (* context of four states on it with an inline memset, absorbs the inputs    *)
 (* into it with mlk_keccak_absorb_once_x4, squeezes the whole blocks of 136  *)
 (* bytes, the rate of SHAKE256, directly into the outputs, and the rest of   *)

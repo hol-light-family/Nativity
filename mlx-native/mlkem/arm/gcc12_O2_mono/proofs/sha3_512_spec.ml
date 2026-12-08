@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* SHA3-512. This is the code for mlkem_sha3_512 from mlkem-native's         *)
 (* portable C implementation compiled by gcc 12 with -O2 as one translation  *)
-(* unit (see mlkem_native/README.md), with the specification that it has in  *)
+(* unit (see mlkem/arm/README.md), with the specification that it has in     *)
 (* the separately compiled gcc12_O2 build, with one difference: the input    *)
 (* must be nonempty (0 < LENGTH inp), since mlk_keccak_absorb_once, of which *)
 (* it is the caller, requires a nonempty message. It is the code of          *)

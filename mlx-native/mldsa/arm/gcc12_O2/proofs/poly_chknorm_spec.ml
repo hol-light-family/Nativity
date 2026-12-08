@@ -7,7 +7,7 @@
 (* Check of the norm of a polynomial against a bound B: the statement. This  *)
 (* is the code for mldsa_poly_chknorm (mld_poly_chknorm in poly.c, which     *)
 (* calls mld_poly_chknorm_c) from mldsa-native's portable C implementation   *)
-(* compiled by gcc 12 with -O2 (see mldsa_native/README.md). It is verified  *)
+(* compiled by gcc 12 with -O2 (see mldsa/arm/README.md). It is verified     *)
 (* in the whole image (see libmldsa.ml) against mld_poly_chknorm of          *)
 (* mldsa/model/mldsa_native_poly.ml: the result is all ones if some          *)
 (* coefficient a has B - 1 - |a| < 0, and zero otherwise. It is also shown   *)

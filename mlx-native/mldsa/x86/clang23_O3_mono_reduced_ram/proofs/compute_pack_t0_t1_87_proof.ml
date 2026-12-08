@@ -25,12 +25,12 @@ let CPT87_EXEC = MLDSA_NATIVE_COMPUTE_PACK_T0_T1_87_CLANG23_O3_MONO_REDUCED_RAM_
 (* the function saves (k = 4853 bytes below the return address, so that the  *)
 (* AND of the stack pointer is of word_add stackpointer (word 4853) after    *)
 (* REPEAT_GEN_AND_OFFSET_STACKPTR_TAC), and the aligned part (bot,4822) of   *)
-(* utils/mldsa_native_realign.ml, with RSP at bot + 1654 after the SUB, the  *)
-(* spill of s2 at bot + 1678, the polynomial of t and t0 at bot + 1686, the  *)
-(* unpacked s2 and the t1 at bot + 2710, the structure mld_polymat_lazy at   *)
-(* bot + 3734 (its polynomial, and rho at bot + 4758) up to the AND, and the *)
-(* stacks of the callees below RSP. Polynomial k of t, as the code computes  *)
-(* it.                                                                       *)
+(* mldsa/x86/lib/mldsa_native_realign.ml, with RSP at bot + 1654 after the   *)
+(* SUB, the spill of s2 at bot + 1678, the polynomial of t and t0 at bot +   *)
+(* 1686, the unpacked s2 and the t1 at bot + 2710, the structure             *)
+(* mld_polymat_lazy at bot + 3734 (its polynomial, and rho at bot + 4758) up *)
+(* to the AND, and the stacks of the callees below RSP. Polynomial k of t,   *)
+(* as the code computes it.                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let CPT87_PACK_T1 =

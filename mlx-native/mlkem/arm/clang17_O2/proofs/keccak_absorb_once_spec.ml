@@ -7,7 +7,7 @@
 (* Absorbing a whole message into a Keccak state, with the padding. This is  *)
 (* the code for the static function mlk_keccak_absorb_once from mlkem-       *)
 (* native's portable C implementation compiled by clang 17 with -O2 (see    *)
-(* mlkem_native/README.md), which is used by its SHA-3 and SHAKE functions.  *)
+(* mlkem/arm/README.md), which is used by its SHA-3 and SHAKE functions.     *)
 (* Unlike gcc at -O3, clang has not specialized it to a rate: it takes the   *)
 (* rate r as an argument, so that the specifications are those of gcc12_O2.  *)
 (* It zeroes the state, XORs in each whole block of r bytes of the message   *)

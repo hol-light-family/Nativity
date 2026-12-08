@@ -7,8 +7,9 @@
 (* The stages of an attempt of mldsa44_signature_internal (clang 23 -O3 mono *)
 (* reduced-RAM), as FULL lemmas for segments of the code at the frame rsp0   *)
 (* of the attempt, following the parts of the gcc reduced-RAM proof          *)
-(* (gcc12_O2_reduced_ram/signature_internal_44_proof.ml), with the region    *)
-(* lemmas of signature_internal_44_inline.ml for the inlined code.           *)
+(* (mldsa/x86/gcc12_O2_reduced_ram/proofs/signature_internal_44_proof.ml),   *)
+(* with the region lemmas of signature_internal_44_inline.ml for the inlined *)
+(* code.                                                                     *)
 (* ========================================================================= *)
 
 needs "mldsa/x86/clang23_O3_mono_reduced_ram/proofs/signature_internal_44_spec.ml";;

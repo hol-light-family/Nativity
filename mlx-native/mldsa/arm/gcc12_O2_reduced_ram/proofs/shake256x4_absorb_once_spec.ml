@@ -7,7 +7,7 @@
 (* Absorbing four messages of the same length into four SHAKE256 states.     *)
 (* This is the code for mldsa_shake256x4_absorb_once from mldsa-native's     *)
 (* portable C implementation compiled by gcc 12 with -O2 and                 *)
-(* MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which zeroes the 800  *)
+(* MLD_CONFIG_REDUCE_RAM (see mldsa/arm/README.md), which zeroes the 800     *)
 (* bytes of the context with memset from the C library, called through the  *)
 (* PLT of the image, and then absorbs the messages into the four states.     *)
 (* Without MLD_CONFIG_REDUCE_RAM it calls mld_keccak_absorb_once_x4 for      *)
@@ -18,13 +18,13 @@
 (* mldsa_keccakf1600x4_permute, and then XORs in the rest of each message    *)
 (* and the padding, without permuting again. The byte of padding is on its   *)
 (* stack, which gcc protects with a stack guard. The code is that of         *)
-(* mlkem_shake128x4_absorb_once in mlkem_native/gcc12_O3 up to the rate, and *)
+(* mlkem_shake128x4_absorb_once in mlkem/arm/gcc12_O3 up to the rate, and    *)
 (* so are this file and the proof. It is verified in the whole image (see    *)
 (* libmldsa.ml), using the theorems for those two functions in the image,    *)
-(* the lemmas and tactics of utils/mldsa_native_absorb.ml and assuming the   *)
-(* contracts for memset in utils/mlkem_native_libc.ml. The theorems have the *)
-(* statements of those of gcc12_O2, except that the stack used is 288 bytes  *)
-(* rather than 304.                                                          *)
+(* the lemmas and tactics of mldsa/arm/lib/mldsa_native_absorb.ml and        *)
+(* assuming the contracts for memset in lib/arm/mlkem_native_libc.ml. The    *)
+(* theorems have the statements of those of gcc12_O2, except that the stack  *)
+(* used is 288 bytes rather than 304.                                        *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;
@@ -198,7 +198,7 @@ let BYTES800_ZERO = assume_spec BYTES800_ZERO_STMT;;
 (* up, with the saved registers and the copy of the stack guard, and the     *)
 (* stack below it is the 208 bytes used by mldsa_keccakf1600x4_permute. The  *)
 (* events of the last block are given in three cases, as for                 *)
-(* mlk_keccak_absorb_once in mlkem_native/gcc12_O3, and so is the first     *)
+(* mlk_keccak_absorb_once in mlkem/arm/gcc12_O3, and so is the first        *)
 (* test of mlen.                                                             *)
 (* ------------------------------------------------------------------------- *)
 
@@ -249,7 +249,7 @@ let ABSX4_INPS =
    `m2:int64`,`M2:num`,`P2:num`,`S2:1600 word`;
    `m3:int64`,`M3:num`,`P3:num`,`S3:1600 word`];;
 
-(*** The events as in the template of mlkem_native/gcc12_O2 for      ***)
+(*** The events as in the template of mlkem/arm/gcc12_O2 for         ***)
 (*** mlk_keccak_absorb_once_x4: the last block in three cases, after  ***)
 (*** the test of mlen and the loop over the whole blocks              ***)
 
@@ -385,7 +385,8 @@ let ABSX4_PERMUTE_TAC vars n =
   RULE_ASSUM_TAC(REWRITE_RULE[READ_MEMORY_WBYTES_1600]);;
 
 (*** The value of the 64-bit word for mlen, as ABSORB_VAL_TAC of         ***)
-(*** utils/mldsa_native_absorb.ml does for mlen and the rate r there     ***)
+(*** mldsa/arm/lib/mldsa_native_absorb.ml does for mlen and the rate r   ***)
+(*** there                                                               ***)
 
 let ABSX4_VAL_TAC =
   SUBGOAL_THEN `val(word mlen:int64) = mlen`

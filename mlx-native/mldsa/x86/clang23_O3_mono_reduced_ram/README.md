@@ -56,7 +56,7 @@ python3 mldsa/x86/scripts/gen_libmldsa_s.py \
   <build>/reduced-ram/multilevel-mono/clang23/O3/libmldsa.so \
   mldsa_native_libmldsa_clang23_O3_mono_reduced_ram \
   "clang 23, -O3, monolithic, reduced RAM" \
-  reduced-ram/multilevel-mono/clang23/O3/libmldsa.so $PWD/s2n-bignum/include \
+  reduced-ram/multilevel-mono/clang23/O3/libmldsa.so $PWD/../s2n-bignum/include \
   > mldsa/x86/clang23_O3_mono_reduced_ram/libmldsa.S
 python3 mldsa/x86/scripts/gen_layout.py \
   --name reduced-ram/multilevel-mono/clang23/O3/libmldsa.so \
@@ -119,6 +119,6 @@ It states, proves and closes 212 contracts, and gives the FULL, CORRECT
 and SAFE theorems of the 42 API functions and the 78 FIPS 204 theorems
 with no assumptions. The lemma files that only one proof file loads run
 inside its job; the others are loaded, and their lemmas proved, one after
-the other before the jobs. The link took 9967 s with `HOL_PAR=1` on 8
+the other before the jobs. The link takes 9967 s with `HOL_PAR=1` on 8
 domains of CPUs 0-31 of the machine of the reference configuration in
-`mlx-native/README.md`, of which the 68 jobs took 2399 s.
+`mlx-native/README.md`, of which the 68 jobs take 2399 s.

@@ -8,7 +8,7 @@
 (* is the code for mldsa44_pack_sk_rho_key_tr                                *)
 (* (mld_pack_sk_rho_key_tr in packing.c) from mldsa-native's portable C      *)
 (* implementation compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM      *)
-(* (see mldsa_native/README.md), in which the three calls of memcpy are      *)
+(* (see mldsa/x86/README.md), in which the three calls of memcpy are         *)
 (* inlined. It is verified in the whole image (see libmldsa.ml), and shown   *)
 (* to be constant time and memory safe.                                      *)
 (* ========================================================================= *)

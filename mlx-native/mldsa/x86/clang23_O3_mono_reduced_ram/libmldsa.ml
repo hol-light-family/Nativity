@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The code and read-only data of mldsa-native's libmldsa.so for x86-64      *)
 (* compiled by clang 23 with -O3, in the monolithic layout and with          *)
-(* MLD_CONFIG_REDUCE_RAM (see mldsa_native/clang23_O3_mono_reduced_ram/      *)
+(* MLD_CONFIG_REDUCE_RAM (see mldsa/x86/clang23_O3_mono_reduced_ram/         *)
 (* README.md), as one image. The code refers to other code                   *)
 (* and data in the image only by displacements from the instruction pointer, *)
 (* so the image works in the same way wherever it is loaded. The theorems    *)
@@ -38,6 +38,6 @@ let () =
      layout "libmldsa_size"
   then failwith "The size of the image is not libmldsa_size";;
 
-(* The image for the tools of utils/ that simulate calls in it.              *)
+(* The image for the tools of mldsa/x86/lib/ that simulate calls in it.      *)
 
 mldsa_native_image := mldsa_native_libmldsa_clang23_O3_mono_reduced_ram_mc;;

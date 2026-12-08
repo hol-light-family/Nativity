@@ -24,8 +24,8 @@
 (* generators with those as parameters. The stages with calls are stated    *)
 (* from bq = fr - 296, the lowest address of the 680 bytes of the frame and  *)
 (* of the stack of mldsa_keccakf1600_permute. The loop of stage C follows    *)
-(* the proofs of the gcc builds (utils/mldsa_native_challenge.ml), with the  *)
-(* head of the loop at the test of the position for every byte.             *)
+(* the proofs of the gcc builds (mldsa/x86/lib/mldsa_native_challenge.ml),   *)
+(* with the head of the loop at the test of the position for every byte.    *)
 (* ========================================================================= *)
 
 needs "mldsa/x86/lib/mldsa_native_scalar.ml";;

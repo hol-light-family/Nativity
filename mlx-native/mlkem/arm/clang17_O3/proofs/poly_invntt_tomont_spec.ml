@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Inverse number-theoretic transform from ML-KEM. This is the code for      *)
 (* mlkem_poly_invntt_tomont from mlkem-native's portable C implementation    *)
-(* compiled by clang 17 with -O3 (see mlkem_native/README.md), verified in   *)
+(* compiled by clang 17 with -O3 (see mlkem/arm/README.md), verified in      *)
 (* the whole image (see libmlkem.ml) with the specification of the gcc 12    *)
 (* code.                                                                     *)
 (*                                                                           *)

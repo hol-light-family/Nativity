@@ -8,7 +8,7 @@
 (* This is the code for mldsa_polyw1_unpack_32 (mld_polyw1_unpack_32 in      *)
 (* poly.c, for ML-DSA-65 and ML-DSA-87) from mldsa-native's portable C       *)
 (* implementation compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see *)
-(* mldsa_native/README.md), which reads a byte for each 2 coefficients. It   *)
+(* mldsa/x86/README.md), which reads a byte for each 2 coefficients. It      *)
 (* is verified in the whole image (see libmldsa.ml) against                  *)
 (* mld_polyw1_unpack_32 of mldsa/model/mldsa_native_packing.ml. It is also   *)
 (* shown to be constant time and memory safe.                                *)

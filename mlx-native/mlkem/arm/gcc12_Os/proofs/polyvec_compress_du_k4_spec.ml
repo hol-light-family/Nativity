@@ -7,7 +7,7 @@
 (* Compression of a vector of 4 polynomials to 11 bits per coefficient. This *)
 (* is the code for mlkem1024_polyvec_compress_du from mlkem-native's         *)
 (* portable C implementation compiled by gcc 12 with -Os (see                *)
-(* mlkem_native/README.md), which calls mlkem_poly_compress_d11 for each of  *)
+(* mlkem/arm/README.md), which calls mlkem_poly_compress_d11 for each of     *)
 (* the polynomials, in a loop. It is verified in the whole image (see        *)
 (* libmlkem.ml), using the theorems for                                      *)
 (* mlkem_poly_compress_d11 in the image. Besides its own 32 bytes, the stack *)

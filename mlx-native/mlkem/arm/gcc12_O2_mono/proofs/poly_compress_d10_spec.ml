@@ -7,7 +7,7 @@
 (* Compression of a polynomial to 10 bits per coefficient. This is the       *)
 (* code for mlk_poly_compress_d10_c from mlkem-native's portable C           *)
 (* implementation compiled by gcc 12 with -O2 as one translation unit (see   *)
-(* mlkem_native/README.md), with a stack protector. It is the same as        *)
+(* mlkem/arm/README.md), with a stack protector. It is the same as           *)
 (* mlkem_poly_compress_d10 of the separate -O2 build except for a NOP        *)
 (* before the loop there and other registers for the output pointer and      *)
 (* the inner loop. It is verified in the whole image (see libmlkem.ml),      *)

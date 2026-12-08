@@ -7,7 +7,7 @@
 (* Reduction of the coefficients of a polynomial with mld_reduce32: the      *)
 (* statement. This is the code for mldsa_poly_reduce (mld_poly_reduce in     *)
 (* poly.c) from mldsa-native's portable C implementation compiled by gcc 12  *)
-(* with -O2 and MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which    *)
+(* with -O2 and MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md), which       *)
 (* the compiler has vectorized, with a vector of 2^22 from the read-only     *)
 (* data and the multiplication by q done with shifts. It is verified in the  *)
 (* whole image (see libmldsa.ml) against mld_poly_reduce of                  *)

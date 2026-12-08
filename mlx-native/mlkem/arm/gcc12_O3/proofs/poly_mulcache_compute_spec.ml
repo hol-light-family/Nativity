@@ -7,7 +7,7 @@
 (* Precomputation of the mulcache for polynomial multiplication.             *)
 (* This is the code for mlkem_poly_mulcache_compute from mlkem-native's      *)
 (* portable C implementation compiled by gcc 12 with -O3 (see                *)
-(* mlkem_native/README.md), verified in the whole image (see libmlkem.ml)    *)
+(* mlkem/arm/README.md), verified in the whole image (see libmlkem.ml)       *)
 (* with the specification of the -O2 code.                                   *)
 (*                                                                           *)
 (* At -O2 the code is a scalar loop over the 64 pairs of outputs, reading    *)

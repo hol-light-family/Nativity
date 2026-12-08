@@ -8,7 +8,7 @@
 (* statement. This is the code for mldsa_poly_invntt_tomont                  *)
 (* (mld_poly_invntt_tomont in poly.c, which calls the _c version) from       *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -Os (see *)
-(* mldsa_native/README.md): three nested loops over the 8 layers, their      *)
+(* mldsa/arm/README.md): three nested loops over the 8 layers, their         *)
 (* blocks and the butterflies of a block, with the table mld_zetas from the  *)
 (* read-only data, then a loop over the coefficients that scales each. It is *)
 (* verified in the whole image (see libmldsa.ml) against                     *)

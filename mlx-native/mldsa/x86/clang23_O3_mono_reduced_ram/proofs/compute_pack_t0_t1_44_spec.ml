@@ -8,7 +8,7 @@
 (* the code for mld_compute_pack_t0_t144 (mld_compute_pack_t0_t1 in sign.c)  *)
 (* from mldsa-native's portable C implementation compiled by clang 23 with   *)
 (* -O3 and MLD_CONFIG_REDUCE_RAM (the monolithic build, see                  *)
-(* mldsa_native/README.md). In this configuration the matrix is not          *)
+(* mldsa/x86/README.md). In this configuration the matrix is not             *)
 (* expanded: the code copies rho into a structure mld_polymat_lazy on the    *)
 (* stack, and for each row k computes polynomial k of t = A * s1 + s2 with   *)
 (* mldsa44_polyvec_matrix_pointwise_montgomery_row_lazy, which samples the   *)

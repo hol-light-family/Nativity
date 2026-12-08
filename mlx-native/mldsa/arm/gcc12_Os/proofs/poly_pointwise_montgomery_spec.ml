@@ -8,7 +8,7 @@
 (* is the code for mldsa_poly_pointwise_montgomery                           *)
 (* (mld_poly_pointwise_montgomery in poly.c, which calls the _c version)     *)
 (* from mldsa-native's portable C implementation compiled by gcc 12 with -Os *)
-(* (see mldsa_native/README.md), as a loop of 256 scalar multiplications. It *)
+(* (see mldsa/arm/README.md), as a loop of 256 scalar multiplications. It    *)
 (* is verified in the whole image (see libmldsa.ml) against                  *)
 (* mld_poly_pointwise_montgomery of mldsa/model/mldsa_native_poly.ml, and    *)
 (* shown to be constant time and memory safe.                                *)

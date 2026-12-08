@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Initialization of a SHAKE128 context. This is the code for                *)
 (* mlkem_shake128_init from mlkem-native's portable C implementation         *)
-(* compiled by clang 17 with -O3 (see mlkem_native/README.md), which does    *)
+(* compiled by clang 17 with -O3 (see mlkem/arm/README.md), which does       *)
 (* nothing, since the state is set by mlkem_shake128_absorb_once. It is      *)
 (* verified in the whole image (see libmlkem.ml).                            *)
 (* ========================================================================= *)

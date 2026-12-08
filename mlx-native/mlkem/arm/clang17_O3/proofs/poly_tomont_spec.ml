@@ -7,7 +7,7 @@
 (* Conversion of polynomial coefficients to Montgomery form.                 *)
 (* This is the code for mlkem_poly_tomont from mlkem-native's portable C     *)
 (* implementation compiled by clang 17 with -O3 (see                         *)
-(* mlkem_native/README.md), which the compiler has vectorized, 16            *)
+(* mlkem/arm/README.md), which the compiler has vectorized, 16               *)
 (* coefficients at a time. Unlike the gcc 12 -O2 code, it makes its vectors  *)
 (* of constants with MOV, DUP and MVNI instead of loading them from the      *)
 (* read-only data. It is verified in the whole image (see libmlkem.ml).      *)

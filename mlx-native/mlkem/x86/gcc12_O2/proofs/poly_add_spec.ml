@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Addition of polynomials, coefficientwise with wraparound. This is the     *)
 (* code for mlkem_poly_add from mlkem-native's portable C implementation     *)
-(* compiled by gcc 12 with -O2 (see mlkem_native/README.md), which the       *)
+(* compiled by gcc 12 with -O2 (see mlkem/x86/README.md), which the          *)
 (* compiler has vectorized. It is verified in the whole image (see           *)
 (* libmlkem.ml). Since the code uses aligned SSE loads and stores, the       *)
 (* polynomials must be aligned, as they are in mlkem-native.                 *)

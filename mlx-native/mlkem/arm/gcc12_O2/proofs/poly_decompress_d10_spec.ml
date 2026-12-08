@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Decompression of a polynomial from 10 bits per coefficient. This is the   *)
 (* code for mlkem_poly_decompress_d10 from mlkem-native's portable C         *)
-(* implementation compiled by gcc 12 with -O2 (see mlkem_native/README.md),  *)
+(* implementation compiled by gcc 12 with -O2 (see mlkem/arm/README.md),     *)
 (* which the compiler has partly vectorized. It is verified in the whole     *)
 (* image (see libmlkem.ml), with a vector of the                             *)
 (* constant 3329.                                                            *)

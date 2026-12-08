@@ -7,7 +7,7 @@
 (* Conversion of a vector of 4 polynomials to Montgomery form. This is the   *)
 (* code for mlkem1024_polyvec_tomont from mlkem-native's portable C          *)
 (* implementation compiled by clang 17 with -O2 (see                         *)
-(* mlkem_native/README.md), which calls mlkem_poly_tomont for each of the    *)
+(* mlkem/arm/README.md), which calls mlkem_poly_tomont for each of the       *)
 (* polynomials, the last time as a tail call. It is verified in the whole    *)
 (* image (see libmlkem.ml), using the theorems for mlkem_poly_tomont in the  *)
 (* image. Since mlkem_poly_tomont makes its vectors of constants with        *)

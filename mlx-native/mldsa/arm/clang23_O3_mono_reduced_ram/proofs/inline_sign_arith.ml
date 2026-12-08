@@ -90,7 +90,8 @@ let INLINE_BASES kind k0 =
                  else Printf.sprintf "word_add a (word (32 * i + %d))" (k0 + c) in
     (pa, base 0, base 16);;
 
-(*** The lanes of the 32-bit result, as in gcc12_O2/poly_reduce_proof.ml ***)
+(*** The lanes of the 32-bit result, as in                               ***)
+(*** mldsa/arm/gcc12_O2/proofs/poly_reduce_proof.ml                      ***)
 
 let INLINE_REDUCE32_LANE = prove
  (`!x:int32. word_add x (word_mul (word_ishr (word_add x (word 4194304)) 23)
@@ -590,11 +591,10 @@ let INLINE_CHKNORM_OF_INSTANCE (kind,fn,hl,el,c,rs) =
   INLINE_CHKNORM_LOOP kind INLINE_MC (INLINE_LOOP_EXEC l e) l e c rs;;
 
 (* ------------------------------------------------------------------------- *)
-(* STATUS: INLINE_DECOMPOSE_LOOP proved shape "12" (44 signature loop22, 12   *)
-(* seconds) before the address normalisation `normk` for k0 <> 0 was added;  *)
-(* "13", "62" and "63" are NOT yet proved (a test run of them did not finish *)
-(* in 10 minutes; the cause is not known, possibly the BITBLAST of the        *)
-(* gamma2 = (q-1)/32 lanes). No instance list yet.                            *)
+(* INLINE_DECOMPOSE_LOOP proves the shapes "12" and "13" (the instances      *)
+(* INLINE_DECOMPOSE_88_INSTANCES below); the shapes "62" and "63" are proved *)
+(* by SG_DEC32_LOOP of inline_sign6587.ml, for the statement                 *)
+(* INLINE_DECOMPOSE_LOOP_TERM.                                               *)
 (*                                                                           *)
 (* poly_decompose, as clang -O3 has inlined it (fused with the packing of    *)
 (* w1 in polyveck_decompose_pack_w1): for each coefficient, a1[i] = the high *)
@@ -744,11 +744,9 @@ let INLINE_DECOMPOSE_LOOP kind mc exec loop exit k0 (rs:string list) =
     INLINE_EXIT_TAC]);;
 
 
-(*** The instances of the decompose shapes "12" and "13" (gamma2 = (q-1)/88, ***)
-(*** ML-DSA-44; all four prove, in 9 seconds each): function, head, exit,   ***)
-(*** shape, the offset k0 of the polynomial, registers R0 .. R12. The shapes ***)
-(*** "62" and "63" (gamma2 = (q-1)/32) do not finish: the bit-blasting of    ***)
-(*** the lanes takes more than ten minutes.                                  ***)
+(*** The instances of the decompose shapes "12" and "13" (gamma2 =         ***)
+(*** (q-1)/88, ML-DSA-44): function, head, exit, shape, the offset k0 of   ***)
+(*** the polynomial, registers R0 .. R12.                                  ***)
 
 let INLINE_DECOMPOSE_88_INSTANCES = [
   ("mldsa44_signature_internal","mldsa44_signature_internal_loop22","mldsa44_signature_internal_loop22_exit","12",0,["X9";"X19";"X8";"X10";"X15";"X16";"X23";"X11";"X17";"X13";"X18";"X14"]);

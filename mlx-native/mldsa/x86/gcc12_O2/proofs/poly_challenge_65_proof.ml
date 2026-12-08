@@ -6,8 +6,9 @@
 (* ========================================================================= *)
 (* The challenge polynomial (SampleInBall): the proof (see                   *)
 (* poly_challenge_65_spec.ml), with the tools of                             *)
-(* utils/mldsa_native_challenge.ml, as for AArch64, with the x86 code and    *)
-(* its stack frame aligned to 32 bytes (see utils/mldsa_native_realign.ml).  *)
+(* mldsa/x86/lib/mldsa_native_challenge.ml, as for AArch64, with the x86     *)
+(* code and its stack frame aligned to 32 bytes (see                         *)
+(* mldsa/x86/lib/mldsa_native_realign.ml).                                   *)
 (* ========================================================================= *)
 
 needs "mldsa/x86/gcc12_O2/proofs/poly_challenge_65_spec.ml";;
@@ -186,8 +187,8 @@ let POLY_CHALLENGE_65_PC2 =
 (* seed, finalizing, squeezing the first block (block 0 of the output), the  *)
 (* sign bits from its first 8 bytes by the loop, simulated through with the  *)
 (* decisions of its tests, the zeroing of the polynomial by the inlined      *)
-(* memset (see MEMSET_PREP_TAC in utils/mldsa_native_keccak.ml), and the     *)
-(* jump to join1 and join2 with RAX = 8.                                     *)
+(* memset (see MEMSET_PREP_TAC in mldsa/x86/lib/mldsa_native_keccak.ml), and *)
+(* the jump to join1 and join2 with RAX = 8.                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let POLY_CHALLENGE_65_PROLOGUE_TAC =

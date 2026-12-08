@@ -151,7 +151,7 @@ let keccak_avx2_lane_form t =
 (* counter, so that proofs that run at the same time on several domains      *)
 (* (common/par.ml) do not make the same name: ABBREV_TAC fails if the name   *)
 (* is free in the goal. The reference keccak_avx2_lanes, which proofs reset  *)
-(* before a round, is not used any more.                                     *)
+(* before a round, does not affect the names.                                *)
 
 let keccak_avx2_lanes = ref 0;;
 

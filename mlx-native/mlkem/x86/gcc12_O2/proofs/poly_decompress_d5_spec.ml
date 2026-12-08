@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Decompression of a polynomial from 5 bits per coefficient. This is the    *)
 (* code for mlkem_poly_decompress_d5 from mlkem-native's portable C          *)
-(* implementation compiled by gcc 12 with -O2 (see mlkem_native/README.md).  *)
+(* implementation compiled by gcc 12 with -O2 (see mlkem/x86/README.md).     *)
 (* It is verified in the whole image (see libmlkem.ml). The constant vector  *)
 (* of 16s that it uses for the rounding is in the image. It saves three      *)
 (* registers on the stack, so it is verified directly as a subroutine, with  *)

@@ -13,7 +13,7 @@
 (* callers' events depend, as correctness and safety in one, "FULL"), the    *)
 (* loops as single steps, and the proof of each function for a parameter     *)
 (* set, given the theorems of the callees that depend on it. A copy of       *)
-(* utils/mlkem_native2_kem_safe.ml for the AVX2 version.                     *)
+(* mlkem/x86/asm/proofs/kem_safe_spec.ml for the AVX2 version.               *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;

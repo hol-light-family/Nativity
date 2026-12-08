@@ -9,8 +9,9 @@
 (* sha3_keccak_f1600_alt2 (one state, in the image) and                      *)
 (* sha3_keccak4_f1600_alt (four states), for callers that need both facts    *)
 (* about the same final state, e.g. when their later control flow depends on *)
-(* the permuted states. As arm/proofs/utils/mlkem_native2_keccak_full.ml for *)
-(* AArch64, with the x86 forms of the code and the simulation.               *)
+(* the permuted states. As mlkem/arm/asm/proofs/keccak_f1600_spec.ml and     *)
+(* mlkem/arm/asm/proofs/keccak4_f1600_alt2_spec.ml for AArch64, with the     *)
+(* x86 forms of the code and the simulation.                                 *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;
@@ -18,8 +19,8 @@ needs "mlkem/x86/asm/proofs/noise_spec.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* The x1 permutation sha3_keccak_f1600_alt2: SHA3_KECCAK_F1600_ALT2_FULL is *)
-(* proved in ../sha3_keccak_f1600_alt2.ml, its correctness theorem following *)
-(* from it.                                                                  *)
+(* proved in mlkem/x86/asm/kernels/proofs/sha3_keccak_f1600_alt2.ml, its     *)
+(* correctness theorem following from it.                                    *)
 (* ------------------------------------------------------------------------- *)
 
 (* ------------------------------------------------------------------------- *)
@@ -163,8 +164,8 @@ let SHA3_KECCAK_F1600_ALT2_IMAGE_FULL_F1600 = assume_spec SHA3_KECCAK_F1600_ALT2
 
 (* ------------------------------------------------------------------------- *)
 (* The x4 permutation sha3_keccak4_f1600_alt: SHA3_KECCAK4_F1600_ALT_FULL is *)
-(* proved in ../sha3_keccak4_f1600_alt.ml, its correctness theorem following *)
-(* from it.                                                                  *)
+(* proved in mlkem/x86/asm/kernels/proofs/sha3_keccak4_f1600_alt.ml, its     *)
+(* correctness theorem following from it.                                    *)
 (* ------------------------------------------------------------------------- *)
 
 (* ------------------------------------------------------------------------- *)

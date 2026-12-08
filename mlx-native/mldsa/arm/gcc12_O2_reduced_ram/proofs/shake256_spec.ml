@@ -7,7 +7,7 @@
 (* One-shot SHAKE256: the statement. This is the code for mldsa_shake256     *)
 (* (mld_shake256 in fips202.c) from mldsa-native's portable C implementation *)
 (* compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see                *)
-(* mldsa_native/README.md), which absorbs the inlen input bytes into a fresh *)
+(* mldsa/arm/README.md), which absorbs the inlen input bytes into a fresh    *)
 (* context on its stack, finalizes it, squeezes outlen bytes and zeroes the  *)
 (* context, by calls of mldsa_shake256_init, _absorb, _finalize, _squeeze    *)
 (* and _release. It is verified in the whole image (see libmldsa.ml) against *)

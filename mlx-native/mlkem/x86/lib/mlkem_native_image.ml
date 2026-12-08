@@ -5,7 +5,7 @@
 
 (* ========================================================================= *)
 (* Tools for the proofs about the whole image of a build of mlkem-native's   *)
-(* libmlkem.so for x86-64 (see mlkem_native/README.md). The code refers to   *)
+(* libmlkem.so for x86-64 (see mlkem/x86/README.md). The code refers to      *)
 (* other code and data in the image only by displacements from the           *)
 (* instruction pointer, so the image works in the same way wherever it is    *)
 (* loaded, at an address pc, and the theorems about it only assume that pc   *)
@@ -14,7 +14,7 @@
 (* of 4096.) None of the tools depends on the build. The rules whose names   *)
 (* end in _FOR take the definition of the code of the image, a byte list     *)
 (* <image>, as their first argument, and the file for the image of each      *)
-(* build, e.g. mlkem_native/gcc12_O2/libmlkem.ml, applies them to its        *)
+(* build, e.g. mlkem/x86/gcc12_O2/libmlkem.ml, applies them to its           *)
 (* image.                                                                    *)
 (* ========================================================================= *)
 

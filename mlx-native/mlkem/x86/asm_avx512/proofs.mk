@@ -92,12 +92,19 @@ mlkem/x86/asm_avx512/fips203.native: \
   mlkem/x86/asm_avx512/proofs/keypair_derand_k2_spec.ml \
   mlkem/x86/asm_avx512/proofs/enc_derand_k2_spec.ml \
   mlkem/x86/asm_avx512/proofs/dec_k2_spec.ml \
+  mlkem/x86/asm_avx512/proofs/check_pk_k2_spec.ml \
+  mlkem/x86/asm_avx512/proofs/check_sk_k2_spec.ml \
   mlkem/x86/asm_avx512/proofs/keypair_derand_k3_spec.ml \
   mlkem/x86/asm_avx512/proofs/enc_derand_k3_spec.ml \
   mlkem/x86/asm_avx512/proofs/dec_k3_spec.ml \
+  mlkem/x86/asm_avx512/proofs/check_pk_k3_spec.ml \
+  mlkem/x86/asm_avx512/proofs/check_sk_k3_spec.ml \
   mlkem/x86/asm_avx512/proofs/keypair_derand_k4_spec.ml \
   mlkem/x86/asm_avx512/proofs/enc_derand_k4_spec.ml \
   mlkem/x86/asm_avx512/proofs/dec_k4_spec.ml \
+  mlkem/x86/asm_avx512/proofs/check_pk_k4_spec.ml \
+  mlkem/x86/asm_avx512/proofs/check_sk_k4_spec.ml \
+  mlkem/lib/mlkem_native_fips203_checks.ml \
   lib/relative.ml \
   mlkem/x86/asm_avx512/proofs/api_spec.ml \
   mlkem/x86/asm_avx512/proofs/kem_spec.ml \
@@ -114,6 +121,7 @@ mlkem/x86/asm_avx512/fips203.native: \
   mlkem/x86/asm_avx512/proofs/gen_matrix_k4_safe_spec.ml \
   mlkem/x86/asm_avx512/proofs/pke_encrypt_k4_spec.ml \
   mlkem/x86/asm_avx512/proofs/pke_decrypt_k4_spec.ml \
+  mlkem/lib/mlkem_native_fips203.ml \
   ../s2n-bignum/common/par.ml \
   mlkem/x86/asm_avx512/layout.ml \
   mlkem/x86/asm/lib/mlkem_native2_avx512_safety.ml \
@@ -149,9 +157,11 @@ mlkem/x86/asm_avx512/fips203.native: \
   mlkem/x86/asm_avx512/proofs/basemul_k4_spec.ml \
   mlkem/x86/asm_avx512/proofs/keccak_full_spec.ml \
   mlkem/x86/asm_avx512/proofs/gm_safe_spec.ml \
+  lib/mlkem_native_image.ml \
+  ../s2n-bignum/common/mlkem_mldsa.ml \
+  spec/fips203/properties/fips203_properties.ml \
   mlkem/x86/asm/lib/mlkem_native2_tools.ml \
   mlkem/x86/asm_avx512/proofs/noise_spec.ml \
-  ../s2n-bignum/common/mlkem_mldsa.ml \
   ../s2n-bignum/common/int_linear.ml \
   mlkem/x86/asm/kernels/proofs/mlkem_ntt.ml \
   ../s2n-bignum/x86/proofs/consttime.ml \
@@ -189,30 +199,8 @@ mlkem/x86/asm_avx512/fips203.native: \
   mlkem/x86/asm/kernels/proofs/mlkem_basemul_k4.ml \
   mlkem/x86/asm_avx512/proofs/keccak_avx512_full_spec.ml \
   mlkem/x86/asm_avx512/proofs/rej_full_spec.ml \
-  lib/layout.ml \
-  mlkem/x86/asm_avx512/proofs/cbd2_spec.ml \
-  mlkem/x86/asm_avx512/proofs/cbd3_spec.ml \
-  mlkem/x86/asm_avx512/proofs/sha3_keccak4_f1600_avx512_spec.ml \
-  spec/fips203/fips203.ml \
   ../s2n-bignum/common/bitmap.ml \
-  ../s2n-bignum/common/consttime.ml \
-  mlkem/x86/asm_avx512/proofs/sha3_keccak_f1600_avx512_spec.ml \
-  lib/x86/keccak_fips202.ml \
-  ../s2n-bignum/x86/proofs/subroutine_signatures.ml \
-  mlkem/x86/lib/mlkem_native_image.ml \
-  spec/fips203/properties/fips203_properties.ml \
-  mlkem/lib/mlkem_native_fips203.ml \
-  mlkem/x86/asm_avx512/proofs/unpack_spec.ml \
-  mlkem/x86/asm/kernels/proofs/mlkem_cbd2.ml \
-  mlkem/x86/asm/kernels/proofs/mlkem_cbd3.ml \
-  ../s2n-bignum/x86/proofs/utils/keccak_spec.ml \
-  mlkem/x86/asm/lib/keccak_avx512.ml \
-  spec/fips202/fips202.ml \
-  ../s2n-bignum/common/maychange.ml \
-  spec/fips202/properties/fips202_properties.ml \
-  spec/fips202/properties/keccak_f1600.ml \
-  spec/fips202/properties/keccak_fips202.ml \
-  lib/mlkem_native_image.ml \
+  spec/fips203/fips203.ml \
   spec/fips203/properties/poly_remainder.ml \
   spec/fips203/properties/rq_ring.ml \
   spec/fips203/properties/ntt_sums.ml \
@@ -223,14 +211,33 @@ mlkem/x86/asm_avx512/fips203.native: \
   spec/fips203/properties/kpke_ntt_domain.ml \
   spec/fips203/properties/input_checks.ml \
   spec/fips203/properties/sampling.ml \
+  lib/layout.ml \
+  mlkem/x86/asm_avx512/proofs/cbd2_spec.ml \
+  mlkem/x86/asm_avx512/proofs/cbd3_spec.ml \
+  mlkem/x86/asm_avx512/proofs/sha3_keccak4_f1600_avx512_spec.ml \
+  ../s2n-bignum/common/consttime.ml \
+  mlkem/x86/asm_avx512/proofs/sha3_keccak_f1600_avx512_spec.ml \
+  lib/x86/keccak_fips202.ml \
+  ../s2n-bignum/x86/proofs/subroutine_signatures.ml \
+  mlkem/x86/lib/mlkem_native_image.ml \
+  mlkem/x86/asm_avx512/proofs/unpack_spec.ml \
+  spec/fips202/fips202.ml \
+  spec/fips202/properties/keccak_permutation.ml \
+  mlkem/x86/asm/kernels/proofs/mlkem_cbd2.ml \
+  mlkem/x86/asm/kernels/proofs/mlkem_cbd3.ml \
+  ../s2n-bignum/x86/proofs/utils/keccak_spec.ml \
+  mlkem/x86/asm/lib/keccak_avx512.ml \
+  ../s2n-bignum/common/maychange.ml \
+  spec/fips202/properties/fips202_properties.ml \
+  spec/fips202/properties/keccak_f1600.ml \
+  spec/fips202/properties/keccak_fips202.ml \
   mlkem/x86/asm/kernels/proofs/mlkem_unpack.ml \
+  spec/fips202/properties/keccak_lanes.ml \
+  spec/fips202/properties/keccak_theta_injective.ml \
   ../s2n-bignum/common/keccak_spec.ml \
   ../s2n-bignum/common/keccak_bitblast.ml \
   mlkem/x86/asm/lib/keccak_avx2.ml \
-  spec/fips202/properties/keccak_lanes.ml \
   spec/fips202/properties/keccak_rho_offsets.ml \
-  spec/fips202/properties/keccak_theta_injective.ml \
-  spec/fips202/properties/keccak_permutation.ml \
   mlkem/x86/asm/kernels/mlkem_add_reduce.o \
   mlkem/x86/asm/kernels/mlkem_basemul_k2.o \
   mlkem/x86/asm/kernels/mlkem_basemul_k2.obj \
@@ -472,6 +479,7 @@ mlkem/x86/asm_avx512/link.native: \
   mlkem/x86/asm/kernels/proofs/mlkem_decompress_d5_x86.ml \
   mlkem/x86/asm/kernels/proofs/mlkem_decompress_d10_x86.ml \
   mlkem/x86/asm/kernels/proofs/mlkem_decompress_d11_x86.ml \
+  mlkem/lib/mlkem_native_fips203_checks.ml \
   ../s2n-bignum/common/par.ml \
   ../s2n-bignum/common/maychange.ml \
   ../s2n-bignum/common/keccak_spec.ml \

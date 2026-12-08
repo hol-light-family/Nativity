@@ -1,7 +1,7 @@
 # The ML-KEM API in AVX2 assembly for x86-64 (see README.md), the build asm
 # of mlkem/x86: the part of its make rules that tools/native_proofs_mk.py
 # does not generate (proofs.mk, generated, has the objects and the proofs).
-# The kernels are those of kernels/, and mlkem_mulcache_compute,
+# The kernels are those of mlkem/x86/asm/kernels/, and mlkem_mulcache_compute,
 # mlkem_tobytes and mlkem_tomont, which are s2n-bignum's.
 # The proofs of this build are about the image of the functions linked by
 # GNU ld (mlkem_native2_image.elf), so every proof reads it, and the
@@ -36,13 +36,13 @@ MLKEM_X86_ASM_IMAGE_OBJ = mlkem/x86/asm/mlkem512.o \
                           mlkem/x86/asm/kernels/mlkem_frombytes.o \
                           mlkem/x86/asm/kernels/mlkem_frommsg.o \
                           mlkem/x86/asm/kernels/mlkem_intt.o \
-                          s2n-bignum/x86/mlkem/mlkem_mulcache_compute.o \
+                          $(S2N)/x86/mlkem/mlkem_mulcache_compute.o \
                           mlkem/x86/asm/kernels/mlkem_ntt.o \
                           mlkem/x86/asm/kernels/mlkem_reduce.o \
                           mlkem/x86/asm/kernels/mlkem_rej_uniform_alt_VARIABLE_TIME.o \
                           mlkem/x86/asm/kernels/mlkem_sub_reduce.o \
-                          s2n-bignum/x86/mlkem/mlkem_tobytes.o \
-                          s2n-bignum/x86/mlkem/mlkem_tomont.o \
+                          $(S2N)/x86/mlkem/mlkem_tobytes.o \
+                          $(S2N)/x86/mlkem/mlkem_tomont.o \
                           mlkem/x86/asm/kernels/mlkem_tomsg.o \
                           mlkem/x86/asm/kernels/mlkem_unpack.o \
                           mlkem/x86/asm/kernels/sha3_keccak_f1600_alt2.o \
@@ -58,11 +58,13 @@ mlkem/x86/asm/mlkem_native2_image.elf: $(MLKEM_X86_ASM_IMAGE_OBJ) \
 	  -o $@ $(MLKEM_X86_ASM_IMAGE_OBJ)
 
 # The code of the API is in the template that the files for the parameter
-# sets include, and the other files include the definitions of the layout
-# of the constants and the names of the functions
+# sets include, and all the files of the API include the definitions of
+# the layout of the constants, the names of the functions and the
+# assembler macros
 
 MLKEM_X86_ASM_N2_DEPS = mlkem/x86/asm/mlkem_native2_consts.h \
-                        mlkem/x86/asm/mlkem_native2_names.h
+                        mlkem/x86/asm/mlkem_native2_names.h \
+                        mlkem/x86/asm/mlkem_native2_macros.h
 mlkem/x86/asm/mlkem512.o mlkem/x86/asm/mlkem768.o \
 mlkem/x86/asm/mlkem1024.o: mlkem/x86/asm/mlkem_kem_template.S \
                            $(MLKEM_X86_ASM_N2_DEPS)
@@ -73,4 +75,4 @@ mlkem/x86/asm/mlkem_hash_g.o mlkem/x86/asm/mlkem_hash_h.o: \
 MLKEM_X86_ASM_PROOF_TARGETS = $(filter-out mlkem/x86/asm/kernels/%, \
                             $(filter mlkem/x86/asm/%, $(MLKEM_PROOFS:=.native)))
 $(MLKEM_X86_ASM_PROOF_TARGETS): mlkem/x86/asm/mlkem_native2_image.elf \
-  $(filter mlkem/x86/asm/kernels/% s2n-bignum/%, $(MLKEM_X86_ASM_IMAGE_OBJ:.o=.obj))
+  $(filter mlkem/x86/asm/kernels/% $(S2N)/%, $(MLKEM_X86_ASM_IMAGE_OBJ:.o=.obj))

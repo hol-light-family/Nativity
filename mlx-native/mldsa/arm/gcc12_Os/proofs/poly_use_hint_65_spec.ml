@@ -8,7 +8,7 @@
 (* hints: the statement. This is the code for mldsa65_poly_use_hint          *)
 (* (mld_poly_use_hint_c in poly_kl.c, with mld_use_hint of rounding.h for    *)
 (* gamma2 = (q - 1) / 32, for ML-DSA-65) from mldsa-native's portable C      *)
-(* implementation compiled by gcc 12 with -Os (see mldsa_native/README.md),  *)
+(* implementation compiled by gcc 12 with -Os (see mldsa/arm/README.md),     *)
 (* which replaces each coefficient of a by its corrected high part, by a     *)
 (* call of mld_decompose65 for each coefficient (a function of its own at    *)
 (* -Os, see decompose_65_spec.ml) and a branch on its hint. The stack frame  *)

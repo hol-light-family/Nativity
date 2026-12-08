@@ -7,13 +7,13 @@
 (* Absorbing four messages of the same length into four SHAKE128 states.     *)
 (* This is the code for mldsa_shake128x4_absorb_once from mldsa-native's     *)
 (* portable C implementation compiled by gcc 12 with -O2 (see                *)
-(* mldsa_native/README.md), which zeroes the 800 bytes of the context with   *)
+(* mldsa/arm/README.md), which zeroes the 800 bytes of the context with      *)
 (* memset from the C library, called through the PLT of the image, and then  *)
 (* calls mld_keccak_absorb_once_x4 with the rate 168 of SHAKE128, as a tail  *)
 (* call. It is verified in the whole image (see                              *)
 (* libmldsa.ml), using the theorems for                                      *)
 (* mld_keccak_absorb_once_x4 in the image and assuming the contracts for     *)
-(* memset in utils/mlkem_native_libc.ml. It is also shown to be constant     *)
+(* memset in lib/arm/mlkem_native_libc.ml. It is also shown to be constant   *)
 (* time and memory safe.                                                     *)
 (* ========================================================================= *)
 
@@ -145,9 +145,9 @@ let MLDSA_NATIVE_SHAKE128X4_ABSORB_ONCE_GCC12_O2_IMAGE_SUBROUTINE_CORRECT =
 
 (* ------------------------------------------------------------------------- *)
 (* Correctness, constant time and memory safety together, with the combined  *)
-(* contract of memset of utils/mlkem_native_libc_full.ml, and constant time  *)
-(* and memory safety alone. The correctness theorem above keeps the weaker   *)
-(* contract memset_contract and has its own proof.                           *)
+(* contract of memset of lib/arm/mlkem_native_libc_full.ml, and constant     *)
+(* time and memory safety alone. The correctness theorem above keeps the     *)
+(* weaker contract memset_contract and has its own proof.                    *)
 (* ------------------------------------------------------------------------- *)
 
 needs "lib/arm/mlkem_native_libc_full.ml";;

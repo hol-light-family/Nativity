@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Squeezing whole blocks from four SHAKE128 states. This is the code for    *)
 (* mlkem_shake128x4_squeezeblocks from mlkem-native's portable C             *)
-(* implementation compiled by gcc 12 with -Os (see mlkem_native/README.md),  *)
+(* implementation compiled by gcc 12 with -Os (see mlkem/arm/README.md),     *)
 (* which calls mlk_keccak_squeezeblocks_x4 with the rate 168 of SHAKE128, as *)
 (* a tail call. It is verified in the whole image (see libmlkem.ml), using   *)
 (* the theorems for mlk_keccak_squeezeblocks_x4 in the image.                *)

@@ -7,7 +7,7 @@
 (* Unpacking of a secret key, lazily: the statement. This is the code for    *)
 (* mldsa44_unpack_sk (mld_unpack_sk in packing.c) from mldsa-native's        *)
 (* portable C implementation compiled by gcc 12 with -O2 and                 *)
-(* MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md). In this configuration *)
+(* MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md). In this configuration    *)
 (* the vectors s1, s2 and t0 of the secret key are not unpacked: their       *)
 (* structures (mld_sk_s1hat_lazy and so on, see polyvec_lazy.h) only borrow  *)
 (* the packed polynomials, and signing unpacks and transforms each           *)

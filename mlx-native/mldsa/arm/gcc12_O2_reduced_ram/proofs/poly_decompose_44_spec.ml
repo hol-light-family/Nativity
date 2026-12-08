@@ -9,7 +9,7 @@
 (* (mld_poly_decompose_c in poly_kl.c, with mld_decompose of rounding.h for  *)
 (* gamma2 = (q - 1) / 88, for ML-DSA-44) from mldsa-native's portable C      *)
 (* implementation compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see *)
-(* mldsa_native/README.md), which replaces each coefficient a of a0 by its   *)
+(* mldsa/arm/README.md), which replaces each coefficient a of a0 by its      *)
 (* low part and writes the high part to a1. It is verified in the whole      *)
 (* image (see libmldsa.ml) against mld_poly_decompose_hi_88 and              *)
 (* mld_poly_decompose_lo_88 of mldsa/model/mldsa_native_rounding.ml. It is   *)

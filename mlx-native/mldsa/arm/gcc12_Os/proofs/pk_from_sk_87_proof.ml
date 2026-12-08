@@ -15,8 +15,8 @@ let PS87_EXEC = MLDSA_NATIVE_PK_FROM_SK_87_GCC12_OS_EXEC;;
 (* ------------------------------------------------------------------------- *)
 (* The parameters of the parameter set (k = 8, l = 7, eta = 2, 96 bytes for  *)
 (* a packed polynomial of s1 and s2), for the terms and offsets of           *)
-(* utils/mldsa_native_top.ml, with the stack (76480 bytes, 11856 of them for  *)
-(* the function). The callee theorems of the record are not used.            *)
+(* mldsa/arm/lib/mldsa_native_top.ml, with the stack (76480 bytes, 11856 of   *)
+(* them for the function). The callee theorems of the record are not used.   *)
 (* ------------------------------------------------------------------------- *)
 
 let PS87_PRM =
@@ -101,8 +101,8 @@ let MLD_BYTES64_OF_CHUNKS = prove
 (* The calls. The frame of the function is at stackpointer + 64624 (the      *)
 (* frames of the callees are below it), with the buffers, aligned to 32      *)
 (* bytes, at a base b that depends on whether the stack pointer is a         *)
-(* multiple of 32 (pfs_offs of utils/mldsa_native_top.ml). The events before *)
-(* a call are functions of the variables pfs_allowed.                        *)
+(* multiple of 32 (pfs_offs of mldsa/arm/lib/mldsa_native_top.ml). The       *)
+(* events before a call are functions of the variables pfs_allowed.          *)
 (* ------------------------------------------------------------------------- *)
 
 let PS87_CALL_TAC name ilist n =

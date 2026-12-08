@@ -397,7 +397,7 @@ let SI65_RADD =
 
 let SI65_ETA4V = map (fun (hl,regs) ->
   SG_ETA4V_LOOP SI65_MC (INLINE_LOOP_EXEC (SI65_L hl) (SI65_L (hl ^ "_exit")))
-   (SI65_L hl) (SI65_L (hl ^ "_exit")) 0x3c5c0 regs
+   (SI65_L hl) (SI65_L (hl ^ "_exit")) 0x3c5b0 regs
    ["X8";"X10";"X11";"X12";"Q0";"Q1";"Q2";"Q3";"Q4";"Q5";"Q6";"Q7"])
   ["loop38",("X9",["X17";"X16";"X15";"X13"],"Q16","Q17");
    "loop47",("X9",["X18";"X17";"X16";"X15"],"Q17","Q16")];;
@@ -437,7 +437,7 @@ let SI65_ZPACK = SG_ZPACK19_PROVE SI65_MC
    zp_offreg = "X9";
    zp_pages = ["X23";"X12";"X13";"X15";"X16";"X17";"X18";"X0";"X25";"X1";"X2";"X3";
                "X4";"X5";"X6";"X7";"X30"];
-   zp_cd = 0x3c4b0; zp_ncd = 17; zp_q = "Q29";
+   zp_cd = 0x3c4a0; zp_ncd = 17; zp_q = "Q29";
    zp_post = "read X8 s = word_add fp (word 2880) /\\ read X9 s = word 688 /\\";
    zp_mods = ["X8";"X9";"X10";"X11";"Q0";"Q1";"Q2";"Q3";"Q4";"Q5";"Q6";"Q7";
               "Q16";"Q17";"Q18";"Q19";"Q20";"Q21";"Q22";"Q23";"Q24";"Q25";"Q26";"Q27";"Q28"]};;

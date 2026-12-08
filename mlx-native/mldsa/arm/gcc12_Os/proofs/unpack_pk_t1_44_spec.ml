@@ -7,7 +7,7 @@
 (* Unpacking polynomial i of t1 from a public key: the statement. This is    *)
 (* the code for mldsa44_unpack_pk_t1 (mld_unpack_pk_t1 in packing.c) from    *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -Os      *)
-(* (see mldsa_native/README.md), a tail call of mldsa_polyt1_unpack at       *)
+(* (see mldsa/arm/README.md), a tail call of mldsa_polyt1_unpack at          *)
 (* offset 32 + 320 * i of the public key. It is verified in the whole image  *)
 (* (see libmldsa.ml), using the theorems for mldsa_polyt1_unpack, and shown  *)
 (* to be constant time and memory safe.                                      *)

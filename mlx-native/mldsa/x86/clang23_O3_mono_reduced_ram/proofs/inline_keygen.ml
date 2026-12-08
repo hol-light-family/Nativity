@@ -456,7 +456,7 @@ let PKRED_STMT fn head exit = PKRED_STMT_G fn head exit 240 232 [232,12];;
 
 (*** The slot at rsp0 + 232 as the simulation leaves it, from the OR- and the
      XOR-reduced vectors r0 and r1 (generalized, so that BITBLAST_RULE is
-     quick), as in X86_CMP_RULE of utils/mldsa_native_top.ml ***)
+     quick), as in X86_CMP_RULE of mldsa/x86/lib/mldsa_native_top.ml ***)
 
 let PKRED_CMP_TAC : tactic = fun (asl,w) ->
   let e = lhs w and rt = rhs w in
@@ -1526,9 +1526,9 @@ let PROVE_PKTAILB fn head exit pslot plen tbo cfo slots regs order res rlen wlen
 (* ------------------------------------------------------------------------- *)
 (* The end of pk_from_sk, from join1 to the return: the memsets and SSE      *)
 (* stores that clear the buffers in the frame, and the epilogue. This is     *)
-(* CL_STMT of inline_verify.ml (in the version of c23-x86-C, with the saved  *)
-(* registers and the return address as two regions) with the result in RBX  *)
-(* instead of R14, and proved with the same tools (RUN_STRAIGHT_TAC).        *)
+(* CL_STMT of inline_verify.ml (with the saved registers and the return      *)
+(* address as two regions) with the result in RBX instead of R14, and proved *)
+(* with the same tools (RUN_STRAIGHT_TAC).                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let PKCL_STMT fn fr =

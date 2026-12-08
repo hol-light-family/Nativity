@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* SHA3-512. This is the code for mlkem_sha3_512 from mlkem-native's         *)
 (* portable C implementation compiled by gcc 12 with -O2 (see                *)
-(* mlkem_native/README.md), which absorbs the input into a state on the      *)
+(* mlkem/x86/README.md), which absorbs the input into a state on the         *)
 (* stack with mlk_keccak_absorb_once, permutes it and extracts the 64 bytes  *)
 (* of the hash, and then zeroes the state with REP STOSQ. It is verified in  *)
 (* the whole image (see libmlkem.ml), using the theorems for                 *)

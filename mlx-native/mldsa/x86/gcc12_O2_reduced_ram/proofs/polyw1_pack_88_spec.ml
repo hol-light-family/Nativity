@@ -7,7 +7,7 @@
 (* Packing of a polynomial with 6 bits per coefficient: the statement. This  *)
 (* is the code for mldsa_polyw1_pack_88 (mld_polyw1_pack_88 in poly.c, for   *)
 (* ML-DSA-44) from mldsa-native's portable C implementation compiled by gcc  *)
-(* 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which *)
+(* 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md), which    *)
 (* writes 3 bytes for each 4 coefficients, as the C code does first the low  *)
 (* part of each byte and then the whole byte. It is verified in the whole    *)
 (* image (see libmldsa.ml) against mld_polyw1_pack_88 of                     *)

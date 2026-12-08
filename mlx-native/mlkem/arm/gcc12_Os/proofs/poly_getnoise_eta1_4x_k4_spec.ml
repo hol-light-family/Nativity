@@ -7,13 +7,13 @@
 (* Sampling of four noise polynomials with eta = 2 from a seed and nonces.   *)
 (* This is the code for mlkem1024_poly_getnoise_eta1_4x from mlkem-native's  *)
 (* portable C implementation compiled by gcc 12 with -Os (see                *)
-(* mlkem_native/README.md), which computes 128 bytes of SHAKE256 of the seed *)
+(* mlkem/arm/README.md), which computes 128 bytes of SHAKE256 of the seed    *)
 (* and each of the four nonces into buffers on the stack with                *)
 (* mlkem_shake256x4, applies mlkem_poly_cbd2 to them, skipping the fourth    *)
 (* polynomial if its pointer is null, and zeroes the buffers with memset.   *)
 (* It is verified in the whole image (see libmlkem.ml), using the theorems   *)
 (* for mlkem_shake256x4 and mlkem_poly_cbd2 in the image and assuming the    *)
-(* contracts for memset and memcpy in utils/mlkem_native_libc.ml.            *)
+(* contracts for memset and memcpy in lib/arm/mlkem_native_libc.ml.          *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;

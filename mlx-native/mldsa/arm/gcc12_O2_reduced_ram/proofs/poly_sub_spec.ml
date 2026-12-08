@@ -7,7 +7,7 @@
 (* Subtraction of polynomials, coefficientwise with wraparound: the          *)
 (* statement. This is the code for mldsa_poly_sub (mld_poly_sub in poly.c)   *)
 (* from mldsa-native's portable C implementation compiled by gcc 12 with -O2 *)
-(* and MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which the         *)
+(* and MLD_CONFIG_REDUCE_RAM (see mldsa/arm/README.md), which the            *)
 (* compiler has vectorized. It is verified in the whole image (see           *)
 (* libmldsa.ml) against mld_poly_sub of mldsa/model/mldsa_native_poly.ml,    *)
 (* and shown to be constant time and memory safe.                            *)

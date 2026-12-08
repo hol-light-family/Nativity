@@ -7,7 +7,7 @@
 (* Conversion of a polynomial to a 32-byte message. This is the code for     *)
 (* mlkem_poly_tomsg from mlkem-native's portable C implementation compiled   *)
 (* by gcc 12 with -O2 as one translation unit (see                           *)
-(* mlkem_native/README.md), which is the same as in the separate -O2         *)
+(* mlkem/arm/README.md), which is the same as in the separate -O2            *)
 (* build. It is verified in the whole image (see libmlkem.ml).               *)
 (* ========================================================================= *)
 

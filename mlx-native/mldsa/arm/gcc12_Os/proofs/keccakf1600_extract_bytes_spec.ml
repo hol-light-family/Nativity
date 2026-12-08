@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Extraction of bytes from a Keccak state. This is the code for             *)
 (* mldsa_keccakf1600_extract_bytes from mldsa-native's portable C            *)
-(* implementation compiled by gcc 12 with -Os (see mldsa_native/README.md),  *)
+(* implementation compiled by gcc 12 with -Os (see mldsa/arm/README.md),     *)
 (* which copies len bytes of the 200-byte state starting at byte off. It is  *)
 (* verified in the whole image (see libmldsa.ml).                            *)
 (* ========================================================================= *)

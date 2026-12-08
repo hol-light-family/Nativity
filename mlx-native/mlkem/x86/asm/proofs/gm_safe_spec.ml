@@ -11,8 +11,8 @@
 (* correctness and safety in one ("FULL") for the Keccak permutations and    *)
 (* the sampling, and only the safety of the rest (the hash jobs, the noise,  *)
 (* mlkem_unpack), except for the digest of job 0 in decapsulation, H(ek),    *)
-(* whose caller branches on it. As arm/proofs/utils/mlkem_native2_gm_safe.ml *)
-(* for AArch64.                                                              *)
+(* whose caller branches on it. As                                           *)
+(* mlkem/arm/asm/proofs/gen_matrix_safe_common_spec.ml for AArch64.          *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;

@@ -9,7 +9,7 @@
 (* mldsa44_polyveck_unpack_eta_chknorm                                       *)
 (* (mld_polyveck_unpack_eta_chknorm in polyvec.c) from mldsa-native's        *)
 (* portable C implementation compiled by gcc 12 with -O2 and                 *)
-(* MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which, for each       *)
+(* MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md), which, for each          *)
 (* polynomial in a loop, unpacks it to the scratch polynomial with           *)
 (* mldsa44_polyeta_unpack and ORs the result of mldsa_poly_chknorm for it.   *)
 (* It is verified in the whole image (see libmldsa.ml) against               *)

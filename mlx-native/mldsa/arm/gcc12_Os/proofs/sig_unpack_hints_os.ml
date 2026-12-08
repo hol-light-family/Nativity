@@ -5,7 +5,7 @@
 
 (* ========================================================================= *)
 (* Tools for the FULL proofs of mldsa{44,65,87}_sig_unpack_hints in the gcc  *)
-(* 12 -Os image: the tactics of utils/mldsa_native_hints.ml                  *)
+(* 12 -Os image: the tactics of mldsa/arm/lib/mldsa_native_hints.ml          *)
 (* (GLUE_SUH_FULL_TAC, for the -O2 code), adapted to the -Os code. The first *)
 (* loop of the -Os code tests at the top and its second loop loads before it *)
 (* tests; the registers at the heads of the loops, the labels of the heads   *)
@@ -17,16 +17,16 @@ needs "mldsa/arm/lib/mldsa_native_hints.ml";;
 needs "mldsa/arm/gcc12_Os/libmldsa.ml";;
 
 (* ------------------------------------------------------------------------- *)
-(* The iterations of the loops. glue_suh_n1 of utils/mldsa_native_hints.ml   *)
-(* counts those of the first loop, as the -O2 and the -Os code run it. The   *)
-(* second loop of the -Os code runs for the last polynomial (i = k - 1) when *)
-(* the first loop has not failed. It starts at the test of the index against *)
-(* omega, so an iteration is a pass through that test, and the last pass is  *)
-(* the one that leaves the loop: the index is omega, or the byte loaded in   *)
-(* the body is not zero (also for the first byte, which the -O2 code checks  *)
-(* outside the loop). suo_n2 is glue_suh_n2 + 1 in that case and 0           *)
-(* otherwise, and suo_steps the number of iterations of both loops, which    *)
-(* the invariant of the proof counts.                                        *)
+(* The iterations of the loops. glue_suh_n1 of                               *)
+(* mldsa/arm/lib/mldsa_native_hints.ml counts those of the first loop, as    *)
+(* the -O2 and the -Os code run it. The second loop of the -Os code runs for *)
+(* the last polynomial (i = k - 1) when the first loop has not failed. It    *)
+(* starts at the test of the index against omega, so an iteration is a pass  *)
+(* through that test, and the last pass is the one that leaves the loop: the *)
+(* index is omega, or the byte loaded in the body is not zero (also for the  *)
+(* first byte, which the -O2 code checks outside the loop). suo_n2 is        *)
+(* glue_suh_n2 + 1 in that case and 0 otherwise, and suo_steps the number of *)
+(* iterations of both loops, which the invariant of the proof counts.        *)
 (* ------------------------------------------------------------------------- *)
 
 let suo_n2 = new_definition

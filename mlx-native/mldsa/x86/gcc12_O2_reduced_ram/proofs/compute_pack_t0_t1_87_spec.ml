@@ -7,7 +7,7 @@
 (* The vector t of key generation, split and packed: the statement. This is  *)
 (* the code for mld_compute_pack_t0_t187 (mld_compute_pack_t0_t1 in sign.c)  *)
 (* from mldsa-native's portable C implementation compiled by gcc 12 with -O2 *)
-(* and MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md). In this           *)
+(* and MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md). In this              *)
 (* configuration the matrix is not expanded:                                 *)
 (* mldsa87_polyvec_matrix_expand_lazy only copies rho into a structure       *)
 (* mld_polymat_lazy on the stack, and for each row k the code computes       *)

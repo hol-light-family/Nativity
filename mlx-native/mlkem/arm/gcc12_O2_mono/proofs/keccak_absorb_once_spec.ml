@@ -7,7 +7,7 @@
 (* Absorbing a whole message into a Keccak state, with the padding. This is  *)
 (* the code for the static function mlk_keccak_absorb_once from mlkem-       *)
 (* native's portable C implementation compiled by gcc 12 with -O2 as one    *)
-(* translation unit (see mlkem_native/README.md), with the specifications    *)
+(* translation unit (see mlkem/arm/README.md), with the specifications       *)
 (* that it has in the separately compiled gcc12_O2 build. It zeroes the     *)
 (* state, XORs in each whole block of r bytes of the message and permutes   *)
 (* the state, and then XORs in the rest of the message and the padding, but  *)

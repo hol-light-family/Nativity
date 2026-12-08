@@ -4,12 +4,12 @@
 # Check the Python transcription ref_mldsa.py of spec/fips204/fips204.ml against
 # the NIST ACVP ML-DSA vectors (keyGen, sigGen and sigVer, FIPS204).
 # usage: python3 -B check_acvp.py ACVPDIR [MAXPERGROUP]
-# where ACVPDIR has the directories ML-DSA-keyGen-FIPS204,
-# ML-DSA-sigGen-FIPS204 and ML-DSA-sigVer-FIPS204 of
-# gen-val/json-files in https://github.com/usnistgov/ACVP-Server, each
-# with prompt.json and expectedResults.json.
-import hashlib, json, os, sys
+# where ACVPDIR has the files of acvp_files.py: prompt.json and
+# expectedResults.json of ML-DSA-keyGen-FIPS204, ML-DSA-sigGen-FIPS204 and
+# ML-DSA-sigVer-FIPS204, at the tag given there.
+import hashlib, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import acvp_files
 import ref_mldsa as R
 
 D = sys.argv[1]
@@ -32,8 +32,8 @@ PREHASH = {
 }
 
 def load(name):
-    p = json.load(open(os.path.join(D, name, 'prompt.json')))
-    e = json.load(open(os.path.join(D, name, 'expectedResults.json')))
+    p = acvp_files.load(D, name + '/prompt.json')
+    e = acvp_files.load(D, name + '/expectedResults.json')
     res = {(g['tgId'], t['tcId']): t
            for g in e['testGroups'] for t in g['tests']}
     return p, res
@@ -41,6 +41,7 @@ def load(name):
 def h(s): return bytes.fromhex(s) if s is not None else b''
 
 ok = bad = 0
+counts = []   # the test cases checked in keyGen, sigGen and sigVer
 def report(what, good):
     global ok, bad
     if good: ok += 1
@@ -56,6 +57,7 @@ for g in p['testGroups']:
         report(('keyGen', g['tgId'], t['tcId']),
                pk == h(e['pk']) and sk == h(e['sk']))
 print('keyGen: %d ok, %d bad' % (ok, bad), flush=True)
+counts.append(ok + bad)
 
 p, res = load('ML-DSA-sigGen-FIPS204')
 for g in p['testGroups']:
@@ -77,6 +79,7 @@ for g in p['testGroups']:
                              h(t['context']), rnd)
         report(('sigGen', g['tgId'], t['tcId']), sg == h(e['signature']))
 print('sigGen: %d ok, %d bad' % (ok, bad), flush=True)
+counts.append(ok + bad - sum(counts))
 
 p, res = load('ML-DSA-sigVer-FIPS204')
 for g in p['testGroups']:
@@ -97,3 +100,8 @@ for g in p['testGroups']:
                               h(t['context']))
         report(('sigVer', g['tgId'], t['tcId']), v == e['testPassed'])
 print('total: %d ok, %d bad' % (ok, bad), flush=True)
+counts.append(ok + bad - sum(counts))
+
+# Fail on any mismatch, and if keyGen, sigGen or sigVer had no test case.
+if bad or 0 in counts:
+    sys.exit('check_acvp.py: FAIL')

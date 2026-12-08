@@ -5,8 +5,7 @@ implementation in [mldsa-native][1], transcribed from the x86-64 binaries
 in its `binary-v2.1` branch, the proofs about it, and the scripts that
 produce and check the files the proofs use. As for the AArch64 code of
 mldsa-native in `mldsa/arm`, the aim is to verify compiler-generated
-rather than hand-written code; the code here is only used for the proofs
-and is not part of the s2n-bignum library.
+rather than hand-written code; the code here is only used for the proofs.
 
 [1]: https://github.com/pq-code-package/mldsa-native
 
@@ -134,22 +133,16 @@ where the linker records the directory of the build as `RUNPATH`
 (`/tmp/native-binary-v2.1-single.ZcXVDkyZ/mldsa-source/outputs/out/lib`);
 the split debug information records the paths of its files. A binary built
 from the same source in another directory therefore differs from this one
-there, but its code and read-only data are the same. The x86-64 binaries
-of commit `01be6a9` of the `binary` branch, built from mldsa-native
-commit `d38418ea3d4c` shortly before the release, differ from these only
-in these places: v2.1.0 changes the C sources only in comments, and its
-other changes are to the native backends, which these builds do not use.
+there, but its code and read-only data are the same.
 
 Unlike the AArch64 binaries, this one is built without gcc's stack
-protector, which the nix shell otherwise enables (the first x86-64
-binaries of the `binary` branch imported `__stack_chk_fail`, and its
-commit `01be6a9` rebuilt them for this reason; the v2.1.0 binaries are
-built the same way). On x86-64 Linux the stack protector reads its guard
-at offset 0x28 from the base of the FS segment, in thread-local storage,
-rather than through the global offset table as on AArch64, and the x86
-model has no segment bases. With the stack protector, 61 of the 192
-functions, including 36 of the 42 API functions, would copy the guard to
-the stack and check it before returning.
+protector, which the nix shell otherwise enables. On x86-64 Linux the
+stack protector reads its guard at offset 0x28 from the base of the FS
+segment, in thread-local storage, rather than through the global offset
+table as on AArch64, and the x86 model has no segment bases. With the
+stack protector, 61 of the 192 functions, including 36 of the 42 API
+functions, would copy the guard to the stack and check it before
+returning.
 
 To regenerate the files of the build, with `<build>` the `binaries`
 directory of a checkout of mldsa-native at commit `c817bc7df` of the
@@ -159,7 +152,7 @@ directory of a checkout of mldsa-native at commit `c817bc7df` of the
 python3 mldsa/x86/scripts/gen_libmldsa_s.py \
   <build>/multilevel/gcc12/O2/libmldsa.so \
   mldsa_native_libmldsa_gcc12_O2 "gcc 12, -O2" \
-  multilevel/gcc12/O2/libmldsa.so $PWD/s2n-bignum/include \
+  multilevel/gcc12/O2/libmldsa.so $PWD/../s2n-bignum/include \
   > mldsa/x86/gcc12_O2/libmldsa.S
 python3 mldsa/x86/scripts/gen_layout.py \
   --name multilevel/gcc12/O2/libmldsa.so \
@@ -203,9 +196,8 @@ addresses in the global offset table. In each of the three
 on the hash function to an indirect jump through a table of offsets in
 the read-only data. The packing functions `mld_polyeta_pack`,
 `mld_polyz_pack` and `mld_polyt0_pack` write to the stack below their
-frames: mldsa-native zeroizes their temporary arrays (commit `ea97cc798`,
-"poly: Zeroize intermediate buffers of the packing functions"), which gcc
-compiles to stores of zeros to the stack, in the red zone, with no call of
+frames: mldsa-native zeroizes their temporary arrays, which gcc compiles
+to stores of zeros to the stack, in the red zone, with no call of
 `memset`; the frames in their statements include these stores.
 
 ## What is proved
@@ -246,9 +238,7 @@ files as independent jobs, one after the other by default, or at the same
 time on `S2N_PAR_DOMAINS` domains when built with `HOL_PAR=1`, the
 costliest first, as given by `link_costs.tsv` of the build, which
 `python3 tools/link_costs.py mldsa x86 <build> [LOG]` updates (see
-"Running proofs in parallel" in `../s2n-bignum/README.md`, and "Reference
-run times" in `mlx-native/README.md` for the reference configuration
-and the run times).
+"Running proofs in parallel" in `../s2n-bignum/README.md`).
 
 ### The public arguments of the events
 
@@ -333,6 +323,10 @@ The theorems for the API functions (the `..._FULL`, `..._CORRECT` and
 discharges all others.
 
  - The image is loaded at a 4096-aligned pc and fits in the address space.
+   For the clang23_O3_mono_reduced_ram build, the 12 pointers to the
+   entries of `oid_map` that the loader relocates, which are outside the
+   image, point to them, and the written regions are disjoint from them
+   (see `clang23_O3_mono_reduced_ram/README.md`).
  - The written regions are disjoint from each other, from the inputs, from
    the image and from the return address on the stack.
  - No alignment of the stack pointer is assumed. 54 functions, whose
@@ -358,27 +352,25 @@ discharges all others.
  - Each theorem assumes the contracts of the C library functions that its
    function or the functions it calls use. memset, memcpy and randombytes
    satisfy the contracts of `mldsa/x86/lib/mldsa_native_libc.ml` through
-   their GOT entries: `memset_full_contract` (or `memset_ret_full_contract`),
-   `memcpy_full_contract` and `randombytes_safety_contract`. Each is a
-   contract for correctness and for constant time and memory safety
-   together. A contract is about the function at the address that the PLT
-   stub reads from the GOT, and holds in every state in which the region
-   (ea,el) holds `ev`, the direction flag is clear and the return address is
-   at the stack pointer. The functions are in that one region, which holds
-   their code and data and which the caller does not write. They return to
-   the return address with RSP 8 above, and change only the registers that
-   the ABI allows and the output buffer, and no other memory. So they use no
-   stack except to read their return address. memset sets the `len` bytes
-   at `dst` to the low byte of `c`; `memset_ret_full_contract` also returns
-   `dst` in RAX, as the C standard says, which `mld_sig_unpack_hints` uses.
-   memcpy copies `len` bytes from `src` to `dst`; the two buffers do not
-   overlap. randombytes writes `len` bytes at `buf`, and neither the bytes
-   nor the value that it returns are constrained: it may return any bytes,
-   or fail (the code then returns `MLD_ERR_RNG_FAIL`, which the model has no
-   counterpart for). The events of a call are a function of its arguments,
-   the stack pointer and the return address, and the call reads only its
-   argument buffers, its return address and the region (ea,el) and writes
-   only its output buffer.
+   their GOT entries: `memset_full_contract`, `memcpy_full_contract` and
+   `randombytes_safety_contract`. Each is a contract for correctness and
+   for constant time and memory safety together. A contract is about the
+   function at the address that the PLT stub reads from the GOT, and holds
+   in every state in which the region (ea,el) holds `ev`, the direction
+   flag is clear and the return address is at the stack pointer. The
+   functions are in that one region, which holds their code and data and
+   which the caller does not write. They return to the return address with
+   RSP 8 above, and change only the registers that the ABI allows and the
+   output buffer, and no other memory. So they use no stack except to read
+   their return address. memset sets the `len` bytes at `dst` to the low
+   byte of `c`. memcpy copies `len` bytes from `src` to `dst`; the two
+   buffers do not overlap. randombytes writes `len` bytes at `buf`, and
+   neither the bytes nor the value that it returns are constrained: it may
+   return any bytes, or fail (the code then returns `MLD_ERR_RNG_FAIL`,
+   which the model has no counterpart for). The events of a call are a
+   function of its arguments, the stack pointer and the return address, and
+   the call reads only its argument buffers, its return address and the
+   region (ea,el) and writes only its output buffer.
  - Termination of the rejection samplers and of SampleInBall is not
    assumed by the FIPS 204 theorems (`mldsa_native_fips204_*` and
    `gcc12_O2/fips204*.ml`): `mldsa/lib/mldsa_native_fips204_terminates.ml`
@@ -431,8 +423,10 @@ with no machine code involved:
 `mldsa/x86/gcc12_O2/fips204.ml`, `fips204_sign.ml` and
 `fips204_verify.ml` derive the theorems for the API functions from the
 lemmas and the CORRECT theorems. For each API function and parameter
-set, a theorem `..._FIPS204` states the function
-with the FIPS 204 functions, with its inputs and outputs as byte
+set, except `prepare_domain_separation_prefix`, whose CORRECT theorem
+states the prefix with `mld_domain_separation_prefix` of
+`mldsa/model/mldsa_native_prefix.ml`, a theorem `..._FIPS204` states the
+function with the FIPS 204 functions, with its inputs and outputs as byte
 strings: `mldsa_keygen_internal` and `mldsa_keygen` for key generation,
 `mldsa_sign_internal`, `mldsa_sign_mu`, `mldsa_sign` and
 `hash_mldsa_sign` for signing, and `mldsa_verify_internal`,

@@ -10,7 +10,8 @@
 # For example, in mlx-native:
 #
 #   python3 mlkem/arm/scripts/gen_layout.py \
-#     <mlkem-native>/binaries/multilevel/gcc12/O2/libmlkem.so \
+#     --name aarch64/multilevel/gcc12/O2/libmlkem.so \
+#     <mlkem-native>/binaries/aarch64/multilevel/gcc12/O2/libmlkem.so \
 #     > mlkem/arm/gcc12_O2/layout.ml
 #
 # Everything comes from the ELF file: the symbol table, the section
@@ -456,7 +457,7 @@ the LDR or ADD after it adds the offset of the target in that page:
 So what it computes depends on where the ADRP is. In the whole image the
 code and the data move together, and it is enough that the image is at a
 multiple of 4096 (ADRP_WITHIN_BOUNDS_ALIGNED in
-utils/mlkem_native_image.ml). But the proofs about a function that is also
+lib/arm/mlkem_native_image.ml). But the proofs about a function that is also
 transcribed on its own, with the addresses of its tables as parameters,
 need adrpK: the hypothesis adrp_within_bounds (word zetas) (word(pc +
 poly_invntt_tomont_adrp3)) says that the table is within the range of

@@ -13,14 +13,15 @@ needs "mldsa/x86/lib/mldsa_native_top_rr.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Correctness, constant time and memory safety together, by PFS_RR_FULL_TAC *)
-(* of utils/mldsa_native_top_rr.ml, given the parameter set (k = 8, l = 7,   *)
-(* eta = 2, 96 bytes for a packed polynomial of s1 and s2), the sizes of the *)
-(* keys, the stack (16756 bytes, with the SUB of 11776 for the aligned frame *)
-(* of the function, below which mld_compute_pack_t0_t187 uses 4901 bytes     *)
-(* with its return address), the theorems for the callees and the tactic     *)
-(* that proves, before the call of mld_compute_pack_t0_t187, that the NTT of *)
-(* s1 is within the bound that its theorem needs (MLD_LAZY_POLYVEC_NTT_BOUND *)
-(* and MLD_LAZY_ETA_UNPACK_BOUND of lazy_eq_spec.ml).                        *)
+(* of mldsa/x86/lib/mldsa_native_top_rr.ml, given the parameter set (k = 8,  *)
+(* l = 7, eta = 2, 96 bytes for a packed polynomial of s1 and s2), the sizes *)
+(* of the keys, the stack (16756 bytes, with the SUB of 11776 for the        *)
+(* aligned frame of the function, below which mld_compute_pack_t0_t187 uses  *)
+(* 4901 bytes with its return address), the theorems for the callees and the *)
+(* tactic that proves, before the call of mld_compute_pack_t0_t187, that the *)
+(* NTT of s1 is within the bound that its theorem needs                      *)
+(* (MLD_LAZY_POLYVEC_NTT_BOUND and MLD_LAZY_ETA_UNPACK_BOUND of              *)
+(* lazy_eq_spec.ml).                                                         *)
 (* ------------------------------------------------------------------------- *)
 
 let MLDSA_NATIVE_PK_FROM_SK_87_GCC12_O2_REDUCED_RAM_IMAGE_SUBROUTINE_FULL =

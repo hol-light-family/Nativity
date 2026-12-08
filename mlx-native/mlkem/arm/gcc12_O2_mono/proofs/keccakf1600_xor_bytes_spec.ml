@@ -5,7 +5,7 @@
 
 (* ========================================================================= *)
 (* XOR of bytes into a Keccak state: lemmas for the byte loops.              *)
-(* In the monolithic gcc 12 -O2 build (see mlkem_native/README.md),          *)
+(* In the monolithic gcc 12 -O2 build (see mlkem/arm/README.md),             *)
 (* mlkem_keccakf1600_xor_bytes has no code of its own: the compiler has      *)
 (* inlined it into mlk_keccakf1600x4_xor_bytes_c and mlk_keccak_absorb_once  *)
 (* as loops that XOR len bytes of data into the 200-byte state starting at   *)

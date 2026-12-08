@@ -8,7 +8,7 @@
 (* statement. This is the code for mldsa44_polyeta_pack (mld_polyeta_pack in *)
 (* poly_kl.c with MLDSA_ETA = 2, for ML-DSA-44) from mldsa-native's portable *)
 (* C implementation compiled by gcc 12 with -O2 (see                         *)
-(* mldsa_native/README.md), which writes 3 bytes for each 8 coefficients. It *)
+(* mldsa/x86/README.md), which writes 3 bytes for each 8 coefficients. It    *)
 (* is verified in the whole image (see libmldsa.ml) against                  *)
 (* mld_polyeta_pack_2 of mldsa/model/mldsa_native_packing.ml, byte by byte.  *)
 (* It is also shown to be constant time and memory safe.                     *)

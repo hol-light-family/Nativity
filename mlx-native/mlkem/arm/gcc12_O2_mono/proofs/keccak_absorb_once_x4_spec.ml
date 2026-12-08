@@ -8,7 +8,7 @@
 (* the padding. This is the code for the static function                     *)
 (* mlk_keccak_absorb_once_x4 from mlkem-native's portable C implementation   *)
 (* compiled by gcc 12 with -O2 as one translation unit (see                  *)
-(* mlkem_native/README.md), specialized by the compiler to the first byte    *)
+(* mlkem/arm/README.md), specialized by the compiler to the first byte       *)
 (* 0x1F of the padding as mlk_keccak_absorb_once_x4.constprop.0. It is what  *)
 (* mlk_keccak_absorb_once_x4 is in the separately compiled gcc12_O2 build,   *)
 (* with the specification of that function, with two differences. The        *)

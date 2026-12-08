@@ -9,7 +9,7 @@
 (* mld_prepare_domain_separation_prefix in sign.c, for ML-DSA-87) from       *)
 (* mldsa-native's portable C implementation compiled by clang 23 with -O3 as *)
 (* a monolithic build with MLD_CONFIG_REDUCE_RAM (see                        *)
-(* mldsa_native/README.md). The code checks the lengths of the context and   *)
+(* mldsa/arm/README.md). The code checks the lengths of the context and      *)
 (* of the pre-hash, jumps on hashalg through a table of offsets to the check *)
 (* of the length of the pre-hash, writes the first two bytes, copies the     *)
 (* context with memcpy, loads the address of the OID of hashalg from a table *)
@@ -21,10 +21,10 @@
 (* libmldsa.ml) against mld_domain_separation_prefix and                     *)
 (* mld_domain_separation_prefix_length of                                    *)
 (* mldsa/model/mldsa_native_prefix.ml, using the contract                    *)
-(* memcpy_full_contract of utils/mldsa_native_libc.ml for memcpy, and shown  *)
-(* to be constant time and memory safe. The context and the pre-hash may be  *)
-(* anything (NULL) if their lengths are 0, and the pre-hash is not used for  *)
-(* pure ML-DSA.                                                              *)
+(* memcpy_full_contract of mldsa/arm/lib/mldsa_native_libc.ml for memcpy,    *)
+(* and shown to be constant time and memory safe. The context and the        *)
+(* pre-hash may be anything (NULL) if their lengths are 0, and the pre-hash  *)
+(* is not used for pure ML-DSA.                                              *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;

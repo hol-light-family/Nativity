@@ -7,7 +7,7 @@
 (* Unpacking the hints of a polynomial of a signature: the statement. This   *)
 (* is the code for mldsa87_sig_unpack_hints (mld_sig_unpack_hints in         *)
 (* packing.c) from mldsa-native's portable C implementation compiled by gcc  *)
-(* 12 with -O2 (see mldsa_native/README.md): for polynomial i of the 8, it   *)
+(* 12 with -O2 (see mldsa/x86/README.md): for polynomial i of the 8, it      *)
 (* checks the counts of the hints in the 83 bytes of the hints (at offset    *)
 (* 4544 of the signature), zeroes the polynomial with the inlined memset of  *)
 (* the C code (two quadword stores and a REP STOSQ, which need the direction *)

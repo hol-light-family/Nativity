@@ -15,7 +15,7 @@ needs "mldsa/x86/lib/mldsa_native_memset.ml";;
 (* Correctness, constant time and memory safety. The context is zeroed by    *)
 (* the stores of quadwords at both ends and the REP STOSQ in between, whose  *)
 (* address depends on the alignment of ctx (see MEMSET_PREP_TAC in           *)
-(* utils/mldsa_native_keccak.ml).                                            *)
+(* mldsa/x86/lib/mldsa_native_keccak.ml).                                    *)
 (* ------------------------------------------------------------------------- *)
 
 let MLDSA_NATIVE_SHAKE256_RELEASE_GCC12_O2_REDUCED_RAM_IMAGE_SUBROUTINE_FULL = prove

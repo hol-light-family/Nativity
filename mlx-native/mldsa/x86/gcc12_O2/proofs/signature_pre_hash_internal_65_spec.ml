@@ -7,7 +7,7 @@
 (* Signing a pre-hash (HashML-DSA): the statement. This is the code for      *)
 (* mldsa65_signature_pre_hash_internal (mld_sign_signature_pre_hash_internal *)
 (* in sign.c, an external API function) from mldsa-native's portable C       *)
-(* implementation compiled by gcc 12 with -O2 (see mldsa_native/README.md),  *)
+(* implementation compiled by gcc 12 with -O2 (see mldsa/x86/README.md),     *)
 (* which aligns its frame to 32 bytes, returns -9 (MLD_ERR_INVALID_ARG) if   *)
 (* hashalg is MLD_PREHASH_NONE (0) or if                                     *)
 (* mldsa65_prepare_domain_separation_prefix rejects the context or the       *)
@@ -19,8 +19,8 @@
 (* ABI requires on entry. It is verified in the whole image (see             *)
 (* libmldsa.ml), using the theorems for the callees and the contracts        *)
 (* memset_full_contract and memcpy_full_contract of                          *)
-(* utils/mldsa_native_libc.ml for the C library functions that they call,    *)
-(* and shown to be constant time and memory safe.                            *)
+(* mldsa/x86/lib/mldsa_native_libc.ml for the C library functions that they  *)
+(* call, and shown to be constant time and memory safe.                      *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;

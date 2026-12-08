@@ -8,7 +8,7 @@
 (* This is the code for mldsa_poly_power2round (mld_poly_power2round in      *)
 (* poly.c, with mld_power2round of rounding.h) from mldsa-native's portable  *)
 (* C implementation compiled by gcc 12 with -Os (see                         *)
-(* mldsa_native/README.md), as a loop of 256 scalar splits. It is verified   *)
+(* mldsa/arm/README.md), as a loop of 256 scalar splits. It is verified      *)
 (* in the whole image (see libmldsa.ml) against mld_poly_power2round_hi and  *)
 (* mld_poly_power2round_lo of mldsa/model/mldsa_native_poly.ml, and shown to *)
 (* be constant time and memory safe.                                         *)

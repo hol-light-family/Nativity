@@ -7,7 +7,7 @@
 (* Absorbing four messages of the same length into four SHAKE128 states.     *)
 (* This is the code for mlkem_shake128x4_absorb_once from mlkem-native's     *)
 (* portable C implementation compiled by gcc 12 with -O2 (see                *)
-(* mlkem_native/README.md), which zeroes the 800 bytes of the context with   *)
+(* mlkem/x86/README.md), which zeroes the 800 bytes of the context with      *)
 (* an inline memset, as mlkem_shake128_release does for one state, and then  *)
 (* calls mlk_keccak_absorb_once_x4 with the rate 168 of SHAKE128, passing    *)
 (* the length of the messages on the stack. It is verified in the whole      *)

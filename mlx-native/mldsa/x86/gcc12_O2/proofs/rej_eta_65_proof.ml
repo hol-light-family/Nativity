@@ -81,8 +81,8 @@ let REJ_ETA_65_INV =
 (* ------------------------------------------------------------------------- *)
 (* The facts for iteration i: the count c and the byte value nb (n in the    *)
 (* AArch64 proofs, a name that the x86 simulation cannot use: see            *)
-(* utils/mldsa_native_sampling.ml), with the acceptance of its two nibbles,  *)
-(* the count after it, and whether the loop goes on after it.                *)
+(* mldsa/x86/lib/mldsa_native_sampling.ml), with the acceptance of its two   *)
+(* nibbles, the count after it, and whether the loop goes on after it.       *)
 (* ------------------------------------------------------------------------- *)
 
 let REJ_ETA_65_BODY_SETUP_TAC =

@@ -224,7 +224,10 @@ let SAMPLING_REG_TAC reg tm ths =
 (* rewriting i + 1 < k with ths and the assumptions i + 1 < m <=> .., and    *)
 (* replaces it. When the simulation has decided that the loop exits,         *)
 (* SAMPLING_LOOP_EXIT_TAC k ths pc1 shows ~(i + 1 < k) and puts the PC and   *)
-(* the target of the last branch back as the conditional of the other paths. *)
+(* the target of the last branch as the conditional of the other paths. If   *)
+(* that branch is the branch back, which is not taken, its outcome F becomes *)
+(* their condition i + 1 < k as well; a branch taken to the exit keeps its   *)
+(* outcome T.                                                                *)
 (* ------------------------------------------------------------------------- *)
 
 let SAMPLING_LOOP_EQ_TAC ths =

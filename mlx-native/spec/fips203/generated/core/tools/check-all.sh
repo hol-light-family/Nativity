@@ -8,7 +8,7 @@
 # and that HOL Light has only its three standard axioms. all.ml also loads the
 # properties of the handwritten model (spec/fips20[23]/properties/).
 #
-# Usage: tools/check-all.sh [logfile]
+# Usage: spec/fips203/generated/core/tools/check-all.sh [logfile]
 #   HOL_SH     path of HOL Light's hol.sh (default: taken from the nix
 #              `hol_light` shell of the mlkem-native checkout $MLKEM_NATIVE,
 #              default ~/repos/mlkem-native)
@@ -17,7 +17,7 @@
 # Takes about 9 minutes. Exit status 0 iff the check passed.
 set -euo pipefail
 
-here=$(cd "$(dirname "$0")" && pwd)
+here=$(CDPATH= cd "$(dirname "$0")" && pwd)
 equiv="$here/.."
 repo=$(git -C "$here" rev-parse --show-toplevel)/mlx-native
 # The proofs load files of s2n-bignum (common/bitmap.ml, ...) through
@@ -28,7 +28,7 @@ mkdir -p "$(dirname "$log")"
 
 if [ -z "${HOL_SH:-}" ]; then
   command -v nix >/dev/null || . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
-  HOL_SH=$(cd "${MLKEM_NATIVE:-$HOME/repos/mlkem-native}" &&
+  HOL_SH=$(CDPATH= cd "${MLKEM_NATIVE:-$HOME/repos/mlkem-native}" &&
            nix develop .#hol_light --command bash -c 'command -v hol.sh')
 fi
 

@@ -18,12 +18,12 @@ let SG65_EXEC = MLDSA_NATIVE_SIGNATURE_65_GCC12_O2_REDUCED_RAM_EXEC;;
 (* The frame. After REPEAT_GEN_AND_OFFSET_STACKPTR_TAC, stackpointer is the  *)
 (* bottom of the 13924 bytes of stack below the return address, at           *)
 (* stackpointer + 13924; the code first aligns RSP to 32 bytes, at bot +     *)
-(* 13893 (see utils/mldsa_native_realign.ml), with R10 keeping the original  *)
-(* RSP + 8, and then pushes a copy of the return address, RBP (at bot +      *)
-(* 13877, the frame pointer), R15, R14, R13, R12, R10 and RBX, and reserves  *)
-(* the prefix at bot + 13477, rnd at bot + 13445, the saved m at bot + 13437 *)
-(* and the saved length of the prefix at bot + 13429, with RSP at bot +      *)
-(* 13413. The calls of the prefix and randombytes have their return          *)
+(* 13893 (see mldsa/x86/lib/mldsa_native_realign.ml), with R10 keeping the   *)
+(* original RSP + 8, and then pushes a copy of the return address, RBP (at   *)
+(* bot + 13877, the frame pointer), R15, R14, R13, R12, R10 and RBX, and     *)
+(* reserves the prefix at bot + 13477, rnd at bot + 13445, the saved m at    *)
+(* bot + 13437 and the saved length of the prefix at bot + 13429, with RSP   *)
+(* at bot + 13413. The calls of the prefix and randombytes have their return *)
 (* addresses at bot + 13405 (the frame of the prefix is the 64 bytes below   *)
 (* it), and that of mldsa65_signature_internal, above its two arguments on   *)
 (* the stack (sk and ext = 0), at bot + 13389, its frame the 13389 bytes at  *)
@@ -50,7 +50,7 @@ let SG65_CALL_TAC name ilist n =
 let SG65_R_TAC j = X86_STEPS_TAC SG65_EXEC (j--(j + 18));;
 
 (*** From join1 at step k: the zeroing of the signature (see               ***)
-(*** utils/mldsa_native_signing.ml), and then join2                        ***)
+(*** mldsa/x86/lib/mldsa_native_signing.ml), and then join2                ***)
 
 let SG65_Z_TAC k =
   X86_STEPS_TAC SG65_EXEC (k--(k + 8)) THEN

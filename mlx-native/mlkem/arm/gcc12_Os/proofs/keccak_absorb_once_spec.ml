@@ -7,7 +7,7 @@
 (* Absorbing a whole message into a Keccak state, with the padding. This is  *)
 (* the code for the static function mlk_keccak_absorb_once from mlkem-       *)
 (* native's portable C implementation compiled by gcc 12 with -Os (see       *)
-(* mlkem_native/README.md), which is used by its SHA-3 and SHAKE functions.  *)
+(* mlkem/arm/README.md), which is used by its SHA-3 and SHAKE functions.     *)
 (* It zeroes the state with memset from the C library, called through the    *)
 (* PLT of the image, XORs in each whole block of r bytes of the message and  *)
 (* permutes the state, and then XORs in the rest of the message and the      *)
@@ -16,7 +16,7 @@
 (* it. It is verified in the whole image (see libmlkem.ml), using the        *)
 (* theorems for mlkem_keccakf1600_xor_bytes and mlkem_keccakf1600_permute in *)
 (* the image and assuming the contracts for memset in                        *)
-(* utils/mlkem_native_libc.ml.                                               *)
+(* lib/arm/mlkem_native_libc.ml.                                             *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;

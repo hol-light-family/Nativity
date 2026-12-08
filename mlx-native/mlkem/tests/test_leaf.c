@@ -4,7 +4,8 @@
  */
 
 /*
- * Tests of the new asm leaf functions (arm/mlkem, or x86/mlkem on x86_64)
+ * Tests of the new asm leaf functions (mlkem/arm/asm/kernels, or
+ * mlkem/x86/asm/kernels on x86_64)
  * against the reference: mlkem-native's portable C built with the prefix
  * "ref". Where
  * the input space allows, each coefficient or byte position sees every

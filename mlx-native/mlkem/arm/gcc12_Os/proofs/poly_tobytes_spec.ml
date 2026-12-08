@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Packing of polynomial coefficients in 12-bit chunks to a byte array.      *)
 (* This is the code for mlkem_poly_tobytes from mlkem-native's portable C    *)
-(* implementation compiled by gcc 12 with -Os (see mlkem_native/README.md).  *)
+(* implementation compiled by gcc 12 with -Os (see mlkem/arm/README.md).     *)
 (* It is verified in the whole image (see libmlkem.ml). The compiler has not *)
 (* vectorized the loop: it is the scalar loop of gcc12_Os, which handles two *)
 (* coefficients per iteration, without the NOP that aligns it there.         *)

@@ -9,9 +9,9 @@
 (* the code copies rho to a buffer of 64 bytes on the stack and stores the   *)
 (* indices j and i of an entry after it before each call of                  *)
 (* mldsa_poly_uniform, as mld_polyvec_matrix_expand_eager does (see          *)
-(* utils/mldsa_native_matrix.ml), but for a row index i that is an argument  *)
-(* of the function rather than a constant. The results are folded with       *)
-(* mld_lazy_acc of mldsa/model/mldsa_native_lazy.ml.                         *)
+(* mldsa/arm/lib/mldsa_native_matrix.ml), but for a row index i that is an   *)
+(* argument of the function rather than a constant. The results are folded   *)
+(* with mld_lazy_acc of mldsa/model/mldsa_native_lazy.ml.                    *)
 (* ========================================================================= *)
 
 (* The part that depends on AArch64; the rest is in                          *)

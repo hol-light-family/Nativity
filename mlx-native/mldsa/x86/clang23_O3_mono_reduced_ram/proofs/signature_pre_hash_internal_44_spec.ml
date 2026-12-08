@@ -8,7 +8,7 @@
 (* mldsa44_signature_pre_hash_internal (mld_sign_signature_pre_hash_internal *)
 (* in sign.c, an external API function) from mldsa-native's portable C       *)
 (* implementation compiled by clang 23 with -O3 and MLD_CONFIG_REDUCE_RAM    *)
-(* (see mldsa_native/README.md), which aligns its frame to 32 bytes, returns *)
+(* (see mldsa/x86/README.md), which aligns its frame to 32 bytes, returns    *)
 (* -9 (MLD_ERR_INVALID_ARG) if hashalg is MLD_PREHASH_NONE (0) or if         *)
 (* mldsa44_prepare_domain_separation_prefix rejects the context or the pre-  *)
 (* hash, and otherwise signs the prefix 1 || ctxlen || ctx || OID || ph,     *)
@@ -19,8 +19,8 @@
 (* entry. It is verified in the whole image (see libmldsa.ml), using the     *)
 (* theorems for the callees and the contracts memset_full_contract,          *)
 (* memcpy_full_contract and randombytes_safety_contract of                   *)
-(* utils/mldsa_native_libc.ml for the C library functions that they and it   *)
-(* call, and shown to be constant time and memory safe.                      *)
+(* mldsa/x86/lib/mldsa_native_libc.ml for the C library functions that they  *)
+(* and it call, and shown to be constant time and memory safe.               *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;

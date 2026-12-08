@@ -7,7 +7,7 @@
 (* The key generation of K-PKE for ML-KEM-512 (FIPS 203 Algorithm 13). This  *)
 (* is the code for mlkem512_indcpa_keypair_derand from mlkem-native's        *)
 (* portable C implementation compiled by gcc 12 with -Os (see                *)
-(* mlkem_native/README.md). It hashes the 32-byte seed d followed by the     *)
+(* mlkem/arm/README.md). It hashes the 32-byte seed d followed by the        *)
 (* byte 2 with SHA3-512 into the seeds rho and sigma, generates the matrix   *)
 (* in NTT form from rho, samples the secret s and the error e from sigma     *)
 (* (with eta = 3) and transforms them, computes t = A s + e in the NTT       *)
@@ -1006,7 +1006,6 @@ let MLKEM_NATIVE_INDCPA_KEYPAIR_DERAND_K2_GCC12_OS_IMAGE_SUBROUTINE_SAFE_STMT =
                          word(pc + got_memset),8;
                          word(pc + got_memcpy),8; ea,el;
                          word(pc + rodata_mlk_KeccakF_RoundConstants),192;
-                         word(pc + mlkem_poly_cbd3_consts),16;
                          word(pc + rodata_mlk_zetas),256]
                         [pk,800; sk,768;
                          word_sub stackpointer (word 9520),9520]))

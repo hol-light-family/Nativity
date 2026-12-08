@@ -111,8 +111,8 @@ let GLUE_REG_TAC (reg:term) (tm:term) =
 (* computes indices and counts: glue_small_val t is the number val t of such *)
 (* a word t, GLUE_ARITH_TAC proves arithmetic from the facts in the context  *)
 (* and the bounds of the bytes, and GLUE_WORD_SMALL2_TAC proves equations of *)
-(* such words, as WORD_SMALL_TAC of utils/mldsa_native.ml does without       *)
-(* bytes.                                                                    *)
+(* such words, as WORD_SMALL_TAC of mldsa/x86/lib/mldsa_native.ml does       *)
+(* without bytes.                                                            *)
 (* ------------------------------------------------------------------------- *)
 
 (*** The num value of a word built from small numbers and bytes ***)
@@ -211,9 +211,9 @@ let GLUE_ZERO32_BYTES = prove
 (* of the two paths to the return at the end. The record gives the parameter *)
 (* set, and suh_stos the offset of the REP STOSQ of the memset of the        *)
 (* coefficients, which gcc inlines on x86 (MEMSET_PREP_TAC and the tools     *)
-(* after it in utils/mldsa_native_memset.ml). An iteration is proved in the  *)
-(* cases of the paths of the code (GLUE_SUH_BODY_TAC), each with its own     *)
-(* function in the events template glue_suh_template.                        *)
+(* after it in mldsa/x86/lib/mldsa_native_memset.ml). An iteration is proved *)
+(* in the cases of the paths of the code (GLUE_SUH_BODY_TAC), each with its  *)
+(* own function in the events template glue_suh_template.                    *)
 (* ------------------------------------------------------------------------- *)
 
 type glue_suh =

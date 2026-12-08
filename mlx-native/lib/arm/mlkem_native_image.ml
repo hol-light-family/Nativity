@@ -5,12 +5,12 @@
 
 (* ========================================================================= *)
 (* Tools for the proofs about the whole image of a build of mlkem-native's   *)
-(* libmlkem.so (see mlkem_native/README.md), loaded at an address pc that is *)
+(* libmlkem.so (see mlkem/arm/README.md), loaded at an address pc that is    *)
 (* a multiple of 4096, as the dynamic loader does, and not wrapping around   *)
 (* the end of the address space. None of them depends on the build. The      *)
 (* rules whose names end in _FOR take the definition of the code of the      *)
 (* image, a byte list <image>, as their first argument, and the file for the *)
-(* image of each build, e.g. mlkem_native/gcc12_O2/libmlkem.ml, applies them *)
+(* image of each build, e.g. mlkem/arm/gcc12_O2/libmlkem.ml, applies them    *)
 (* to its image.                                                             *)
 (* ========================================================================= *)
 

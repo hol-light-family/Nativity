@@ -8,7 +8,7 @@
 (* the code for mldsa44_verify_pre_hash_shake256                             *)
 (* (mld_sign_verify_pre_hash_shake256 in sign.c, an external API function)   *)
 (* from mldsa-native's portable C implementation compiled by gcc 12 with -O2 *)
-(* (see mldsa_native/README.md), which hashes the message to 64 bytes with   *)
+(* (see mldsa/arm/README.md), which hashes the message to 64 bytes with      *)
 (* mldsa_shake256 and verifies that pre-hash with                            *)
 (* mldsa44_verify_pre_hash_internal and hashalg MLD_PREHASH_SHAKE_256 (12),  *)
 (* and then zeroes the pre-hash. It is verified in the whole image (see      *)

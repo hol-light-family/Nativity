@@ -37,7 +37,13 @@ if [ ! -f "${HOLLIGHT_DIR}/hol_lib.cmxa" ]; then
 fi
 export HOLLIGHT_LOAD_PATH="$(cd ../s2n-bignum && pwd)${HOLLIGHT_LOAD_PATH:+:${HOLLIGHT_LOAD_PATH}}"
 
-template_ml="$(mktemp).ml"
+# The temporary files of the build: the template, the inlined file and
+# what ocamlopt makes of it (.cmx, .o, .cmi). Their directory is removed
+# when the script exits, also after a failure.
+tmp_dir="$(mktemp -d)"
+trap 'rm -rf "${tmp_dir}"' EXIT
+
+template_ml="${tmp_dir}/template.ml"
 echo "Generating a template .ml that loads the file...: ${template_ml}"
 
 # With HOL_PAR=1, the proof runs the computations that common/par.ml spawns
@@ -71,7 +77,7 @@ if [ -d "${HOLLIGHT_DIR}/_opam" ]; then
   eval $(opam env --switch "${HOLLIGHT_DIR}/" --set-switch)
 fi
 
-inlined_prefix="$(mktemp)"
+inlined_prefix="${tmp_dir}/tmp"
 inlined_ml="${inlined_prefix}.ml"
 inlined_cmx="${inlined_prefix}.cmx"
 ocaml ${HOLLIGHT_DIR}/inline_load.ml ${template_ml} ${inlined_ml}
@@ -83,5 +89,3 @@ ocamlopt.byte -pp "$(${hol_sh_cmd} -pp)" -I "${HOLLIGHT_DIR}" -I +unix -c \
 ocamlfind ocamlopt -package zarith,unix -linkpkg hol_lib.cmxa \
     -I "${HOLLIGHT_DIR}" ${inlined_cmx} \
     -o "${output_path}"
-
-rm ${inlined_cmx} ${template_ml} ${inlined_ml}

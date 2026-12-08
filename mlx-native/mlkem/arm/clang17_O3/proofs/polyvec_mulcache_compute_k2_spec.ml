@@ -7,7 +7,7 @@
 (* Computation of the multiplication cache for a vector of 2 polynomials.    *)
 (* This is the code for mlkem512_polyvec_mulcache_compute from               *)
 (* mlkem-native's portable C implementation compiled by clang 17 with -O3    *)
-(* (see mlkem_native/README.md), which calls mlkem_poly_mulcache_compute for *)
+(* (see mlkem/arm/README.md), which calls mlkem_poly_mulcache_compute for    *)
 (* each of the polynomials, the last time as a tail call. It is verified in  *)
 (* the whole image (see libmlkem.ml), using the theorems for                 *)
 (* mlkem_poly_mulcache_compute in the image. As for that function, the       *)

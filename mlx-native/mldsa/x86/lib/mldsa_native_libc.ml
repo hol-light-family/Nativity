@@ -11,7 +11,7 @@
 (*                                                                           *)
 (* The binary calls the C library functions memset and memcpy and the        *)
 (* function randombytes through its PLT and GOT (see                         *)
-(* mldsa_native/README.md): the stub plt_g in the image jumps to the address *)
+(* mldsa/x86/README.md): the stub plt_g in the image jumps to the address    *)
 (* in the GOT slot got_g, which is outside the image. Their code is not part *)
 (* of the image, so their behaviour is assumed, as a notional high-level     *)
 (* contract for each of them. A contract states the behaviour of the         *)

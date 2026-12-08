@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Conversion of polynomial coefficients to Montgomery form.                 *)
 (* This is the code for mlkem_poly_tomont from mlkem-native's portable C     *)
-(* implementation compiled by gcc 12 with -O2 (see mlkem_native/README.md),  *)
+(* implementation compiled by gcc 12 with -O2 (see mlkem/x86/README.md),     *)
 (* which the compiler has vectorized using SSE2.                             *)
 (* ========================================================================= *)
 

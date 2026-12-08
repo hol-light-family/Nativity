@@ -16,9 +16,9 @@ needs "mldsa/x86/lib/mldsa_native_memset.ml";;
 (* Correctness, constant time and memory safety. The memset of the 800 bytes *)
 (* of the context, which may not be aligned, is inlined as zero quadword     *)
 (* stores at its start and end and a REP STOSQ of 99 quadwords in between    *)
-(* (see MEMSET_PREP_TAC in utils/mldsa_native_keccak.ml), and the seventh    *)
-(* argument of mld_keccak_absorb_once_x4 is pushed on the stack. The frame   *)
-(* of 416 bytes is at stackpointer, with the slot of that argument at        *)
+(* (see MEMSET_PREP_TAC in mldsa/x86/lib/mldsa_native_keccak.ml), and the    *)
+(* seventh argument of mld_keccak_absorb_once_x4 is pushed on the stack. The *)
+(* frame of 416 bytes is at stackpointer, with the slot of that argument at  *)
 (* stackpointer + 392 and the return address of the call below it.           *)
 (* ------------------------------------------------------------------------- *)
 

@@ -7,7 +7,7 @@
 (* Squeezing whole blocks from four SHAKE256 states: the statement. This is  *)
 (* the code for mldsa_shake256x4_squeezeblocks from mldsa-native's portable  *)
 (* C implementation compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM    *)
-(* (see mldsa_native/README.md), which for each of nblocks blocks permutes   *)
+(* (see mldsa/x86/README.md), which for each of nblocks blocks permutes      *)
 (* the four states with mldsa_keccakf1600x4_permute and then extracts the    *)
 (* first 136 bytes of each with mldsa_keccakf1600x4_extract_bytes, passing   *)
 (* its seventh argument on the stack. It is verified in the whole image (see *)

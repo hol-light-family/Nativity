@@ -7,7 +7,7 @@
 (* Uniform rejection sampling for ML-KEM.                                    *)
 (* This is the code for mlk_rej_uniform_c from mlkem-native's portable C     *)
 (* implementation as specialized and compiled by gcc 12 with -O2 as one      *)
-(* translation unit (the multilevel-mono build, see mlkem_native/README.md), *)
+(* translation unit (the multilevel-mono build, see mlkem/arm/README.md),    *)
 (* which is the same as that of mlk_rej_uniform_c.constprop.0 in the gcc 12  *)
 (* -O2 build. Unlike the hand-written kernel, it appends to the coefficients *)
 (* already sampled, from a given offset, and does not use a table or a       *)

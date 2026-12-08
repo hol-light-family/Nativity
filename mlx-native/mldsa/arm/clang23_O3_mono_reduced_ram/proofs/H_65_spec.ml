@@ -7,7 +7,7 @@
 (* SHAKE256 of up to three inputs: the statement. This is the code for       *)
 (* mld_H65 (mld_H in sign.c, for ML-DSA-65) from mldsa-native's portable C   *)
 (* implementation compiled by clang 23 with -O3 as a monolithic build with   *)
-(* MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md). Clang inlined the     *)
+(* MLD_CONFIG_REDUCE_RAM (see mldsa/arm/README.md). Clang inlined the        *)
 (* SHAKE256 functions: the function zeroes a Keccak state on its stack,      *)
 (* absorbs in1, and in2 and in3 unless their lengths are zero, with loops    *)
 (* over blocks of 136, 32 and 8 bytes and over single bytes and calls of     *)

@@ -4,14 +4,15 @@
  *)
 
 (* ========================================================================= *)
-(* The API functions of mldsa-native in the clang 23 -O3 monolithic          *)
-(* reduced-RAM image, stated with the FIPS 204 specification of ML-DSA in    *)
-(* spec/fips204/fips204.ml: for each API function and parameter set, the     *)
-(* theorem ..._FIPS204 is its CORRECT theorem with the inputs and outputs as *)
-(* byte strings and the results those of the FIPS 204 functions, derived     *)
-(* from the CORRECT theorem and the lemmas of                                *)
+(* The functions keypair_internal, keypair and pk_from_sk of mldsa-native in *)
+(* the clang 23 -O3 monolithic reduced-RAM image, stated with the FIPS 204   *)
+(* specification of ML-DSA in spec/fips204/fips204.ml: for each of them and  *)
+(* each parameter set, the theorem ..._FIPS204 is its CORRECT theorem with   *)
+(* the inputs and outputs as byte strings and the results those of the FIPS  *)
+(* 204 functions, derived from the CORRECT theorem and the lemmas of         *)
 (* mldsa/lib/mldsa_native_fips204_*.ml relating the specification of the C   *)
-(* code (mldsa/model/mldsa_native_*.ml) to FIPS 204.                         *)
+(* code (mldsa/model/mldsa_native_*.ml) to FIPS 204. The signing and         *)
+(* verification functions are in fips204_sign.ml and fips204_verify.ml.      *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;

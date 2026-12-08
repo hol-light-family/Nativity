@@ -8,7 +8,7 @@
 (* statement. This is the code for mldsa_poly_caddq (mld_poly_caddq in       *)
 (* poly.c, which calls mld_poly_caddq_c) from mldsa-native's portable C      *)
 (* implementation compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see *)
-(* mldsa_native/README.md), which selects between a and a + q with a mask,   *)
+(* mldsa/x86/README.md), which selects between a and a + q with a mask,      *)
 (* one coefficient at a time. It is verified in the whole image (see         *)
 (* libmldsa.ml) against mld_poly_caddq of mldsa/model/mldsa_native_poly.ml,  *)
 (* and shown to be constant time and memory safe.                            *)

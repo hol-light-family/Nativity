@@ -7,7 +7,7 @@
 (* Uniform sampling of a polynomial mod q from a seed by rejection: the      *)
 (* statement. This is the code for mldsa_poly_uniform (mld_poly_uniform in   *)
 (* poly.c) from mldsa-native's portable C implementation compiled by gcc 12  *)
-(* with -O2 and MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which    *)
+(* with -O2 and MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md), which       *)
 (* absorbs the seed of 34 bytes into a SHAKE128 state, squeezes 5 blocks of  *)
 (* 168 bytes and samples the coefficients below q from them with             *)
 (* mld_rej_uniform_c, and then squeezes one more block at a time until the   *)

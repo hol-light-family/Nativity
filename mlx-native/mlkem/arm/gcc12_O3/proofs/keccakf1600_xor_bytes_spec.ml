@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* XOR of bytes into a Keccak state. This is the code for                    *)
 (* mlkem_keccakf1600_xor_bytes from mlkem-native's portable C implementation *)
-(* compiled by gcc 12 with -O3 (see mlkem_native/README.md), which XORs len  *)
+(* compiled by gcc 12 with -O3 (see mlkem/arm/README.md), which XORs len     *)
 (* bytes of data into the 200-byte state starting at byte off. Unlike at     *)
 (* -O2, where it is a loop over the bytes, gcc has vectorized it as in       *)
 (* mlkem_keccakf1600_extract_bytes: if len >= 8 and byte off of the state    *)

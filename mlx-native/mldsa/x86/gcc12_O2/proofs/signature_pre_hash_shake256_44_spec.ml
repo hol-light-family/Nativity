@@ -8,14 +8,15 @@
 (* This is the code for mldsa44_signature_pre_hash_shake256                  *)
 (* (mld_sign_signature_pre_hash_shake256 in sign.c, an external API          *)
 (* function) from mldsa-native's portable C implementation compiled by gcc   *)
-(* 12 with -O2 (see mldsa_native/README.md), which aligns its frame to 32    *)
+(* 12 with -O2 (see mldsa/x86/README.md), which aligns its frame to 32       *)
 (* bytes, hashes the message with mldsa_shake256 into a 64-byte buffer on    *)
 (* the stack, signs that pre-hash with mldsa44_signature_pre_hash_internal   *)
 (* with hashalg = MLD_PREHASH_SHAKE_256 (12), and zeroes the buffer with SSE *)
 (* stores. It is verified in the whole image (see libmldsa.ml), using the    *)
 (* theorems for the callees and the contracts memset_full_contract and       *)
-(* memcpy_full_contract of utils/mldsa_native_libc.ml for the C library      *)
-(* functions that they call, and shown to be constant time and memory safe.  *)
+(* memcpy_full_contract of mldsa/x86/lib/mldsa_native_libc.ml for the C      *)
+(* library functions that they call, and shown to be constant time and       *)
+(* memory safe.                                                              *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;

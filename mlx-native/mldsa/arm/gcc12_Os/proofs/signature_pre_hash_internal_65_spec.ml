@@ -7,7 +7,7 @@
 (* Signing a pre-hash (HashML-DSA): the statement. This is the code for      *)
 (* mldsa65_signature_pre_hash_internal (mld_sign_signature_pre_hash_internal *)
 (* in sign.c, an external API function) from mldsa-native's portable C       *)
-(* implementation compiled by gcc 12 with -Os (see mldsa_native/README.md),  *)
+(* implementation compiled by gcc 12 with -Os (see mldsa/arm/README.md),     *)
 (* which returns -9 if hashalg is MLD_PREHASH_NONE (0) or if                 *)
 (* mldsa65_prepare_domain_separation_prefix rejects the context or the       *)
 (* pre-hash, and otherwise signs the prefix 1 || ctxlen || ctx || OID || ph  *)
@@ -242,11 +242,6 @@ let MLDSA_NATIVE_SIGNATURE_PRE_HASH_INTERNAL_65_GCC12_OS_IMAGE_SUBROUTINE_FULL_S
                          ea,el; word 0,0;
                          word(pc + rodata_mld_KeccakF_RoundConstants),192;
                          word(pc + rodata_mld_zetas),1024;
-                         word(pc + mldsa_poly_invntt_tomont_consts),48;
-                         word(pc +
-                          mldsa65_polyvecl_pointwise_acc_montgomery_const1),16;
-                         word(pc +
-                          mldsa65_polyvecl_pointwise_acc_montgomery_const2),16;
                          word(pc +
                           mldsa65_prepare_domain_separation_prefix_jump_table),
                          12;
@@ -330,11 +325,6 @@ let MLDSA_NATIVE_SIGNATURE_PRE_HASH_INTERNAL_65_GCC12_OS_IMAGE_SUBROUTINE_SAFE_S
                          ea,el; word 0,0;
                          word(pc + rodata_mld_KeccakF_RoundConstants),192;
                          word(pc + rodata_mld_zetas),1024;
-                         word(pc + mldsa_poly_invntt_tomont_consts),48;
-                         word(pc +
-                          mldsa65_polyvecl_pointwise_acc_montgomery_const1),16;
-                         word(pc +
-                          mldsa65_polyvecl_pointwise_acc_montgomery_const2),16;
                          word(pc +
                           mldsa65_prepare_domain_separation_prefix_jump_table),
                          12;

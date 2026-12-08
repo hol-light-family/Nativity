@@ -8,7 +8,7 @@
 (* factor mont / 256: the statement. This is the code for                    *)
 (* mldsa87_polyveck_invntt_tomont (mld_polyveck_invntt_tomont in polyvec.c)  *)
 (* from mldsa-native's portable C implementation compiled by gcc 12 with -Os *)
-(* (see mldsa_native/README.md), which calls mldsa_poly_invntt_tomont for    *)
+(* (see mldsa/arm/README.md), which calls mldsa_poly_invntt_tomont for       *)
 (* each polynomial in a loop. It is verified in the whole image (see         *)
 (* libmldsa.ml) against mld_polyvec_map mld_poly_invntt_tomont of            *)
 (* mldsa/model/mldsa_native_polyvec.ml, using the theorems for               *)

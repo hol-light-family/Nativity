@@ -4,8 +4,7 @@ This directory contains AArch64 code compiled from the portable C
 implementation in [mldsa-native][1], transcribed from pre-built binaries,
 the proofs about it, and the scripts that produce and check the files the
 proofs use. As for `mlkem/arm`, the aim is to verify compiler-generated
-rather than hand-written code; the code here is only used for the proofs
-and is not part of the s2n-bignum library.
+rather than hand-written code; the code here is only used for the proofs.
 
 [1]: https://github.com/pq-code-package/mldsa-native
 
@@ -71,17 +70,9 @@ made by `scripts/build-binaries` of mldsa-native from its v2.1.0 release
 (commit `c9999d775`), as recorded in `binaries/builds.json` of the
 `binary-v2.1` branch there (commit `c817bc7df`, "binaries: Build the
 ML-DSA v2.1.0 matrices"), which has the AArch64 binaries of these builds
-in `binaries/aarch64`. Their code and read-only data are those of the
-binaries of commit `65f9995` of the `binary` branch, built from commit
-`d38418ea3d4c` shortly before the release, moved 16 bytes down in the
-image: the build directory, which the linker records as `RUNPATH` in the
-dynamic string table at the start of the image, is shorter. The
-PC-relative displacements from the code to the GOT and `.data.rel.ro`,
-which stay at the same addresses, change accordingly. v2.1.0 changes the
-C sources only in comments, and its other changes are to the native
-backends, which these builds do not use. We use the
-"multilevel" build (`examples/multilevel_build`), compiled with `CFLAGS`
-set to `-O<level> -g -gdwarf-4 -gsplit-dwarf -fPIC`, with `AUTO=0` and
+in `binaries/aarch64`. We use the "multilevel" build
+(`examples/multilevel_build`), compiled with `CFLAGS` set to
+`-O<level> -g -gdwarf-4 -gsplit-dwarf -fPIC`, with `AUTO=0` and
 without the native backends. In this build the code shared by the three
 parameter sets is compiled once, with the namespace `mldsa_`, and the
 rest once per parameter set, with the namespaces `mldsa44_`, `mldsa65_`
@@ -146,7 +137,7 @@ To regenerate the files of the build:
 python3 mldsa/arm/scripts/gen_libmldsa_s.py \
   <mldsa-native>/binaries/aarch64/multilevel/gcc12/O2/libmldsa.so \
   mldsa_native_libmldsa_gcc12_O2 "gcc 12, -O2" \
-  binaries/aarch64/multilevel/gcc12/O2/libmldsa.so $PWD/s2n-bignum/include \
+  binaries/aarch64/multilevel/gcc12/O2/libmldsa.so $PWD/../s2n-bignum/include \
   > mldsa/arm/gcc12_O2/libmldsa.S
 python3 mldsa/arm/scripts/gen_layout.py \
   --name aarch64/multilevel/gcc12/O2/libmldsa.so \
@@ -175,8 +166,9 @@ the top-level functions and the API functions.
    memaccess_inbounds e2 R W) C`. This combines three properties.
    Correctness: the postcondition Q, with the functional specifications
    of `mldsa/model/mldsa_native_*.ml`. Constant time: the trace of memory
-   addresses and branch targets of the execution is a fixed function
-   f_events of the public arguments only. Memory safety: all loads are
+   addresses and branch targets of the execution, and of the operands of
+   the divisions (UDIV, at gcc12_Os only), is a fixed function f_events
+   of the public arguments only. Memory safety: all loads are
    within the regions R and all stores within W.
  - `..._CORRECT`: `!args. H ==> ensures arm P Q C`, derived from FULL.
  - `..._SAFE`: FULL without Q, in the form of s2n-bignum's other safety
@@ -192,9 +184,8 @@ functions and of the FIPS 204 files, so that they have no assumptions.
 It runs the proof files as independent jobs; the FIPS 204 files are
 loaded after the jobs. `make mldsa/arm/<build>/link.correct` checks a
 build. With the parallel backend of `../s2n-bignum/common/par.ml` (see
-"Running proofs in parallel" in `../s2n-bignum/README.md`, and "Reference
-run times" in `mlx-native/README.md` for the reference configuration
-and the run times) and `S2N_PAR_DOMAINS=N`, it runs N jobs at a time,
+"Running proofs in parallel" in `../s2n-bignum/README.md`) and
+`S2N_PAR_DOMAINS=N`, it runs N jobs at a time,
 the costliest first, as given by `link_costs.tsv` of the build, which
 `python3 tools/link_costs.py mldsa arm <build> [LOG]` updates.
 As in mlkem-native, the proofs whose code has two cases for the
@@ -369,8 +360,11 @@ machine code involved:
 `mldsa/arm/gcc12_O2/fips204.ml` (and the same files of
 the other builds) derives these from the
 lemmas and the CORRECT theorems. For each API function and parameter
-set, a theorem `..._FIPS204` states the function with the FIPS 204
-functions, with its inputs and outputs as byte strings:
+set, except `prepare_domain_separation_prefix`, whose CORRECT theorem
+states the prefix with `mld_domain_separation_prefix` of
+`mldsa/model/mldsa_native_prefix.ml`, a theorem `..._FIPS204` states the
+function with the FIPS 204 functions, with its inputs and outputs as byte
+strings:
 `mldsa_keygen_internal` and `mldsa_keygen` for key generation,
 `mldsa_sign_internal`, `mldsa_sign_mu`, `mldsa_sign` and
 `hash_mldsa_sign` for signing, and `mldsa_verify_internal`,

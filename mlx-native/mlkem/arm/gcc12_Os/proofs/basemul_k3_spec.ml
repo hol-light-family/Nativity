@@ -7,7 +7,7 @@
 (* Scalar product of 3-element polynomial vectors in NTT domain.             *)
 (* This is the code for mlkem768_polyvec_basemul_acc_montgomery_cached from *)
 (* mlkem-native's portable C implementation compiled by gcc 12 with -Os      *)
-(* (see mlkem_native/README.md). It has the two nested loops of the -O2      *)
+(* (see mlkem/arm/README.md). It has the two nested loops of the -O2         *)
 (* code, an outer loop over the 128 pairs of coefficients of the output and  *)
 (* an inner loop of 3 iterations over the polynomials of the vectors that    *)
 (* accumulates the two sums in registers, with other registers and another   *)

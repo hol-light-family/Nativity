@@ -6,8 +6,8 @@
 (* ========================================================================= *)
 (* Lemmas and tactics for the proofs of mldsa44_verify_internal,             *)
 (* mldsa65_verify_internal and mldsa87_verify_internal (sign.c), with those  *)
-(* of utils/mldsa_native_top.ml: the inline copies of c~ and of mu as        *)
-(* 128-bit chunks, and the reduction of the vectorized constant-time         *)
+(* of mldsa/arm/lib/mldsa_native_top.ml: the inline copies of c~ and of mu   *)
+(* as 128-bit chunks, and the reduction of the vectorized constant-time      *)
 (* comparison of c~ with its recomputation.                                  *)
 (* ========================================================================= *)
 

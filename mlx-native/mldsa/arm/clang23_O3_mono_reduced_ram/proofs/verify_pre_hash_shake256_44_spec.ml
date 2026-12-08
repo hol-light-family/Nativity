@@ -9,7 +9,7 @@
 (* (mld_sign_verify_pre_hash_shake256 in sign.c, an external API function)   *)
 (* from mldsa-native's portable C implementation compiled by clang 23 with   *)
 (* -O3 as one translation unit with MLD_CONFIG_REDUCE_RAM (see               *)
-(* mldsa_native/README.md). It has inlined mldsa_shake256, which absorbs the *)
+(* mldsa/arm/README.md). It has inlined mldsa_shake256, which absorbs the    *)
 (* message into a zero Keccak state (a loop over the blocks of 136 bytes     *)
 (* with a call of mldsa_keccakf1600_permute, then the XOR of the rest),      *)
 (* pads, calls mldsa_keccakf1600_permute and copies the first 64 bytes of    *)

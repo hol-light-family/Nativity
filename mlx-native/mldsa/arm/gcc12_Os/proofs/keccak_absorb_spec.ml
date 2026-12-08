@@ -7,7 +7,7 @@
 (* Absorbing a message into a Keccak state at a position, for a rate r. This *)
 (* is the code for the static function keccak_absorb in mldsa-native's       *)
 (* fips202.c (named keccak_absorb_fn in layout.ml), from its portable C      *)
-(* implementation compiled by gcc 12 with -Os (see mldsa_native/README.md),  *)
+(* implementation compiled by gcc 12 with -Os (see mldsa/arm/README.md),     *)
 (* which gcc 12 with -O2 inlines into mldsa_shake128_absorb and              *)
 (* mldsa_shake256_absorb. It XORs the message into the state from the        *)
 (* position on, with mldsa_keccakf1600_xor_bytes, permutes the state with    *)

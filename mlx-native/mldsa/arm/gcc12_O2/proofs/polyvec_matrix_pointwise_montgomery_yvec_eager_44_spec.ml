@@ -9,7 +9,7 @@
 (* mldsa44_polyvec_matrix_pointwise_montgomery_yvec_eager                    *)
 (* (mld_polyvec_matrix_pointwise_montgomery_yvec_eager in polyvec_lazy.c)    *)
 (* from mldsa-native's portable C implementation compiled by gcc 12 with -O2 *)
-(* (see mldsa_native/README.md), which copies the vector y to the scratch    *)
+(* (see mldsa/arm/README.md), which copies the vector y to the scratch       *)
 (* vector with memcpy, transforms it with mldsa44_polyvecl_ntt, computes     *)
 (* each polynomial of the product with                                       *)
 (* mldsa44_polyvec_matrix_pointwise_montgomery_row_eager in a loop, and      *)
@@ -17,8 +17,9 @@
 (* call. It is verified in the whole image (see libmldsa.ml) against         *)
 (* mld_polyvec_matrix_pointwise_montgomery of                                *)
 (* mldsa/model/mldsa_native_polyvec.ml, using the theorems for the callees   *)
-(* and the contract memcpy_full_contract of utils/mldsa_native_libc.ml for   *)
-(* memcpy, and shown to be constant time and memory safe.                    *)
+(* and the contract memcpy_full_contract of                                  *)
+(* mldsa/arm/lib/mldsa_native_libc.ml for memcpy, and shown to be constant   *)
+(* time and memory safe.                                                     *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;

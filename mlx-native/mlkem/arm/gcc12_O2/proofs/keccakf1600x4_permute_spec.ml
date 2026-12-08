@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Keccak-f1600 permutation of four consecutive states. This is the code for *)
 (* mlkem_keccakf1600x4_permute from mlkem-native's portable C implementation *)
-(* compiled by gcc 12 with -O2 (see mlkem_native/README.md), which calls     *)
+(* compiled by gcc 12 with -O2 (see mlkem/arm/README.md), which calls        *)
 (* mlkem_keccakf1600_permute for each of the four states, the last time as a *)
 (* tail call. It is verified in the whole image (see                         *)
 (* libmlkem.ml), using the theorems for                                      *)

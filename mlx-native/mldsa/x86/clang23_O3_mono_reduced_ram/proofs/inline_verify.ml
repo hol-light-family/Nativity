@@ -966,7 +966,7 @@ let PROVE_TR44 fn = prove(TR44_STMT fn, TR44_TAC fn);;
 (* last polynomial are zero, failing at the first that is not. Both leave    *)
 (* the loop early on failure, so their counts (cl_n1, cl_n2) and exit (join7 *)
 (* or join8, else join1) depend on the bytes, as in the gcc glue of          *)
-(* utils/mldsa_native_hints.ml whose counts and lemmas they use.             *)
+(* mldsa/x86/lib/mldsa_native_hints.ml whose counts and lemmas they use.     *)
 (*                                                                           *)
 (* RIP_DECIDE_TAC decides a conditional branch from the arithmetic facts     *)
 (* about the numbers that it compares, keeping the arithmetic small (only    *)

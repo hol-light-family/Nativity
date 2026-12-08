@@ -7,7 +7,7 @@
 (* Absorbing four messages of the same length into four SHAKE128 states: the *)
 (* statement. This is the code for mldsa_shake128x4_absorb_once from         *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -O2 (see *)
-(* mldsa_native/README.md), which zeroes the 800 bytes of the context with a *)
+(* mldsa/x86/README.md), which zeroes the 800 bytes of the context with a    *)
 (* memset that gcc inlines with REP STOSQ, so the direction flag must be     *)
 (* clear, as the ABI requires on entry, and then calls                       *)
 (* mld_keccak_absorb_once_x4 with the rate 168 of SHAKE128, passing the      *)

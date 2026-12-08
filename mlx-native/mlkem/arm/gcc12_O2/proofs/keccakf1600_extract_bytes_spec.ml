@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Extraction of bytes from a Keccak state. This is the code for             *)
 (* mlkem_keccakf1600_extract_bytes from mlkem-native's portable C            *)
-(* implementation compiled by gcc 12 with -O2 (see mlkem_native/README.md),  *)
+(* implementation compiled by gcc 12 with -O2 (see mlkem/arm/README.md),     *)
 (* which copies len bytes of the 200-byte state starting at byte off. It is  *)
 (* verified in the whole image (see libmlkem.ml).                            *)
 (* ========================================================================= *)

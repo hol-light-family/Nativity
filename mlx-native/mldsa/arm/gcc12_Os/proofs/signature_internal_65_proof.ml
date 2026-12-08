@@ -1350,12 +1350,7 @@ let SIGN65_HEAD_STMT =
                          word(pc + got_memset),8; word(pc + got_memcpy),8;
                          ea,el;
                          word(pc + rodata_mld_KeccakF_RoundConstants),192;
-                         word(pc + rodata_mld_zetas),1024;
-                         word(pc + mldsa_poly_invntt_tomont_consts),48;
-                         word(pc +
-                           mldsa65_polyvecl_pointwise_acc_montgomery_const1),16;
-                         word(pc +
-                           mldsa65_polyvecl_pointwise_acc_montgomery_const2),16]
+                         word(pc + rodata_mld_zetas),1024]
                         [B,67632; sp0,5248]))
                (MAYCHANGE_REGS_AND_FLAGS_PERMITTED_BY_ABI ,,
                 MAYCHANGE [X18; X20; X22; X24; X25; X26; X27; X28; X30] ,,
@@ -1595,12 +1590,7 @@ let SIGN65_ATT_STMT =
                          word(pc + got_memset),8; word(pc + got_memcpy),8;
                          ea,el;
                          word(pc + rodata_mld_KeccakF_RoundConstants),192;
-                         word(pc + rodata_mld_zetas),1024;
-                         word(pc + mldsa_poly_invntt_tomont_consts),48;
-                         word(pc +
-                           mldsa65_polyvecl_pointwise_acc_montgomery_const1),16;
-                         word(pc +
-                           mldsa65_polyvecl_pointwise_acc_montgomery_const2),16]
+                         word(pc + rodata_mld_zetas),1024]
                         [sig,3309; B,67632; sp0,5248]))
                (MAYCHANGE_REGS_AND_FLAGS_PERMITTED_BY_ABI ,,
                 MAYCHANGE [X18; X20; X22; X24; X25; X26; X27; X28; X30] ,,

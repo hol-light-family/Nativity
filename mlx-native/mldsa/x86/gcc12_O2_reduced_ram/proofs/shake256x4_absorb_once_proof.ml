@@ -397,9 +397,9 @@ let SHK4_ZF_TAC =
 (* From the entry: the pushes, the zeroing of the 800 bytes of the context,  *)
 (* which may not be aligned, inlined as zero quadword stores at its start    *)
 (* and end and a REP STOSQ in between (see MEMSET_PREP_TAC in                *)
-(* utils/mldsa_native_memset.ml), so that the four states are zero, the      *)
-(* padding byte 0x1F, and the test of whether there is a whole block, after  *)
-(* which a message shorter than a block goes to the exit of the loop.        *)
+(* mldsa/x86/lib/mldsa_native_memset.ml), so that the four states are zero,  *)
+(* the padding byte 0x1F, and the test of whether there is a whole block,    *)
+(* after which a message shorter than a block goes to the exit of the loop.  *)
 (* ------------------------------------------------------------------------- *)
 
 let SHK4_VAL_MLEN_TAC =

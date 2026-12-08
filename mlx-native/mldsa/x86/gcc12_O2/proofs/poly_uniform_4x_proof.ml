@@ -11,11 +11,11 @@
 (* x86 code aligns its frame to 32 bytes with AND RSP,-32 after saving six   *)
 (* registers, so that the state, the buffers and the saved arguments are at  *)
 (* fixed offsets from bot, the bottom of the aligned part of the frame (see  *)
-(* utils/mldsa_native_realign.ml). Its loop is entered at its test, which    *)
-(* compares the four counts with 255 by CMP and SETBE, ORs the bytes for the *)
-(* first three and branches back on the result with JNE, and then compares   *)
-(* the fourth count, branching back with JBE: an iteration thus takes one of *)
-(* two paths, and so does the test before the loop.                          *)
+(* mldsa/x86/lib/mldsa_native_realign.ml). Its loop is entered at its test,  *)
+(* which compares the four counts with 255 by CMP and SETBE, ORs the bytes   *)
+(* for the first three and branches back on the result with JNE, and then    *)
+(* compares the fourth count, branching back with JBE: an iteration thus     *)
+(* takes one of two paths, and so does the test before the loop.             *)
 (* ========================================================================= *)
 
 needs "mldsa/x86/gcc12_O2/proofs/poly_uniform_4x_spec.ml";;

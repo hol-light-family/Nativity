@@ -7,7 +7,7 @@
 (* Packing of a polynomial with 13 bits per coefficient, of 2^12 - a: the    *)
 (* statement. This is the code for mldsa_polyt0_pack (mld_polyt0_pack in     *)
 (* poly.c) from mldsa-native's portable C implementation compiled by gcc 12  *)
-(* with -Os (see mldsa_native/README.md), which writes 13 bytes for each 8   *)
+(* with -Os (see mldsa/arm/README.md), which writes 13 bytes for each 8      *)
 (* coefficients, with a stack protector: the code saves the return address   *)
 (* and the stack guard in a frame of 64 bytes, zeroes the part of the frame  *)
 (* that held the last values, and checks the guard before it returns. It is  *)

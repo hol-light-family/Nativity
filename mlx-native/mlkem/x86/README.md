@@ -3,11 +3,11 @@
 This directory contains x86-64 code compiled from the portable C
 implementation in [mlkem-native][1], for the same operations as some of the
 hand-written kernels in `../s2n-bignum/x86/mlkem`, as `mlkem/arm` does for
-AArch64. The code here is only used for the proofs and is not part of the
-s2n-bignum library. It also contains, as the builds `asm` (AVX2) and
-`asm_avx512` (AVX-512), implementations of mlkem-native's API in
-hand-written assembly, on the kernels in `mlkem/x86/asm/kernels/` and
-s2n-bignum's `mlkem_mulcache_compute`, `mlkem_tobytes` and `mlkem_tomont`
+AArch64. The code here is only used for the proofs. It also contains, as
+the builds `asm` (AVX2) and `asm_avx512` (AVX-512), implementations of
+mlkem-native's API in hand-written assembly, on the kernels in
+`mlkem/x86/asm/kernels/` and s2n-bignum's `mlkem_mulcache_compute`,
+`mlkem_tobytes` and `mlkem_tomont`
 (see `asm/README.md` and `asm_avx512/README.md`).
 
 [1]: https://github.com/pq-code-package/mlkem-native
@@ -35,9 +35,11 @@ with `image.mk` written by hand for the rules that link the image; the
 standalone proofs of their kernels, in `mlkem/x86/asm/kernels/proofs/`
 and, for the kernels taken unchanged from s2n-bignum,
 `../s2n-bignum/x86/proofs/`, are loaded by the proof files of the kernels
-(see "Spec and proof files" in their READMEs). The rest of this file is
-about the compiled build. Its directory `mlkem/x86/<build>` has the code
-and the claims at its top, and the spec and proof files in `proofs/`:
+(see "Proofs" in their READMEs). "Hypotheses" in `asm/README.md` gives
+the hypotheses and the trusted base of the theorems of `asm` and
+`asm_avx512`. The rest of this file is about the compiled build. Its
+directory `mlkem/x86/<build>` has the code and the claims at its top, and
+the spec and proof files in `proofs/`:
 
  - `<build>/libmlkem.S` is the transcription of the whole image, and
    `<build>/<function>.S` those of single functions;
@@ -114,9 +116,7 @@ AArch64:
    theorems. Its run is the check of the whole build. It runs the proof
    files as independent jobs, one after the other by default, or at the
    same time on several domains when built with `HOL_PAR=1` (see "Running
-   proofs in parallel" in `../s2n-bignum/README.md`, and "Reference run
-   times" in `mlx-native/README.md` for the reference configuration and
-   the run time).
+   proofs in parallel" in `../s2n-bignum/README.md`).
 
 So after a change to one proof file, only that file needs to run again;
 after a change to a spec file, also the proof files of its callers. In
@@ -177,7 +177,7 @@ general.
    in `../s2n-bignum/SOUNDNESS.md`).
  - That the machine code proved is the machine code of the binary. The
    proofs are about the code in `gcc12_O2/libmlkem.S` and in the `.S` files
-   of single functions, as assembled into the `.o` files by the top-level
+   of single functions, as assembled into the `.o` files by mlx-native's
    `Makefile`. `check_transcription.py` compares that code, byte for
    byte, with the code of the `libmlkem.so` of mlkem-native's
    `binary-v2.1` branch that this directory is for (see "Checking a
@@ -215,6 +215,9 @@ of the link file (e.g. those of `mlkem768_keypair_derand` in
 `mlkem/x86/gcc12_O2/proofs/keypair_derand_k3_spec.ml`) and, for the
 functions that expand the matrix A, the `_IMAGE_SUBROUTINE_FIPS203` and
 `_IMAGE_SUBROUTINE_SAFE_FIPS203` theorems of `fips203.ml` of the build.
+The `_IMAGE_SUBROUTINE_FIPS203` theorems of `check_pk` and `check_sk`
+have the hypotheses of their `_CORRECT` theorems, and that the key (and,
+for `check_sk`, the ciphertext) has the length of the parameter set.
 
  - The image is loaded at a `pc` that is a multiple of 16. Neither a
    multiple of 4096 nor the absence of wrap-around at the end of the address
@@ -336,26 +339,17 @@ records the directory of the build as `RUNPATH` in the dynamic string
 table, which is part of the image (here
 `/tmp/native-binary-v2.1-single.ZcXVDkyZ/mlkem-source/outputs/out/lib`),
 and the split debug information records the paths of its files. Its code
-and read-only data are the same. The binary of commit `e03d9d19` of the
-`binary` branch, built from mlkem-native commit `3979073e2137` shortly
-before the release, differs from this one only in these places: v2.1.0
-changes the C sources only in comments, and its other changes are to the
-native backends, which this build does not use.
+and read-only data are the same.
 
 Unlike the AArch64 binaries, this one is built without gcc's stack
-protector, which the nix shell otherwise enables, by `-fno-stack-protector`
-(commit `e03d9d19` of the `binary` branch rebuilt the x86-64 binaries
-with it, and the v2.1.0 binaries are built the same way). On x86-64
-Linux, the stack protector reads the guard at offset 0x28 from the base of
-the FS segment, in thread-local storage, rather than through the global
-offset table as on AArch64, and the x86 model has no segment bases.
+protector, which the nix shell otherwise enables, by
+`-fno-stack-protector`. On x86-64 Linux, the stack protector reads the
+guard at offset 0x28 from the base of the FS segment, in thread-local
+storage, rather than through the global offset table as on AArch64, and
+the x86 model has no segment bases.
 
-The source of this binary has the change of mlkem-native commit
-`948be12f5` ("kem: Don't write rejection key to output buffer in
-decaps"): `mlk_kem_dec` selects the shared secret in a buffer on its stack
-and writes `ss` once, at the end, rather than writing the rejection key to
-`ss` and overwriting it with the key from the decapsulation if the
-ciphertexts are equal.
+In the source of this binary, `mlk_kem_dec` selects the shared secret in
+a buffer on its stack and writes `ss` once, at the end.
 
 ## Checking a transcription
 
@@ -392,8 +386,8 @@ tables there.
 
 Unlike the hand-written code, the compiled code uses the legacy SSE2 forms
 of vector instructions rather than the AVX2 ones, and 16-bit forms of
-scalar instructions, some of which have been added to the x86 model in
-`../s2n-bignum/x86/proofs` for it.
+scalar instructions, some of which the commits of `nativity-base` add to
+the x86 model in `../s2n-bignum/x86/proofs`.
 
 The compiled code also uses the "red zone", the 128 bytes below the stack
 pointer, which the System V ABI allows a function to use for data that is
@@ -769,4 +763,8 @@ it, for each parameter set, the same theorems without it,
 `..._IMAGE_SUBROUTINE_FIPS203` and `..._IMAGE_SUBROUTINE_SAFE_FIPS203`,
 with `MLKEM_FIPS203_DISCHARGE` of
 `mlkem/lib/mlkem_native_fips203_terminates.ml`;
-`link.ml` closes and prints them too.
+`link.ml` closes and prints them too. As on AArch64, `fips203.ml` also
+states the CORRECT theorems of `mlkem<n>_check_pk` and
+`mlkem<n>_check_sk` with the input checks `mlkem_ek_check` and
+`mlkem_decaps_check` on the whole key, as `..._IMAGE_SUBROUTINE_FIPS203`
+(see `mlkem/arm/README.md`).

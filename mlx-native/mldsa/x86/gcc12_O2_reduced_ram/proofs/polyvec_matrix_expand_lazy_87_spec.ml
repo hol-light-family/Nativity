@@ -7,7 +7,7 @@
 (* The lazy expansion of the matrix: the statement. This is the code for     *)
 (* mldsa87_polyvec_matrix_expand_lazy (mld_polyvec_matrix_expand_lazy in     *)
 (* polyvec_lazy.c) from mldsa-native's portable C implementation compiled by *)
-(* gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md),   *)
+(* gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md),      *)
 (* which does not expand the matrix: it only copies the 32 bytes of the seed *)
 (* rho into the structure mld_polymat_lazy at mat, after the polynomial      *)
 (* (1024 bytes) that the lazy products use for the entries that they sample, *)

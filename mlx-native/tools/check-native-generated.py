@@ -17,9 +17,15 @@
 #        (in mlx-native; ARCH is arm or x86, default both)
 #
 # Exits with status 1, after showing the first lines of each difference,
-# if a file differs from what its generator writes.
+# if a file differs from what its generator writes, and also if it found
+# no file to check (e.g. outside mlx-native). Exits with status 2 for an
+# argument that is not an ARCH.
 
 import difflib, os, subprocess, sys
+
+ARCHES = ('arm', 'x86')
+USAGE = ('usage: python3 tools/check-native-generated.py [ARCH...]\n'
+         '       (in mlx-native; ARCH is arm or x86, default both)')
 
 def generated(tool, family, arch, build):
     r = subprocess.run([sys.executable, os.path.join('tools', tool),
@@ -40,7 +46,17 @@ def builds(family, arch):
     return out
 
 def main():
-    arches = sys.argv[1:] or ['arm', 'x86']
+    args = sys.argv[1:]
+    if args in (['-h'], ['--help']):
+        print(USAGE)
+        sys.exit(0)
+    unknown = [a for a in args if a not in ARCHES]
+    if unknown:
+        print('check-native-generated.py: unknown argument %s' % unknown[0],
+              file=sys.stderr)
+        print(USAGE, file=sys.stderr)
+        sys.exit(2)
+    arches = args or list(ARCHES)
     bad = checked = 0
     for arch in arches:
         for family in ('mlkem', 'mldsa'):
@@ -72,6 +88,10 @@ def main():
                         if len(diff) > 20:
                             print('    ... (%d more lines)' % (len(diff) - 20))
     print('%d generated files checked, %d differ' % (checked, bad))
+    if checked == 0:
+        print('check-native-generated.py: no generated files found;'
+              ' run it in mlx-native')
+        sys.exit(1)
     sys.exit(1 if bad else 0)
 
 if __name__ == '__main__':

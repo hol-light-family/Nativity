@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Conversion of a 32-byte message to a polynomial. This is the code for     *)
 (* mlkem_poly_frommsg from mlkem-native's portable C implementation compiled *)
-(* by gcc 12 with -O3 (see mlkem_native/README.md), where the inner loop     *)
+(* by gcc 12 with -O3 (see mlkem/arm/README.md), where the inner loop        *)
 (* over the bits of a byte is unrolled. It is verified in the whole image    *)
 (* (see libmlkem.ml).                                                        *)
 (* ========================================================================= *)

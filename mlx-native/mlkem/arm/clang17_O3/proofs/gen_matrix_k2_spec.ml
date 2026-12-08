@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Generation of the ML-KEM-512 matrix from a seed. This is the code for     *)
 (* mlkem512_gen_matrix from mlkem-native's portable C implementation         *)
-(* compiled by clang 17 with -O3 (see mlkem_native/README.md), which copies  *)
+(* compiled by clang 17 with -O3 (see mlkem/arm/README.md), which copies     *)
 (* the seed of 32 bytes into four buffers of 64 bytes on the stack, appends  *)
 (* the two indices of each entry of the matrix to it, samples the four       *)
 (* entries with mlkem_poly_rej_uniform_x4, and zeroes the buffers. It is     *)

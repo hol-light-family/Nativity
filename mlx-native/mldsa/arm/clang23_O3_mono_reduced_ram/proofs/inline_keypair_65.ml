@@ -33,7 +33,7 @@ needs "mldsa/arm/clang23_O3_mono_reduced_ram/proofs/inline_keypair.ml";;
 (* fp + 192 + 1024 k, rho' at fp + 5472).                                    *)
 (* ------------------------------------------------------------------------- *)
 
-let KS65 = { ks_fn = "mldsa65_keypair_internal"; ks_st = 0x10db4; ks_en = 0x10f78;
+let KS65 = { ks_fn = "mldsa65_keypair_internal"; ks_st = 0x10da4; ks_en = 0x10f68;
              ks_d = 1184; ks_poly = 192; ks_k = 6; ks_l = 5; ks_n0 = 7 };;
 
 let KS65S = { KS65 with ks_d = 192 - 4384 };;
@@ -311,7 +311,7 @@ let KP_PACK4_PROVE p =
 (*** in one region and used in the next.                                    ***)
 
 let KP65_A =
-  { k4_st = 0x10f7c; k4_en = 0x11a2c;
+  { k4_st = 0x10f6c; k4_en = 0x11a1c;
     k4_polys = [192,1024; 1216,1152; 2240,1280; 3264,1408];
     k4_pre = "read X21 s = word_add fp (word 3264) /\\
               read X22 s = word_add fp (word 192) /\\
@@ -330,7 +330,7 @@ let KP65_A =
     k4_stores = [0,1; 16,160; 5568,8] };;
 
 let KP65_B =
-  { k4_st = 0x11a30; k4_en = 0x12278;
+  { k4_st = 0x11a20; k4_en = 0x12268;
     k4_polys = [4288,640; 192,768; 1216,896];
     k4_pre = "read X22 s = word_add fp (word 192) /\\
               read X23 s = word_add fp (word 224) /\\
@@ -352,7 +352,7 @@ let KP65_B =
     k4_stores = [0,1; 16,160; 5568,8] };;
 
 let KP65_C =
-  { k4_st = 0x1227c; k4_en = 0x12cdc;
+  { k4_st = 0x1226c; k4_en = 0x12ccc;
     k4_polys = [192,128; 1216,256; 2240,384; 3264,512];
     k4_pre = "read X21 s = word_add fp (word 448) /\\
               read X22 s = word_add fp (word 192) /\\

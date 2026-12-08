@@ -7,7 +7,7 @@
 (* Squeezing bytes from a SHAKE128 context: the statement. This is the code  *)
 (* for mldsa_shake128_squeeze (mld_shake128_squeeze in fips202.c) from       *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -Os (see *)
-(* mldsa_native/README.md), which passes the output, its length, the         *)
+(* mldsa/arm/README.md), which passes the output, its length, the            *)
 (* context, its position and the rate 168 to keccak_squeeze (the static      *)
 (* function of fips202.c, named keccak_squeeze_fn in layout.ml) and stores   *)
 (* the position that it returns. keccak_squeeze copies the bytes of the      *)

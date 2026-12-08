@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Subtraction of polynomials, coefficientwise with wraparound. This is the *)
 (* code for mlkem_poly_sub from mlkem-native's portable C implementation     *)
-(* compiled by gcc 12 with -Os (see mlkem_native/README.md). The compiler    *)
+(* compiled by gcc 12 with -Os (see mlkem/arm/README.md). The compiler       *)
 (* has not vectorized the loop: it subtracts one 16-bit coefficient per     *)
 (* iteration. It is verified in the whole image (see libmlkem.ml).           *)
 (* ========================================================================= *)

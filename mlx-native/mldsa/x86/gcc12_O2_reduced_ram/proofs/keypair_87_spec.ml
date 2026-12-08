@@ -7,15 +7,15 @@
 (* Key generation with random bytes: the statement. This is the code for     *)
 (* mldsa87_keypair (mld_sign_keypair in sign.c, an external API function)    *)
 (* from mldsa-native's portable C implementation compiled by gcc 12 with -O2 *)
-(* and MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which aligns its  *)
+(* and MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md), which aligns its     *)
 (* frame to 32 bytes, gets 32 random bytes with randombytes, which it calls  *)
 (* through the PLT, into a buffer on the stack, returns -3                   *)
 (* (MLD_ERR_RNG_FAIL) if that fails, and otherwise generates the keys from   *)
 (* them with mldsa87_keypair_internal, and then zeroes the buffer with SSE   *)
 (* stores. It is verified in the whole image (see libmldsa.ml), using the    *)
 (* theorem for the callee and the contract randombytes_safety_contract of    *)
-(* utils/mldsa_native_libc.ml for randombytes, and shown to be constant time *)
-(* and memory safe.                                                          *)
+(* mldsa/x86/lib/mldsa_native_libc.ml for randombytes, and shown to be       *)
+(* constant time and memory safe.                                            *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;

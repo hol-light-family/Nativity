@@ -119,7 +119,7 @@
 (* So what it computes depends on where the ADRP is. In the whole image the  *)
 (* code and the data move together, and it is enough that the image is at a  *)
 (* multiple of 4096 (ADRP_WITHIN_BOUNDS_ALIGNED in                           *)
-(* utils/mldsa_native_image.ml). But the proofs about a function that is     *)
+(* lib/arm/mlkem_native_image.ml). But the proofs about a function that is   *)
 (* also transcribed on its own, with the addresses of its tables as          *)
 (* parameters, need adrpK: the hypothesis adrp_within_bounds (word zetas)    *)
 (* (word(pc + poly_invntt_tomont_adrp3)) says that the table is within the   *)

@@ -7,7 +7,7 @@
 (* XOR of bytes into four Keccak states. This is the code for                *)
 (* mldsa_keccakf1600x4_xor_bytes from mldsa-native's portable C              *)
 (* implementation compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see *)
-(* mldsa_native/README.md), which calls mldsa_keccakf1600_xor_bytes for each *)
+(* mldsa/arm/README.md), which calls mldsa_keccakf1600_xor_bytes for each    *)
 (* of the states, the last time as a tail call. It is verified in the whole  *)
 (* image (see libmldsa.ml), using the theorems for                           *)
 (* mldsa_keccakf1600_xor_bytes in the image. It is also shown to be constant *)

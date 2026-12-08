@@ -8,7 +8,7 @@
 (* the statement. This is the code for mldsa87_polyveck_caddq                *)
 (* (mld_polyveck_caddq in polyvec.c) from mldsa-native's portable C          *)
 (* implementation compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see *)
-(* mldsa_native/README.md), which calls mldsa_poly_caddq for each polynomial *)
+(* mldsa/x86/README.md), which calls mldsa_poly_caddq for each polynomial    *)
 (* in a loop. It is verified in the whole image (see libmldsa.ml) against    *)
 (* mld_polyvec_map mld_poly_caddq of mldsa/model/mldsa_native_polyvec.ml,    *)
 (* using the theorems for mldsa_poly_caddq, and shown to be constant time    *)

@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Zeroing a SHAKE128 context. This is the code for mlkem_shake128_release   *)
 (* from mlkem-native's portable C implementation compiled by gcc 12 with -O2 *)
-(* (see mlkem_native/README.md). It is verified in the whole image (see      *)
+(* (see mlkem/x86/README.md). It is verified in the whole image (see         *)
 (* libmlkem.ml). This zeroes the context of 224 bytes, the 200 bytes of the  *)
 (* state padded to a multiple of 32, in the way that gcc inlines a memset of *)
 (* memory whose alignment is not known: it stores zero quadwords at both     *)

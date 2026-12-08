@@ -6,13 +6,13 @@
 (* ========================================================================= *)
 (* Absorbing a whole message into a SHAKE128 state. This is the code for     *)
 (* mlkem_shake128_absorb_once from mlkem-native's portable C implementation  *)
-(* compiled by gcc 12 with -Os (see mlkem_native/README.md), which calls     *)
+(* compiled by gcc 12 with -Os (see mlkem/arm/README.md), which calls        *)
 (* mlk_keccak_absorb_once with the rate 168 of SHAKE128 and the first byte   *)
 (* 0x1F of its padding, as a tail call. It is verified in the whole image    *)
 (* (see libmlkem.ml), using the theorems for mlk_keccak_absorb_once in the   *)
 (* image and assuming the contracts for memset in                            *)
-(* utils/mlkem_native_libc.ml, since mlk_keccak_absorb_once zeroes the state *)
-(* with memset.                                                              *)
+(* lib/arm/mlkem_native_libc.ml, since mlk_keccak_absorb_once zeroes the     *)
+(* state with memset.                                                        *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;
@@ -133,7 +133,7 @@ let MLKEM_NATIVE_SHAKE128_ABSORB_ONCE_GCC12_OS_IMAGE_SUBROUTINE_SAFE =
 (* ------------------------------------------------------------------------- *)
 (* Combined correctness, constant-time and memory safety proof, using that   *)
 (* of mlk_keccak_absorb_once and assuming the combined contract for memset   *)
-(* in utils/mlkem_native_libc_full.ml.                                       *)
+(* in lib/arm/mlkem_native_libc_full.ml.                                     *)
 (* ------------------------------------------------------------------------- *)
 
 needs "lib/arm/mlkem_native_libc_full.ml";;

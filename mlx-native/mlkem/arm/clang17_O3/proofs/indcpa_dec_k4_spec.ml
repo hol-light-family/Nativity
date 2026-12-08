@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The decryption of K-PKE for ML-KEM-1024 (FIPS 203 Algorithm 15). This is  *)
 (* the code for mlkem1024_indcpa_dec from mlkem-native's portable C          *)
-(* implementation compiled by clang 17 with -O3 (see mlkem_native/README.md). *)
+(* implementation compiled by clang 17 with -O3 (see mlkem/arm/README.md).    *)
 (* It decompresses u and v from the ciphertext, decodes the secret vector s  *)
 (* in the NTT domain from the decryption key, and writes the compression     *)
 (* with d = 1 of w = v - NTT^-1(s^T NTT(u)) as the message, zeroing its      *)

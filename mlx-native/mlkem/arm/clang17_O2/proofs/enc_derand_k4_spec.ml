@@ -7,7 +7,7 @@
 (* The encapsulation of ML-KEM-1024 (FIPS 203 Algorithm 17, with the input  *)
 (* check of Algorithm 20). This is the code for mlkem1024_enc_derand from   *)
 (* mlkem-native's portable C implementation compiled by clang 17 with -O2  *)
-(* (see mlkem_native/README.md). The compiler has inlined                  *)
+(* (see mlkem/arm/README.md). The compiler has inlined                     *)
 (* mlkem1024_check_pk: the function decodes the key with                    *)
 (* mlkem1024_polyvec_frombytes into a buffer on the stack, reduces it with  *)
 (* mlkem1024_polyvec_reduce, encodes it again with                          *)

@@ -22,9 +22,9 @@ let RL65_EXEC =
 (* The events: the prologue, with the first entry, the loop over the columns *)
 (* 1, ..., 4, and the epilogue. The code aligns its frame to 32 bytes, so    *)
 (* that the addresses in it are at fixed offsets from bot                    *)
-(* (utils/mldsa_native_realign.ml), which REALIGN_UNBOT_TAC expands at the   *)
-(* end of each part, and the events of the samplings depend on their seeds,  *)
-(* functions of rho, i and the column.                                       *)
+(* (mldsa/x86/lib/mldsa_native_realign.ml), which REALIGN_UNBOT_TAC expands  *)
+(* at the end of each part, and the events of the samplings depend on their  *)
+(* seeds, functions of rho, i and the column.                                *)
 (* ------------------------------------------------------------------------- *)
 
 let RL65_TEMPLATE =

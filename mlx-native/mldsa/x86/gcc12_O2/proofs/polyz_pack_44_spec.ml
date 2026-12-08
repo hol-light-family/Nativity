@@ -8,7 +8,7 @@
 (* statement. This is the code for mldsa44_polyz_pack (mld_polyz_pack in     *)
 (* poly_kl.c with MLDSA_GAMMA1 = 2^17, for ML-DSA-44) from mldsa-native's    *)
 (* portable C implementation compiled by gcc 12 with -O2 (see                *)
-(* mldsa_native/README.md), which writes 9 bytes for each 4 coefficients, 8  *)
+(* mldsa/x86/README.md), which writes 9 bytes for each 4 coefficients, 8     *)
 (* of them as one 64-bit word assembled in RAX. It is verified in the whole  *)
 (* image (see libmldsa.ml) against mld_polyz_pack_17 of                      *)
 (* mldsa/model/mldsa_native_packing.ml, byte by byte. It is also shown to be *)

@@ -7,7 +7,7 @@
 (* Scalar product of 2-element polynomial vectors in NTT domain.             *)
 (* This is the code for mlkem512_polyvec_basemul_acc_montgomery_cached from  *)
 (* mlkem-native's portable C implementation compiled by gcc 12 with -O3      *)
-(* (see mlkem_native/README.md), verified in the whole image (see            *)
+(* (see mlkem/arm/README.md), verified in the whole image (see               *)
 (* libmlkem.ml) with the specification of the -O2 code.                      *)
 (*                                                                           *)
 (* At -O2 the code is a scalar loop over the 128 pairs of coefficients. At   *)

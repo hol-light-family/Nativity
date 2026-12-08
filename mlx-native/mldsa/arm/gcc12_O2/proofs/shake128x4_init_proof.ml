@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The proof for mldsa_shake128x4_init (see shake128x4_init_spec.ml): that   *)
 (* of the same code in the gcc12_O2 image of mlkem-native                    *)
-(* (proofs/mlkem_native/gcc12_O2), with the names changed.                   *)
+(* (mlkem/arm/gcc12_O2), with the names changed.                             *)
 (* ========================================================================= *)
 
 needs "mldsa/arm/gcc12_O2/proofs/shake128x4_init_spec.ml";;

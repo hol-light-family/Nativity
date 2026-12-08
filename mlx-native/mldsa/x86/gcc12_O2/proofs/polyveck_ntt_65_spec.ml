@@ -7,7 +7,7 @@
 (* Forward number-theoretic transform of a vector of 6 polynomials: the      *)
 (* statement. This is the code for mldsa65_polyveck_ntt (mld_polyveck_ntt in *)
 (* polyvec.c) from mldsa-native's portable C implementation compiled by gcc  *)
-(* 12 with -O2 (see mldsa_native/README.md), which calls mldsa_poly_ntt for  *)
+(* 12 with -O2 (see mldsa/x86/README.md), which calls mldsa_poly_ntt for     *)
 (* each polynomial in a loop. It is verified in the whole image (see         *)
 (* libmldsa.ml) against mld_polyvec_map mld_poly_ntt of                      *)
 (* mldsa/model/mldsa_native_polyvec.ml, using the theorems for               *)

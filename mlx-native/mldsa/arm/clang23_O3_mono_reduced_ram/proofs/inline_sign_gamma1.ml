@@ -464,7 +464,7 @@ let G1_ZLD_TAC sname sz k =
     ALL_TAC];;
 
 (*** The state after the absorbing, from its pieces (as PU_CHAIN_TAC of  ***)
-(*** arm-A's inline_uniform_main.ml)                                      ***)
+(*** inline_uniform_main.ml)                                              ***)
 
 let G1_READ_MEMORY_BYTES_EXTEND = prove
  (`!d:int64 j k x s:armstate.

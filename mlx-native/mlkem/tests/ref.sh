@@ -12,7 +12,7 @@
 # usage: ref.sh
 set -e
 . "$(dirname "$0")/env.sh"
-SRCS=$(cd "$MLKEM_NATIVE/mlkem" && find src -name '*.c' | sort)
+SRCS=$(CDPATH= cd "$MLKEM_NATIVE/mlkem" && find src -name '*.c' | sort)
 VARIANTS=out; [ $ARCH = aarch64 ] && VARIANTS="out out_bti"
 for v in $VARIANTS; do
   OUT=$WORK/ref/$v
@@ -21,14 +21,22 @@ for v in $VARIANTS; do
   for L in 512 768 1024; do
     if [ $L = 512 ]; then ML=MLK_CONFIG_MULTILEVEL_WITH_SHARED
     else ML=MLK_CONFIG_MULTILEVEL_NO_SHARED; fi
+    pids=
     for s in $SRCS; do
       o=$OUT/obj$L/${s%.c}.o; mkdir -p "$(dirname "$o")"
       $CC -O2 -std=c99 -Wall -Wextra -Werror -DMLK_CONFIG_MULTILEVEL_BUILD \
         -D$ML -DMLK_CONFIG_PARAMETER_SET=$L \
         -DMLK_CONFIG_NAMESPACE_PREFIX=ref $EXTRA \
         -I "$MLKEM_NATIVE/mlkem" -c "$MLKEM_NATIVE/mlkem/$s" -o "$o" &
+      pids="$pids $!"
     done
-    wait
+    # A bare wait returns 0 whatever the compiles return: wait for each
+    r=0
+    for p in $pids; do wait $p || r=1; done
+    if [ $r != 0 ]; then
+      echo "ref.sh: compiling the reference failed ($v, ML-KEM-$L)" >&2
+      exit 1
+    fi
   done
   ar rcs "$OUT/libref.a" $(find "$OUT" -name '*.o' | sort)
   echo "$OUT/libref.a: $(find "$OUT" -name '*.o' | wc -l) objects," \

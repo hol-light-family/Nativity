@@ -11,7 +11,7 @@
 (* the sampling of a matrix polynomial needs, the seed of a matrix           *)
 (* polynomial as the state of a Keccak lane, the sponge by blocks for the    *)
 (* hash jobs, and memory lemmas for the digests. A copy of                   *)
-(* utils/mlkem_native2_matrix.ml for the AVX2 version.                       *)
+(* mlkem/x86/asm/proofs/matrix_spec.ml for the AVX2 version.                 *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;

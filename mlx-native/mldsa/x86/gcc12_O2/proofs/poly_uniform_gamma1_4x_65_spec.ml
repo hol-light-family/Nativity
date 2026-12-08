@@ -8,7 +8,7 @@
 (* for ML-DSA-65 (gamma1 = 2^19): the statement. This is the code for        *)
 (* mldsa65_poly_uniform_gamma1_4x (mld_poly_uniform_gamma1_4x in poly_kl.c)  *)
 (* from mldsa-native's portable C implementation compiled by gcc 12 with -O2 *)
-(* (see mldsa_native/README.md), which extends the seed of 64 bytes with     *)
+(* (see mldsa/x86/README.md), which extends the seed of 64 bytes with        *)
 (* each of the four 16-bit nonces, absorbs the four into a fourfold SHAKE256 *)
 (* state, squeezes 5 blocks of 136 bytes of each and unpacks each polynomial *)
 (* from the first 640 bytes with mldsa65_polyz_unpack, before releasing the  *)

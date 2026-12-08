@@ -1,7 +1,7 @@
 # Tests and benchmarks of the ML-KEM API in assembly
 
-This directory has the tests and benchmarks used to develop the functions
-in `mlkem/arm/asm` and their kernels in `mlkem/arm/asm/kernels`. They
+This directory has the tests and benchmarks of the functions in
+`mlkem/arm/asm` and of their kernels in `mlkem/arm/asm/kernels`. They
 compare the functions with mlkem-native's portable C, which serves as the
 reference, and are separate from the proofs and from the build: nothing
 here is built by the Makefile.
@@ -28,9 +28,11 @@ compiled C does (the x86 model has no segmentation).
     ./setup.sh
 
 fetches mlkem-native at the commit the tests are pinned to (9b96caa1),
-fetches the ACVP (v1.1.0.43) and Wycheproof vectors with mlkem-native's
-own clients, and builds the reference library: mlkem-native's portable C
-for all three parameter sets with the namespace prefix `ref`.
+fetches the ACVP vectors of the ACVP-Server release tag v1.1.0.43
+(`ACVP_TAG` in `env.sh`; `fetch_vectors.py` checks their SHA-256) and
+the Wycheproof vectors with mlkem-native's own clients, and builds the
+reference library: mlkem-native's portable C for all three parameter
+sets with the namespace prefix `ref`.
 
 The steps under valgrind need one that can run the SHA3 instructions
 BCAX, RAX1 and XAR, which valgrind 3.28.0 cannot (of the four, it only

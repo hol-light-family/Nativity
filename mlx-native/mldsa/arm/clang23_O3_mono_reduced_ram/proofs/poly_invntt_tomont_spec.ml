@@ -9,7 +9,7 @@
 (* (mld_poly_invntt_tomont in poly.c, which calls mld_poly_invntt_tomont_c)  *)
 (* from mldsa-native's portable C implementation compiled by clang 23 with   *)
 (* -O3 as a monolithic build with MLD_CONFIG_REDUCE_RAM (see                 *)
-(* mldsa_native/README.md). Clang has unrolled and fused the loops: the      *)
+(* mldsa/arm/README.md). Clang has unrolled and fused the loops: the         *)
 (* first two layers (blocks of 2 and 4 coefficients) are vector loops with   *)
 (* ld2/ld4/st2/st4 and the zetas of the table in the read-only data; layers  *)
 (* 3 to 5 are loops of one or more blocks per iteration (with the zeta from  *)

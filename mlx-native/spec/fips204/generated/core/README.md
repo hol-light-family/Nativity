@@ -99,10 +99,9 @@ handwritten `hash_mldsa_verify` and the functions that call it return
 - HOL Light's kernel and its three axioms (infinity, choice, eta).
   `mk_thm`, `new_axiom` and `CHEAT_TAC` do not occur in this directory
   (checked by `check.ml`).
-- The generated files `spec/fips204/generated/fips204_generated.ml`
-  (generated as `fips204.ml`), `core/compiler/fips204_obligations.ml` and
-  `core/compiler/fips_hol_prelude.ml` are the compiler output; their SHA-256
-  are in `core/compiler/README.md` and are checked by `check.ml`.
+- The generated files `spec/fips204/generated/fips204_generated.ml`,
+  `compiler/fips204_obligations.ml` and `compiler/fips_hol_prelude.ml`
+  are the compiler output; `check.ml` checks their SHA-256.
   `fips_hol_prelude.ml` is handwritten (the `isa_*` helpers).
 - The definitions that occur in the 56 statements and are made here:
   `xof_ok`, `lift_sign_result`, `lift_sign_internal_result`,
@@ -119,9 +118,9 @@ handwritten `hash_mldsa_verify` and the functions that call it return
 ## Notes for maintainers
 
 - The proofs refer to names that the compiler generates (record fields,
-  temporaries such as `callable_3_0`). They are pinned to the output of the
-  compiler revision `0fb8bfd59` (see `spec/fips204/generated/core/compiler/README.md`); a
-  regenerated `fips204.ml` will need the proofs to be revisited.
+  temporaries such as `callable_3_0`), so they depend on the exact text of
+  `spec/fips204/generated/fips204_generated.ml`; a regenerated model may
+  need the proofs to be revisited.
 - Generic lemmas about the generated monad live in `core.ml` and are used by
   all other files. A few proof generators and tactics are still local to one
   file (for example the BytesToBits generator in `ball.ml` and the BitPack
@@ -140,7 +139,10 @@ From mlx-native, in HOL Light (about 25 min, about 1.5 GB):
 
 `check.ml` prints the axioms, the 56 statements with their hypothesis
 counts, the new constants, the grep for escape hatches and the SHA-256
-check. Its expected output is described in the header of `check.ml`.
+check, each with its expected result. A check that does not give it
+prints `FAIL`, and `check.ml` then fails at the end with the list of
+the failed checks; otherwise its last line is
+`FIPS204-EQUIV-CHECK-PASSED`.
 
 ## Files
 

@@ -7,7 +7,7 @@
 (* Unpacking the hints of a polynomial of a signature: the statement. This   *)
 (* is the code for mldsa44_sig_unpack_hints (mld_sig_unpack_hints in         *)
 (* packing.c) from mldsa-native's portable C implementation compiled by gcc  *)
-(* 12 with -O2 (see mldsa_native/README.md): for polynomial i of the 4, it   *)
+(* 12 with -O2 (see mldsa/arm/README.md): for polynomial i of the 4, it      *)
 (* checks the counts of the hints in the 84 bytes of the hints (at offset    *)
 (* 2336 of the signature), zeroes the polynomial with memset from the C      *)
 (* library, called through the PLT of the image, sets the coefficients at    *)
@@ -17,9 +17,9 @@
 (* whole image (see libmldsa.ml) against mld_unpack_hints and                *)
 (* mld_unpack_hints_ret of mldsa/model/mldsa_native_hints.ml, assuming the   *)
 (* contract for memset memset_ret_full_contract of                           *)
-(* utils/mldsa_native_libc.ml, which gives its return value, and shown to    *)
-(* be constant time and memory safe with events depending on the bytes of    *)
-(* the hints and on i, which are public.                                     *)
+(* mldsa/arm/lib/mldsa_native_libc.ml, which gives its return value, and     *)
+(* shown to be constant time and memory safe with events depending on the    *)
+(* bytes of the hints and on i, which are public.                            *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;

@@ -6,14 +6,14 @@
 (* ========================================================================= *)
 (* Zeroing of a buffer. This is the code for mld_zeroize_3 from              *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -Os      *)
-(* (see mldsa_native/README.md), which zeroes the n bytes at ptr with memset *)
+(* (see mldsa/arm/README.md), which zeroes the n bytes at ptr with memset    *)
 (* from the C library, called through the PLT of the image. With -Os the     *)
 (* functions that zeroize a local buffer call it instead of zeroing inline.  *)
 (* The image has six copies of it, mld_zeroize_1 to mld_zeroize_6, one for   *)
 (* each translation unit, which differ only in the offset of the branch to   *)
 (* the PLT; each has its own spec and proof file. It is verified in the      *)
 (* whole image (see libmldsa.ml), assuming the contracts for memset in       *)
-(* utils/mlkem_native_libc.ml. It is also shown to be constant time and      *)
+(* lib/arm/mlkem_native_libc.ml. It is also shown to be constant time and    *)
 (* memory safe.                                                              *)
 (* ========================================================================= *)
 
@@ -78,9 +78,9 @@ let MLDSA_NATIVE_ZEROIZE_3_GCC12_OS_IMAGE_SUBROUTINE_CORRECT =
 
 (* ------------------------------------------------------------------------- *)
 (* Correctness, constant time and memory safety together, with the combined  *)
-(* contract of memset of utils/mlkem_native_libc_full.ml, and constant time  *)
-(* and memory safety alone. The correctness theorem above keeps the weaker   *)
-(* contract memset_contract and has its own proof.                           *)
+(* contract of memset of lib/arm/mlkem_native_libc_full.ml, and constant     *)
+(* time and memory safety alone. The correctness theorem above keeps the     *)
+(* weaker contract memset_contract and has its own proof.                    *)
 (* ------------------------------------------------------------------------- *)
 
 needs "lib/arm/mlkem_native_libc_full.ml";;

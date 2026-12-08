@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Generation of the ML-KEM-1024 matrix from a seed. This is the code for    *)
 (* mlkem1024_gen_matrix from mlkem-native's portable C implementation        *)
-(* compiled by gcc 12 with -Os (see mlkem_native/README.md), which copies    *)
+(* compiled by gcc 12 with -Os (see mlkem/arm/README.md), which copies       *)
 (* the seed of 32 bytes into four buffers of 64 bytes on the stack, and then *)
 (* for each row of the matrix appends the two indices of each of its four    *)
 (* entries to it in a loop and samples them with mlkem_poly_rej_uniform_x4,  *)

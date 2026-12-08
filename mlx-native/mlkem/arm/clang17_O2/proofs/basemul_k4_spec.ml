@@ -7,7 +7,7 @@
 (* Scalar product of 4-element polynomial vectors in NTT domain.             *)
 (* This is the code for mlkem1024_polyvec_basemul_acc_montgomery_cached from *)
 (* mlkem-native's portable C implementation compiled by clang 17 with -O2    *)
-(* (see mlkem_native/README.md), verified in the whole image (see            *)
+(* (see mlkem/arm/README.md), verified in the whole image (see               *)
 (* libmlkem.ml) with the specification of the gcc 12 -O2 code.               *)
 (*                                                                           *)
 (* As with gcc 12 -O3, clang has vectorized the loop over the pairs of       *)

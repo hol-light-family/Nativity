@@ -7,7 +7,7 @@
 (* Verification of a signature: the statement. This is the code for          *)
 (* mldsa65_verify_internal (mld_sign_verify_internal in sign.c) from         *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -O2 and  *)
-(* MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which unpacks z and   *)
+(* MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md), which unpacks z and      *)
 (* checks its norm, computes mu (or takes it from m if ext is nonzero),      *)
 (* copies rho into the structure of the matrix, whose entries are sampled    *)
 (* when they are needed, the challenge from c~, and for each row computes    *)

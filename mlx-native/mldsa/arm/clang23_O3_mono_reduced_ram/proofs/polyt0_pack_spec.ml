@@ -8,7 +8,7 @@
 (* statement. This is the code for mldsa_polyt0_pack (mld_polyt0_pack in     *)
 (* poly.c) from mldsa-native's portable C implementation compiled by clang   *)
 (* 23 with -O3 as a monolithic build with MLD_CONFIG_REDUCE_RAM (see         *)
-(* mldsa_native/README.md). Each of the 32 iterations of its loop loads 8    *)
+(* mldsa/arm/README.md). Each of the 32 iterations of its loop loads 8       *)
 (* coefficients and writes the 13 bytes with 13 single-byte stores. The code *)
 (* has a stack protector: it saves the return address and the stack guard in *)
 (* a frame of 64 bytes, zeroes the 32 bytes of the temporary array in the    *)

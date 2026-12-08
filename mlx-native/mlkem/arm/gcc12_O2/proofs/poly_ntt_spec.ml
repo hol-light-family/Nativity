@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Forward number-theoretic transform from ML-KEM.                           *)
 (* This is the code for mlkem_poly_ntt from mlkem-native's portable C        *)
-(* implementation compiled by gcc 12 with -O2 (see mlkem_native/README.md).  *)
+(* implementation compiled by gcc 12 with -O2 (see mlkem/arm/README.md).     *)
 (* Unlike the hand-written kernel, it reads its own table of zetas from the  *)
 (* read-only data rather than taking tables as arguments.                    *)
 (* ========================================================================= *)

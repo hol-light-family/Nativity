@@ -5,7 +5,7 @@
 
 (* ========================================================================= *)
 (* Tools for the proofs about code in a whole image of a binary, such as     *)
-(* mldsa-native's libmldsa.so in mldsa_native/gcc12_O2/libmldsa.ml, which    *)
+(* mldsa-native's libmldsa.so in mldsa/x86/gcc12_O2/libmldsa.ml, which       *)
 (* do not depend on the image. These are those of the x86-64 proofs of       *)
 (* mlkem-native, for its image of libmlkem.so.                               *)
 (* ========================================================================= *)

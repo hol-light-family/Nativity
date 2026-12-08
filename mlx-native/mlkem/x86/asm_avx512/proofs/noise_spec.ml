@@ -11,10 +11,11 @@
 (* permutations, the lane as stored by the code, the theorems for the        *)
 (* callees (sha3_keccak4_f1600_avx512, mlkem_cbd2, mlkem_cbd3) in the forms  *)
 (* a caller needs, and the tactics for the simulation driver of              *)
-(* utils/mlkem_native2_tools.ml that take each call as one step. A copy of   *)
-(* utils/mlkem_native2_noise.ml for the AVX2 version, with the theorems of   *)
-(* sha3_keccak4_f1600_avx512 in the forms of those of sha3_keccak4_f1600_alt *)
-(* there, so that the proofs of the callers are copies too.                  *)
+(* mlkem/x86/asm/lib/mlkem_native2_tools.ml that take each call as one step. *)
+(* A copy of mlkem/x86/asm/proofs/noise_spec.ml for the AVX2 version, with   *)
+(* the theorems of sha3_keccak4_f1600_avx512 in the forms of those of        *)
+(* sha3_keccak4_f1600_alt there, so that the proofs of the callers are       *)
+(* copies too.                                                               *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;
@@ -618,11 +619,12 @@ let MLKEM_CBD3_SUBROUTINE_SAFE_FRAMED =
 
 (* ------------------------------------------------------------------------- *)
 (* A simulation driver for code whose control flow is fixed once its         *)
-(* parameters are, NATIVE2_RUN_TAC of utils/mlkem_native2_tools.ml, with     *)
-(* tactics for the facts it needs and for the calls. The states of the       *)
-(* Keccak lanes are kept as read (memory :> bytes(a,200)) s = val S, which   *)
-(* unlike the wbytes form the simulation keeps over other stores, and the    *)
-(* round constants and the rho tables as bytes in memory likewise.           *)
+(* parameters are, NATIVE2_RUN_TAC of                                        *)
+(* mlkem/x86/asm/lib/mlkem_native2_tools.ml, with tactics for the facts it   *)
+(* needs and for the calls. The states of the Keccak lanes are kept as read  *)
+(* (memory :> bytes(a,200)) s = val S, which unlike the wbytes form the      *)
+(* simulation keeps over other stores, and the round constants and the rho   *)
+(* tables as bytes in memory likewise.                                       *)
 (* ------------------------------------------------------------------------- *)
 
 let normalize_addr tm =

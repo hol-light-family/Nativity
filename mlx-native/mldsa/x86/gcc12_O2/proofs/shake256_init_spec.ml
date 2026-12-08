@@ -7,7 +7,7 @@
 (* Initialization of a SHAKE256 context: the statement. This is the code for *)
 (* mldsa_shake256_init (mld_shake256_init in fips202.c) from mldsa-native's  *)
 (* portable C implementation compiled by gcc 12 with -O2 (see                *)
-(* mldsa_native/README.md), which sets the Keccak state, the first 200 bytes *)
+(* mldsa/x86/README.md), which sets the Keccak state, the first 200 bytes    *)
 (* of the context, and the position, the 32-bit word after it, to zero. The  *)
 (* zeroing of the state is a memset that gcc inlines with REP STOSQ, so the  *)
 (* direction flag must be clear, as the ABI requires on entry. It is also    *)

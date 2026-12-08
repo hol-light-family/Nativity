@@ -7,7 +7,7 @@
 (* Decomposition of one coefficient into high and low parts: the statement.  *)
 (* This is the code for mld_decompose65 (mld_decompose in rounding.h for     *)
 (* gamma2 = (q - 1) / 32, for ML-DSA-65), from mldsa-native's portable C     *)
-(* implementation compiled by gcc 12 with -Os (see mldsa_native/README.md),  *)
+(* implementation compiled by gcc 12 with -Os (see mldsa/arm/README.md),     *)
 (* where it is a function of its own, called by mldsa65_poly_decompose and   *)
 (* mldsa65_poly_use_hint (gcc 12 with -O2 inlines it). Its arguments are the *)
 (* addresses a0p of the low part and a1p of the high part, and the           *)

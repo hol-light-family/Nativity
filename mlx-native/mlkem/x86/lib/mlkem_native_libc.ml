@@ -8,7 +8,7 @@
 (* mlkem-native binary, and tactics for calls of it.                         *)
 (*                                                                           *)
 (* The binary calls randombytes through its PLT and GOT (see                 *)
-(* mlkem_native/README.md): the stub randombytes@plt in the image jumps to   *)
+(* mlkem/x86/README.md): the stub randombytes@plt in the image jumps to      *)
 (* the address in the GOT entry, which is outside the image. The code of the *)
 (* function is not part of the image, so its behaviour is assumed, as a      *)
 (* notional high-level contract, as for AArch64 (see                         *)

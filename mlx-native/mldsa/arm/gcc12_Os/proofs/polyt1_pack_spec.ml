@@ -7,7 +7,7 @@
 (* Packing of a polynomial with 10 bits per coefficient: the statement. This *)
 (* is the code for mldsa_polyt1_pack (mld_polyt1_pack in poly.c) from        *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -Os (see *)
-(* mldsa_native/README.md), which writes 5 bytes for each 4 coefficients. It *)
+(* mldsa/arm/README.md), which writes 5 bytes for each 4 coefficients. It    *)
 (* is verified in the whole image (see libmldsa.ml) against mld_polyt1_pack  *)
 (* of mldsa/model/mldsa_native_packing.ml, byte by byte. It is also shown to *)
 (* be constant time and memory safe.                                         *)

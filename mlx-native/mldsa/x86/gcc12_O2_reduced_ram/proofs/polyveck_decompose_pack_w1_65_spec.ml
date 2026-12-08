@@ -9,7 +9,7 @@
 (* mldsa65_polyveck_decompose_pack_w1                                        *)
 (* (mld_polyveck_decompose_pack_w1 in polyvec.c) from mldsa-native's         *)
 (* portable C implementation compiled by gcc 12 with -O2 and                 *)
-(* MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which, for each       *)
+(* MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md), which, for each          *)
 (* polynomial in a loop, decomposes it with mldsa65_poly_decompose, the low  *)
 (* part in place and the high part in the scratch polynomial, and packs the  *)
 (* high part with mldsa_polyw1_pack_32. It is verified in the whole image    *)

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
  *
  * The names that differ between the AVX2 version of mlkem_native2 (here)
- * and its AVX-512 version (../mlkem_native2_avx512, which assembles the
+ * and its AVX-512 version (mlkem/x86/asm_avx512, which assembles the
  * same files with MLKEM_NATIVE2_AVX512 defined): N2(f) is the global
  * symbol f of the API or the middle layer, with the suffix _avx512 in
  * the AVX-512 version, and N2_KECCAK_X1 and N2_KECCAK_X4 are the

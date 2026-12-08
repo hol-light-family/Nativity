@@ -9,7 +9,7 @@
 (* mldsa87_polyvecl_pointwise_acc_montgomery                                 *)
 (* (mld_polyvecl_pointwise_acc_montgomery in polyvec.c, which calls the _c   *)
 (* version) from mldsa-native's portable C implementation compiled by gcc 12 *)
-(* with -Os (see mldsa_native/README.md), as a loop over the 256             *)
+(* with -Os (see mldsa/arm/README.md), as a loop over the 256                *)
 (* coefficients: for each coefficient, a loop over the 7 polynomials         *)
 (* accumulates the 64-bit products, which are then reduced. It is verified   *)
 (* in the whole image (see libmldsa.ml) against                              *)

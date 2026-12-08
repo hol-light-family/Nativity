@@ -8,7 +8,7 @@
 (* This is the code for mld_rej_eta_c65 (mld_rej_eta_c in poly_kl.c with     *)
 (* MLDSA_ETA = 4, for ML-DSA-65) from mldsa-native's portable C              *)
 (* implementation compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see *)
-(* mldsa_native/README.md), the function mld_rej_eta_c65.constprop.0 of the  *)
+(* mldsa/x86/README.md), the function mld_rej_eta_c65.constprop.0 of the     *)
 (* binary, which the compiler has specialized to the target 256 of all its   *)
 (* calls and, as buflen > 0 in all of them, does not test buflen before      *)
 (* reading the first byte. It is verified in the whole image (see            *)

@@ -13,7 +13,7 @@
 (* and the sampling, and only the safety of the rest (the hash jobs, the     *)
 (* noise, mlkem_unpack), except for the digest of job 0 in decapsulation,    *)
 (* H(ek), whose caller branches on it. A copy of                             *)
-(* utils/mlkem_native2_gm_safe.ml for the AVX2 version.                      *)
+(* mlkem/x86/asm/proofs/gm_safe_spec.ml for the AVX2 version.                *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;

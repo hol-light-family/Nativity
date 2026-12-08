@@ -7,7 +7,7 @@
 (* Norm check of a vector of 5 polynomials: the statement. This is the code  *)
 (* for mldsa65_polyvecl_chknorm (mld_polyvecl_chknorm in polyvec.c) from     *)
 (* mldsa-native's portable C implementation compiled by clang 23 with -O3    *)
-(* and MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which has inlined *)
+(* and MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md), which has inlined    *)
 (* mldsa_poly_chknorm: one loop over the 256 coefficients of each of the 5   *)
 (* polynomials, ORing a mask for each coefficient into a register of its     *)
 (* own. It is verified in the whole image (see libmldsa.ml) against          *)

@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The proof for mldsa_shake128x4_absorb_once (see                           *)
 (* shake128x4_absorb_once_spec.ml): that of the same code in the gcc12_Os    *)
-(* image of mlkem-native (proofs/mlkem_native/gcc12_Os), with the names      *)
+(* image of mlkem-native (mlkem/arm/gcc12_Os), with the names                *)
 (* changed.                                                                  *)
 (* ========================================================================= *)
 

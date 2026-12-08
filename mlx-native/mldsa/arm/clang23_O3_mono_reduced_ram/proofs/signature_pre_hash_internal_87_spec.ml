@@ -8,7 +8,7 @@
 (* mldsa87_signature_pre_hash_internal (mld_sign_signature_pre_hash_internal *)
 (* in sign.c, an external API function) from mldsa-native's portable C       *)
 (* implementation compiled by clang 23 with -O3 as one translation unit with *)
-(* MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which returns -9 if   *)
+(* MLD_CONFIG_REDUCE_RAM (see mldsa/arm/README.md), which returns -9 if      *)
 (* hashalg is MLD_PREHASH_NONE (0) or if                                     *)
 (* mldsa87_prepare_domain_separation_prefix rejects the context or the pre-  *)
 (* hash, and otherwise signs the prefix 1 || ctxlen || ctx || OID || ph as   *)

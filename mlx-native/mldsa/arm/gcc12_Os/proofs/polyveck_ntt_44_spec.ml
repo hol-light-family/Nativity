@@ -7,7 +7,7 @@
 (* Forward number-theoretic transform of a vector of 4 polynomials: the      *)
 (* statement. This is the code for mldsa44_polyveck_ntt (mld_polyveck_ntt in *)
 (* polyvec.c) from mldsa-native's portable C implementation compiled by gcc  *)
-(* 12 with -Os (see mldsa_native/README.md), which is a tail call of         *)
+(* 12 with -Os (see mldsa/arm/README.md), which is a tail call of            *)
 (* mldsa44_polyvecl_ntt: with 4 rows and 4 columns the two vectors have the  *)
 (* same type. It is verified in the whole image (see libmldsa.ml) against    *)
 (* mld_polyvec_map mld_poly_ntt of mldsa/model/mldsa_native_polyvec.ml,      *)

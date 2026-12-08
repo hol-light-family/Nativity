@@ -7,9 +7,9 @@
 (* Tools for the FULL proofs of the x86-64 functions of mldsa-native that    *)
 (* call others for the polynomials of vectors and keys (polyvec.c,           *)
 (* polyvec_lazy.c, packing.c), beyond those of                               *)
-(* utils/mldsa_native_polyvec.ml: the forms in which the compiled code steps *)
-(* its pointers, the copy of a vector that gcc inlines as REP MOVSQ, and the *)
-(* argument that the System V ABI passes on the stack.                       *)
+(* mldsa/x86/lib/mldsa_native_polyvec.ml: the forms in which the compiled    *)
+(* code steps its pointers, the copy of a vector that gcc inlines as REP     *)
+(* MOVSQ, and the argument that the System V ABI passes on the stack.        *)
 (* ========================================================================= *)
 
 needs "mldsa/x86/lib/mldsa_native_polyvec.ml";;
@@ -30,13 +30,13 @@ let WORD_SUB_M128 = prove
 (* ------------------------------------------------------------------------- *)
 (* A vector copied by REP MOVSQ, the memcpy of a multiple of 8 bytes that    *)
 (* gcc inlines, with the direction flag clear, as in the x86 proofs of       *)
-(* mlkem-native (KEM_MOVSQ_STEP_TAC of utils/mlkem_native_kem.ml). The       *)
-(* simulation gives the bytes of the destination as x86_qstringcopy of those *)
-(* of the source and of the destination before; MOVSQ_STEP_TAC execth n q    *)
-(* steps the REP MOVSQ of q quadwords, step n, and turns that into the fact  *)
-(* that the destination has the bytes of the source, using an assumption     *)
-(* read (memory :> bytes(a,8 * q)) s = x for the source (as GHOST_INTRO_TAC  *)
-(* gives) and that source and destination do not overlap.                    *)
+(* mlkem-native (KEM_MOVSQ_STEP_TAC of mlkem/x86/lib/mlkem_native_kem.ml).   *)
+(* The simulation gives the bytes of the destination as x86_qstringcopy of   *)
+(* those of the source and of the destination before; MOVSQ_STEP_TAC execth  *)
+(* n q steps the REP MOVSQ of q quadwords, step n, and turns that into the   *)
+(* fact that the destination has the bytes of the source, using an           *)
+(* assumption read (memory :> bytes(a,8 * q)) s = x for the source (as       *)
+(* GHOST_INTRO_TAC gives) and that source and destination do not overlap.    *)
 (* ------------------------------------------------------------------------- *)
 
 let MOVSQ_FACT = prove
@@ -80,9 +80,9 @@ let MOVSQ_STEP_TAC execth st n =
   DISCARD_OLDSTATE_TAC sname;;
 
 (* ------------------------------------------------------------------------- *)
-(* VEC_ROW_ADDR_TAC of utils/mldsa_native_polyvec.ml for the address of row  *)
-(* i of a matrix that the code computes with LEA, SUB and a shift, whose     *)
-(* value for each i < k needs the arithmetic on numbers and on words         *)
+(* VEC_ROW_ADDR_TAC of mldsa/x86/lib/mldsa_native_polyvec.ml for the address *)
+(* of row i of a matrix that the code computes with LEA, SUB and a shift,    *)
+(* whose value for each i < k needs the arithmetic on numbers and on words   *)
 (* repeated: ROW_ADDR_TAC tm, for tm of the form read X s = word_add a       *)
 (* (word(n * i)), replaces the assumption read X s = t by tm, checking that  *)
 (* t and the right side of tm are equal for each i < k, given an assumption  *)

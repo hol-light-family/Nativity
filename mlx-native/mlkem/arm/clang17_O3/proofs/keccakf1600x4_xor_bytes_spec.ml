@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* XOR of data into four Keccak states. This is the code for                 *)
 (* mlkem_keccakf1600x4_xor_bytes from mlkem-native's portable C              *)
-(* implementation compiled by clang 17 with -O3 (see mlkem_native/README.md),*)
+(* implementation compiled by clang 17 with -O3 (see mlkem/arm/README.md),*)
 (* which XORs len bytes of each of four inputs into its 200-byte state,      *)
 (* starting at byte off. Where gcc calls mlkem_keccakf1600_xor_bytes for     *)
 (* each state, clang has inlined four copies of its code, each with the two  *)

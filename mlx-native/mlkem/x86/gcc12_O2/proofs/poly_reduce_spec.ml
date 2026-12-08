@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Reduction of polynomial coefficients producing nonnegative remainders.    *)
 (* This is the code for mlkem_poly_reduce from mlkem-native's portable C     *)
-(* implementation compiled by gcc 12 with -O2 (see mlkem_native/README.md).  *)
+(* implementation compiled by gcc 12 with -O2 (see mlkem/x86/README.md).     *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;

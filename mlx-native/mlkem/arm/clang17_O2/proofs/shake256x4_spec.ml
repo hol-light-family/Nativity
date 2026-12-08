@@ -7,7 +7,7 @@
 (* SHAKE256 of four inputs of the same length, with four outputs of any      *)
 (* length. This is the code for mlkem_shake256x4 from mlkem-native's         *)
 (* portable C implementation compiled by clang 17 with -O2 (see              *)
-(* mlkem_native/README.md), which zeroes a context of four states on the     *)
+(* mlkem/arm/README.md), which zeroes a context of four states on the        *)
 (* stack with memset, absorbs the inputs into it with                        *)
 (* mlk_keccak_absorb_once_x4, squeezes the whole blocks of 136 bytes, the    *)
 (* rate of SHAKE256, directly into the outputs, and the rest of the outputs  *)
@@ -16,7 +16,7 @@
 (* libmlkem.ml), using the theorems for                                      *)
 (* mlk_keccak_absorb_once_x4, mlkem_keccakf1600x4_permute and                *)
 (* mlkem_keccakf1600x4_extract_bytes in the image and assuming the contracts *)
-(* for memset and memcpy in utils/mlkem_native_libc.ml. The result is        *)
+(* for memset and memcpy in lib/arm/mlkem_native_libc.ml. The result is      *)
 (* shake256 of spec/fips202/fips202.ml for each input.                       *)
 (* ========================================================================= *)
 

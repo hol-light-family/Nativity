@@ -5,12 +5,11 @@
 
 (* ========================================================================= *)
 (* Tools for the proofs of the API functions of the x86 mlkem_native2 for    *)
-(* the three parameter sets (mlkem/x86/asm/mlkem512.ml,                      *)
-(* mlkem768.ml and mlkem1024.ml): the tables of the constants block in the   *)
-(* image, the theorems for the functions they call in the form a caller      *)
-(* needs, and the proofs of the key checks, which are the same for the three *)
-(* sets up to the sizes. As mlkem/arm/asm/lib/mlkem_native2_api.ml for       *)
-(* AArch64.                                                                  *)
+(* the three parameter sets (the proof files of mlkem/x86/asm for            *)
+(* k = 2, 3, 4): the tables of the constants block in the image, the         *)
+(* theorems for the functions they call in the form a caller needs, and the  *)
+(* proofs of the key checks, which are the same for the three sets up to the *)
+(* sizes. As mlkem/arm/asm/lib/mlkem_native2_api.ml for AArch64.             *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;

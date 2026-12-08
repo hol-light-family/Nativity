@@ -7,7 +7,7 @@
 (* The encapsulation of ML-KEM-768 (FIPS 203 Algorithm 17, with the input  *)
 (* check of Algorithm 20). This is the code for mlkem768_enc_derand from   *)
 (* mlkem-native's portable C implementation compiled by clang 17 with -O3  *)
-(* (see mlkem_native/README.md). The compiler has inlined                  *)
+(* (see mlkem/arm/README.md). The compiler has inlined                     *)
 (* mlkem768_check_pk: the function decodes the key with                    *)
 (* mlkem768_polyvec_frombytes into a buffer on the stack, reduces it with  *)
 (* mlkem768_polyvec_reduce, encodes it again with                          *)

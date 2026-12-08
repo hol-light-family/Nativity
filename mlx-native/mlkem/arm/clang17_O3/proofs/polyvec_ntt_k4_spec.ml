@@ -7,7 +7,7 @@
 (* Forward number-theoretic transform of a vector of 4 polynomials. This is  *)
 (* the code for mlkem1024_polyvec_ntt from mlkem-native's portable C         *)
 (* implementation compiled by clang 17 with -O3 (see                         *)
-(* mlkem_native/README.md), which calls mlkem_poly_ntt for each of the       *)
+(* mlkem/arm/README.md), which calls mlkem_poly_ntt for each of the          *)
 (* polynomials, the last time as a tail call. It is verified in the whole    *)
 (* image (see libmlkem.ml), using the theorems for mlkem_poly_ntt in the     *)
 (* image. The stack frame is 448 bytes: 16 for this function and 432 for     *)

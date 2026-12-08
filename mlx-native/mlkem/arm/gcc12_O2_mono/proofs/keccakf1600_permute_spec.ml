@@ -7,7 +7,7 @@
 (* Keccak-f1600 permutation.                                                 *)
 (* This is the code for mlk_keccakf1600_permute_c from mlkem-native's        *)
 (* portable C implementation compiled by gcc 12 with -O2 as one translation  *)
-(* unit (see mlkem_native/README.md). It is what mlkem_keccakf1600_permute   *)
+(* unit (see mlkem/arm/README.md). It is what mlkem_keccakf1600_permute      *)
 (* is in the separately compiled gcc12_O2 build, which is inlined into its   *)
 (* callers here, and has the same specifications. The loop is the same as    *)
 (* there; the saving of registers is merged differently into the code before *)
@@ -900,8 +900,8 @@ let MLKEM_NATIVE_KECCAKF1600_PERMUTE_GCC12_O2_MONO_IMAGE_SUBROUTINE_SAFE =
 (* ------------------------------------------------------------------------- *)
 (* The same for the state as a 1600-bit word, read by wbytes, with the       *)
 (* permutation keccak_f1600 of spec/fips202/fips202.ml (see                  *)
-(* utils/keccak_fips202.ml), and tactics for callers, which carry the state  *)
-(* between calls as 200 bytes.                                               *)
+(* lib/arm/keccak_fips202.ml), and tactics for callers, which carry the      *)
+(* state between calls as 200 bytes.                                         *)
 (* ------------------------------------------------------------------------- *)
 
 needs "lib/arm/keccak_fips202.ml";;

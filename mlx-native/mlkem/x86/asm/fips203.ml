@@ -13,20 +13,34 @@
 (* no such hypothesis, which their proofs discharge                          *)
 (* (MLKEM_SAMPLENTT_TERMINATES_TAC), so here they are the CORRECT and SAFE   *)
 (* theorems themselves; with them every build has its final theorems under   *)
-(* the same names. (The assembly has no randomized keypair and enc, and the  *)
-(* theorems of check_pk and check_sk have no FIPS203 names in any build.)    *)
+(* the same names. (The assembly has no randomized keypair and enc.)         *)
+(*                                                                           *)
+(* For check_pk and check_sk, ..._IMAGE_SUBROUTINE_FIPS203 is the CORRECT    *)
+(* theorem stated with the input checks of FIPS 203 on the key as a byte     *)
+(* string, mlkem_ek_check for check_pk and mlkem_decaps_check for check_sk,  *)
+(* by MLKEM_CHECK_PK_FIPS203 and MLKEM_CHECK_SK_FIPS203                      *)
+(* (mlkem/lib/mlkem_native_fips203_checks.ml), as in the other builds. Their *)
+(* theorems of constant time and memory safety are the SAFE theorems of      *)
+(* their spec files.                                                         *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;
 needs "mlkem/x86/asm/proofs/keypair_derand_k2_spec.ml";;
 needs "mlkem/x86/asm/proofs/enc_derand_k2_spec.ml";;
 needs "mlkem/x86/asm/proofs/dec_k2_spec.ml";;
+needs "mlkem/x86/asm/proofs/check_pk_k2_spec.ml";;
+needs "mlkem/x86/asm/proofs/check_sk_k2_spec.ml";;
 needs "mlkem/x86/asm/proofs/keypair_derand_k3_spec.ml";;
 needs "mlkem/x86/asm/proofs/enc_derand_k3_spec.ml";;
 needs "mlkem/x86/asm/proofs/dec_k3_spec.ml";;
+needs "mlkem/x86/asm/proofs/check_pk_k3_spec.ml";;
+needs "mlkem/x86/asm/proofs/check_sk_k3_spec.ml";;
 needs "mlkem/x86/asm/proofs/keypair_derand_k4_spec.ml";;
 needs "mlkem/x86/asm/proofs/enc_derand_k4_spec.ml";;
 needs "mlkem/x86/asm/proofs/dec_k4_spec.ml";;
+needs "mlkem/x86/asm/proofs/check_pk_k4_spec.ml";;
+needs "mlkem/x86/asm/proofs/check_sk_k4_spec.ml";;
+needs "mlkem/lib/mlkem_native_fips203_checks.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* ML-KEM-512.                                                               *)
@@ -50,6 +64,14 @@ let MLKEM_NATIVE_DEC_K2_ASM_IMAGE_SUBROUTINE_FIPS203 =
 let MLKEM_NATIVE_DEC_K2_ASM_IMAGE_SUBROUTINE_SAFE_FIPS203 =
   MLKEM_NATIVE_DEC_K2_ASM_IMAGE_SUBROUTINE_SAFE;;
 
+let MLKEM_NATIVE_CHECK_PK_K2_ASM_IMAGE_SUBROUTINE_FIPS203 =
+  MLKEM_CHECK_PK_FIPS203
+   MLKEM_NATIVE_CHECK_PK_K2_ASM_IMAGE_SUBROUTINE_CORRECT;;
+
+let MLKEM_NATIVE_CHECK_SK_K2_ASM_IMAGE_SUBROUTINE_FIPS203 =
+  MLKEM_CHECK_SK_FIPS203
+   MLKEM_NATIVE_CHECK_SK_K2_ASM_IMAGE_SUBROUTINE_CORRECT;;
+
 (* ------------------------------------------------------------------------- *)
 (* ML-KEM-768.                                                               *)
 (* ------------------------------------------------------------------------- *)
@@ -72,6 +94,14 @@ let MLKEM_NATIVE_DEC_K3_ASM_IMAGE_SUBROUTINE_FIPS203 =
 let MLKEM_NATIVE_DEC_K3_ASM_IMAGE_SUBROUTINE_SAFE_FIPS203 =
   MLKEM_NATIVE_DEC_K3_ASM_IMAGE_SUBROUTINE_SAFE;;
 
+let MLKEM_NATIVE_CHECK_PK_K3_ASM_IMAGE_SUBROUTINE_FIPS203 =
+  MLKEM_CHECK_PK_FIPS203
+   MLKEM_NATIVE_CHECK_PK_K3_ASM_IMAGE_SUBROUTINE_CORRECT;;
+
+let MLKEM_NATIVE_CHECK_SK_K3_ASM_IMAGE_SUBROUTINE_FIPS203 =
+  MLKEM_CHECK_SK_FIPS203
+   MLKEM_NATIVE_CHECK_SK_K3_ASM_IMAGE_SUBROUTINE_CORRECT;;
+
 (* ------------------------------------------------------------------------- *)
 (* ML-KEM-1024.                                                              *)
 (* ------------------------------------------------------------------------- *)
@@ -93,3 +123,11 @@ let MLKEM_NATIVE_DEC_K4_ASM_IMAGE_SUBROUTINE_FIPS203 =
 
 let MLKEM_NATIVE_DEC_K4_ASM_IMAGE_SUBROUTINE_SAFE_FIPS203 =
   MLKEM_NATIVE_DEC_K4_ASM_IMAGE_SUBROUTINE_SAFE;;
+
+let MLKEM_NATIVE_CHECK_PK_K4_ASM_IMAGE_SUBROUTINE_FIPS203 =
+  MLKEM_CHECK_PK_FIPS203
+   MLKEM_NATIVE_CHECK_PK_K4_ASM_IMAGE_SUBROUTINE_CORRECT;;
+
+let MLKEM_NATIVE_CHECK_SK_K4_ASM_IMAGE_SUBROUTINE_FIPS203 =
+  MLKEM_CHECK_SK_FIPS203
+   MLKEM_NATIVE_CHECK_SK_K4_ASM_IMAGE_SUBROUTINE_CORRECT;;

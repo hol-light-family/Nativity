@@ -7,7 +7,7 @@
 (* Unpacking of a vector of 4 polynomials with coefficients in [-2,2]: the   *)
 (* statement. This is the code for mldsa44_polyveck_unpack_eta               *)
 (* (mld_polyveck_unpack_eta in polyvec.c) from mldsa-native's portable C     *)
-(* implementation compiled by gcc 12 with -Os (see mldsa_native/README.md),  *)
+(* implementation compiled by gcc 12 with -Os (see mldsa/arm/README.md),     *)
 (* which is a tail call of mldsa44_polyvecl_unpack_eta: with 4 rows and 4    *)
 (* columns the two vectors have the same type. It is verified in the whole   *)
 (* image (see libmldsa.ml) against mld_polyvec_unpack 96                     *)

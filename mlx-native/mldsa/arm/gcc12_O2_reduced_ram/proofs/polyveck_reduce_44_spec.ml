@@ -8,7 +8,7 @@
 (* representatives: the statement. This is the code for                      *)
 (* mldsa44_polyveck_reduce (mld_polyveck_reduce in polyvec.c) from           *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -O2 and  *)
-(* MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which calls           *)
+(* MLD_CONFIG_REDUCE_RAM (see mldsa/arm/README.md), which calls              *)
 (* mldsa_poly_reduce for each polynomial, the last time as a tail call. The  *)
 (* code is that of mldsa44_polyveck_invntt_tomont with mldsa_poly_reduce in  *)
 (* place of mldsa_poly_invntt_tomont. It is verified in the whole image (see *)

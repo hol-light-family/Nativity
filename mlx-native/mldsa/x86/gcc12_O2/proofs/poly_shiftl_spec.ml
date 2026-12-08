@@ -7,7 +7,7 @@
 (* Multiplication of the coefficients of a polynomial by 2^13: the           *)
 (* statement. This is the code for mldsa_poly_shiftl (mld_poly_shiftl in     *)
 (* poly.c) from mldsa-native's portable C implementation compiled by gcc 12  *)
-(* with -O2 (see mldsa_native/README.md), which the compiler has vectorized  *)
+(* with -O2 (see mldsa/x86/README.md), which the compiler has vectorized     *)
 (* and does as a shift. It is verified in the whole image (see libmldsa.ml)  *)
 (* against mld_poly_shiftl of mldsa/model/mldsa_native_poly.ml, and shown to *)
 (* be constant time and memory safe. Since the code uses aligned SSE loads   *)

@@ -6,7 +6,7 @@
 /*
  * The linker script for the image of the mlkem_native2 functions used in
  * their proofs (see layout.ml),
- * built by the rule for mlkem_native/asm/mlkem_native2_image.elf in
+ * built by the rule for mlkem/arm/asm/mlkem_native2_image.elf in
  * image.mk: the code of the objects in the order given there, linked at
  * address 0, followed by the constants block, all in the one section
  * .text.

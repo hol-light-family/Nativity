@@ -9,7 +9,7 @@
 (* in poly_kl.c with MLDSA_GAMMA1 = 2^19, for ML-DSA-87, which the build     *)
 (* calls as mld_polyz_unpack) from mldsa-native's portable C implementation  *)
 (* compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see                *)
-(* mldsa_native/README.md), which reads 5 bytes for each 2 coefficients and, *)
+(* mldsa/x86/README.md), which reads 5 bytes for each 2 coefficients and,    *)
 (* as the C code does, stores the partial results before the final ones. It  *)
 (* is verified in the whole image (see libmldsa.ml) against                  *)
 (* mld_polyz_unpack_19 of mldsa/model/mldsa_native_packing.ml. It is also    *)

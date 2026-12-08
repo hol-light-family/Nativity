@@ -7,7 +7,7 @@
 (* Precomputation of the mulcache for polynomial multiplication.             *)
 (* This is the code for mlkem_poly_mulcache_compute from mlkem-native's      *)
 (* portable C implementation compiled by clang 17 with -O2 (see              *)
-(* mlkem_native/README.md), verified in the whole image (see libmlkem.ml)    *)
+(* mlkem/arm/README.md), verified in the whole image (see libmlkem.ml)       *)
 (* with the specification of the gcc 12 -O2 code.                            *)
 (*                                                                           *)
 (* Unless the output may overlap the input, by a check that computes with    *)
@@ -290,7 +290,7 @@ let MULCACHE_VEC_OUTPUT_TAC =
 
 (* ------------------------------------------------------------------------- *)
 (* The same for the outputs of the scalar loop, as for gcc 12 -O2, with the  *)
-(* zetas read from the table mlk_zetas (see utils/mlkem_native.ml).          *)
+(* zetas read from the table mlk_zetas (see mlkem/arm/lib/mlkem_native.ml).  *)
 (* ------------------------------------------------------------------------- *)
 
 let MLK_ZETAS_MULCACHE_STMT =

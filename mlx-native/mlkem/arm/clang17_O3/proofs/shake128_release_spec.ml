@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Release of a SHAKE128 context. This is the code for                       *)
 (* mlkem_shake128_release from mlkem-native's portable C implementation      *)
-(* compiled by clang 17 with -O3 (see mlkem_native/README.md), which zeroes  *)
+(* compiled by clang 17 with -O3 (see mlkem/arm/README.md), which zeroes     *)
 (* the context of 224 bytes, the 200 bytes of the state padded to a multiple *)
 (* of 32. It is verified in the whole image (see libmlkem.ml).               *)
 (* ========================================================================= *)

@@ -8,7 +8,7 @@
 (* statement. This is the code for mldsa44_polyeta_unpack                    *)
 (* (mld_polyeta_unpack in poly_kl.c with MLDSA_ETA = 2, for ML-DSA-44) from  *)
 (* mldsa-native's portable C implementation compiled by gcc 12 with -Os (see *)
-(* mldsa_native/README.md), which reads 3 bytes for each 8 coefficients and, *)
+(* mldsa/arm/README.md), which reads 3 bytes for each 8 coefficients and,    *)
 (* as the C code does, stores the masked fields before 2 - a over them. It   *)
 (* is verified in the whole image (see libmldsa.ml) against                  *)
 (* mld_polyeta_unpack_2 of mldsa/model/mldsa_native_packing.ml. It is also   *)

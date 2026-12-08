@@ -19,11 +19,11 @@ let CPT87_EXEC = MLDSA_NATIVE_COMPUTE_PACK_T0_T1_87_GCC12_O2_EXEC;;
 (* the function saves (k = 64621 bytes below the return address, so that the *)
 (* AND of the stack pointer is of word_add stackpointer (word 64621) after   *)
 (* REPEAT_GEN_AND_OFFSET_STACKPTR_TAC), and the aligned part (bot,64590) of  *)
-(* utils/mldsa_native_realign.ml, with RSP at bot + 5166 after the SUB, the  *)
-(* spills of s1hat, the address of the matrix and the row counter at bot +   *)
-(* 5174, + 5182 and + 5194, the polynomials of t and t1 at bot + 5198 and +  *)
-(* 6222, the matrix at bot + 7246 up to the AND, and the stacks of the       *)
-(* callees below RSP. Polynomial k of t, as the code computes it.            *)
+(* mldsa/x86/lib/mldsa_native_realign.ml, with RSP at bot + 5166 after the   *)
+(* SUB, the spills of s1hat, the address of the matrix and the row counter   *)
+(* at bot + 5174, + 5182 and + 5194, the polynomials of t and t1 at bot +    *)
+(* 5198 and + 6222, the matrix at bot + 7246 up to the AND, and the stacks   *)
+(* of the callees below RSP. Polynomial k of t, as the code computes it.     *)
 (* ------------------------------------------------------------------------- *)
 
 let CPT87_PACK_T1 =

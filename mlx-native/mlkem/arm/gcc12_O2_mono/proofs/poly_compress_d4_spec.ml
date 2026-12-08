@@ -7,7 +7,7 @@
 (* Compression of a polynomial to 4 bits per coefficient. This is the code   *)
 (* for mlk_poly_compress_d4_c from mlkem-native's portable C                 *)
 (* implementation compiled by gcc 12 with -O2 as one translation unit (see   *)
-(* mlkem_native/README.md), with a stack protector. It computes the same     *)
+(* mlkem/arm/README.md), with a stack protector. It computes the same        *)
 (* as mlkem_poly_compress_d4 of the separate -O2 build, but the compiler     *)
 (* has allocated registers and scheduled the start differently. It is        *)
 (* verified in the whole image (see libmlkem.ml), with the address of the    *)

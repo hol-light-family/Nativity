@@ -6,13 +6,13 @@
 (* ========================================================================= *)
 (* The encapsulation of ML-KEM-1024 (FIPS 203 Algorithm 20). This is the     *)
 (* code for mlkem1024_enc from mlkem-native's portable C implementation      *)
-(* compiled by gcc 12 with -O2 (see mlkem_native/README.md). It gets 32      *)
+(* compiled by gcc 12 with -O2 (see mlkem/x86/README.md). It gets 32         *)
 (* random bytes with randombytes, through its PLT stub and GOT entry, into a *)
 (* buffer on the stack, and returns -3 if that fails, and otherwise          *)
 (* encapsulates with them as the message with mlkem1024_enc_derand. In both  *)
 (* cases it zeroes the buffer. It is verified in the whole image (see        *)
 (* libmlkem.ml), using the theorem for mlkem1024_enc_derand in the image and *)
-(* the contract for randombytes (see utils/mlkem_native_libc.ml).            *)
+(* the contract for randombytes (see mlkem/x86/lib/mlkem_native_libc.ml).    *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;

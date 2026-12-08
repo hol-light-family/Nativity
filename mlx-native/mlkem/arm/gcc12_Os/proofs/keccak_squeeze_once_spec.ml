@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Squeezing bytes from a Keccak state. This is the code for the static      *)
 (* function mlk_keccak_squeeze_once from mlkem-native's portable C           *)
-(* implementation compiled by gcc 12 with -Os (see mlkem_native/README.md),  *)
+(* implementation compiled by gcc 12 with -Os (see mlkem/arm/README.md),     *)
 (* which is used by its SHA-3 and SHAKE256 functions. While outlen bytes of  *)
 (* output remain, it permutes the state and then extracts the first r bytes  *)
 (* of it, or all the bytes that remain if there are fewer. It is verified in *)

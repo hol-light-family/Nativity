@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Addition of polynomials, coefficientwise with wraparound. This is the     *)
 (* code for mlkem_poly_add from mlkem-native's portable C implementation     *)
-(* compiled by clang 17 with -O2 (see mlkem_native/README.md), which the     *)
+(* compiled by clang 17 with -O2 (see mlkem/arm/README.md), which the        *)
 (* compiler has vectorized and unrolled completely, after a check that the   *)
 (* two arrays do not overlap. It is verified in the whole image (see         *)
 (* libmlkem.ml).                                                             *)

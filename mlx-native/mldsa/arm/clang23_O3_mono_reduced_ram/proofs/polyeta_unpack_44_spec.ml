@@ -9,7 +9,7 @@
 (* (mld_polyeta_unpack in poly_kl.c with MLDSA_ETA = 2, for ML-DSA-44) from  *)
 (* mldsa-native's portable C implementation compiled by clang 23 with -O3 as *)
 (* a monolithic build with MLD_CONFIG_REDUCE_RAM (see                        *)
-(* mldsa_native/README.md). If the input (96 bytes) and the output (1024     *)
+(* mldsa/arm/README.md). If the input (96 bytes) and the output (1024        *)
 (* bytes) do not overlap, clang unpacks the first 128 coefficients from 48   *)
 (* bytes with one straight-line block of vector instructions (ld3 and tbl,   *)
 (* with 8 vectors of constants that it copies from the image to the stack),  *)

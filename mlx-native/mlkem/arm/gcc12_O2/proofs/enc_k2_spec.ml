@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The encapsulation of ML-KEM-512 (FIPS 203 Algorithm 20). This is the code *)
 (* for mlkem512_enc from mlkem-native's portable C implementation compiled   *)
-(* by gcc 12 with -O2 (see mlkem_native/README.md). It gets 32 random bytes  *)
+(* by gcc 12 with -O2 (see mlkem/arm/README.md). It gets 32 random bytes     *)
 (* with randombytes into a buffer on the stack, and returns -3 if that       *)
 (* fails, and otherwise encapsulates with them as the message with           *)
 (* mlkem512_enc_derand. In both cases it zeroes the buffer. It is verified   *)

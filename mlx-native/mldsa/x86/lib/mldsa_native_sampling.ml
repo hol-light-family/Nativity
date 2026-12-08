@@ -393,7 +393,10 @@ let rec SAMPLING_RUN_TAC execth n stop (asl,w) =
 (* rewriting i + 1 < k with ths and the assumptions i + 1 < m <=> .., and    *)
 (* replaces it. When the simulation has decided that the loop exits,         *)
 (* SAMPLING_LOOP_EXIT_TAC k ths pc1 shows ~(i + 1 < k) and puts the RIP and  *)
-(* the target of the last jump back as the conditional of the other paths.   *)
+(* the target of the last jump as the conditional of the other paths. If     *)
+(* that jump is the jump back, which is not taken, its outcome F becomes     *)
+(* their condition i + 1 < k as well; a jump taken to the exit keeps its     *)
+(* outcome T.                                                                *)
 (* ------------------------------------------------------------------------- *)
 
 let SAMPLING_LOOP_PC_TAC k ths =
@@ -417,9 +420,11 @@ let SAMPLING_LOOP_EXIT_TAC k ths pc1 =
     let pcv = SAMPLING_REGVAL `RIP` g in
     if is_cond pcv then failwith "SAMPLING_LOOP_EXIT_TAC: not decided" else
     let ct = mk_cond(q,pc1,pcv) in
-    SUBGOAL_THEN (mk_eq(pcv,ct)) (fun eth ->
+    SUBGOAL_THEN (mk_conj(mk_eq(pcv,ct),mk_eq(`F`,q))) (fun th ->
+       let eth,fth = CONJ_PAIR th in
        let headconv = RAND_CONV(LAND_CONV(RAND_CONV(RAND_CONV
-                       (GEN_REWRITE_CONV I [eth])))) in
+                       (LAND_CONV(GEN_REWRITE_CONV I [eth]) THENC
+                        RAND_CONV(TRY_CONV(GEN_REWRITE_CONV I [fth])))))) in
        RULE_ASSUM_TAC(fun th ->
          let c = concl th in
          if is_eq c && can (term_match [] `read RIP s`) (lhs c)
@@ -438,7 +443,7 @@ let SAMPLING_LOOP_EXIT_TAC k ths pc1 =
 (* so that the output of mld_shake256 is mld_shake256_stream; squeezing a    *)
 (* whole number of blocks from position r, and the bytes of an output. The   *)
 (* two facts about num_of_bytelist are NUM_OF_BYTELIST_APPEND and            *)
-(* NUM_OF_BYTELIST_REPLICATE_0 of utils/keccak_fips202.ml, proved here       *)
+(* NUM_OF_BYTELIST_REPLICATE_0 of lib/x86/keccak_fips202.ml, proved here     *)
 (* rather than loading that file, which takes about 15 minutes to load in    *)
 (* the toplevel, for the proofs that load this file.                         *)
 (* ------------------------------------------------------------------------- *)
@@ -610,8 +615,8 @@ let SAMPLING_CASE_REWRITE_TAC =
 (* the definitions of the events so far in one form                          *)
 (* (SAMPLING_EVENTS_NORM_CONV: without APPEND [] or APPEND l [], with        *)
 (* negated comparisons as in NOT_LE, and right-associated by                 *)
-(* APPEND_SPINE_CONV of utils/mldsa_native_absorb.ml), and then checks the   *)
-(* parts of the events of the goal one by one                                *)
+(* APPEND_SPINE_CONV of mldsa/x86/lib/mldsa_native_absorb.ml), and then      *)
+(* checks the parts of the events of the goal one by one                     *)
 (* (SAMPLING_MEMACCESS_SPINE_TAC): the events of a callee and the events so  *)
 (* far by their facts, found by matching their lists, and the rest as        *)
 (* concrete lists.                                                           *)
@@ -929,8 +934,9 @@ let SAMPLING_NONCE16_TAC kappa =
 (* (word off)) to the assumptions for each off in offs, given aligned w      *)
 (* (word_add base (word off0)) there and w dividing off - off0, e.g. for the *)
 (* addresses of the SSE stores in a frame aligned to 32 bytes, from the      *)
-(* alignment that REALIGN_ALIGNED_TAC (utils/mldsa_native_realign.ml) gives, *)
-(* in the form in which the simulation decides their alignment.              *)
+(* alignment that REALIGN_ALIGNED_TAC                                        *)
+(* (mldsa/x86/lib/mldsa_native_realign.ml) gives, in the form in which the   *)
+(* simulation decides their alignment.                                       *)
 (* ------------------------------------------------------------------------- *)
 
 let SAMPLING_ALIGNED_FROM_TAC base off0 w offs =

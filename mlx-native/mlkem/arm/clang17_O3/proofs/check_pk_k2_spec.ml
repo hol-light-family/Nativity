@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The modulus check of an ML-KEM-512 encapsulation key. This is the code    *)
 (* for mlkem512_check_pk from mlkem-native's portable C implementation       *)
-(* compiled by clang 17 with -O3 (see mlkem_native/README.md). It decodes    *)
+(* compiled by clang 17 with -O3 (see mlkem/arm/README.md). It decodes       *)
 (* the vector of the key from its first 768 bytes into a buffer on the       *)
 (* stack, reduces it, encodes it again into another buffer, compares the     *)
 (* result in constant time with the key, and zeroes the buffers with memset. *)
@@ -18,7 +18,7 @@
 (* frame below the incoming stack pointer. It is verified in the whole image *)
 (* (see libmlkem.ml), using the theorems for mlkem512_polyvec_frombytes,     *)
 (* mlkem512_polyvec_reduce and mlkem512_polyvec_tobytes in the image and     *)
-(* assuming the contracts for memset in utils/mlkem_native_libc.ml.          *)
+(* assuming the contracts for memset in lib/arm/mlkem_native_libc.ml.        *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;

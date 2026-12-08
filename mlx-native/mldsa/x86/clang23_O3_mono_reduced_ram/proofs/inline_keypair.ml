@@ -27,8 +27,8 @@ let has_sub s t = can (find_term (fun u -> u = s)) t;;
 (* and the padding are put into it with stores of 16, 8 and 1 bytes, it is   *)
 (* permuted, its first 128 bytes are copied to rsp0 + 0x160 (rho, rho' and   *)
 (* the key) and it is zeroed again. The lemmas for the bytes of M in memory  *)
-(* and for the state as a chain of pieces are those of inline_pu.ml          *)
-(* (x86-A), for a 34-byte input of SHAKE256 instead of SHAKE128.             *)
+(* and for the state as a chain of pieces are those of inline_pu.ml, for a   *)
+(* 34-byte input of SHAKE256 instead of SHAKE128.                            *)
 (* ------------------------------------------------------------------------- *)
 
 let KP_PTR_ADD = prove(`!b:int64 n k. word_add (word_add b (word n)) (word k) = word_add b (word (n + k))`,

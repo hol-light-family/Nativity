@@ -6,14 +6,14 @@
 (* ========================================================================= *)
 (* Zeroing of a buffer. This is the code for mlk_zeroize_1 from              *)
 (* mlkem-native's portable C implementation compiled by gcc 12 with -Os      *)
-(* (see mlkem_native/README.md), which zeroes the n bytes at ptr with        *)
+(* (see mlkem/arm/README.md), which zeroes the n bytes at ptr with           *)
 (* memset from the C library, called through the PLT of the image. With -Os  *)
 (* the functions of the API call it instead of zeroing inline. The image has *)
 (* eight copies of it, mlk_zeroize_1 to mlk_zeroize_8, one for each          *)
 (* translation unit of the library, which differ only in the offset of the   *)
 (* branch to the PLT; each has its own spec and proof file. It is verified   *)
 (* in the whole image (see libmlkem.ml), assuming the contracts for memset   *)
-(* in utils/mlkem_native_libc.ml.                                            *)
+(* in lib/arm/mlkem_native_libc.ml.                                          *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;

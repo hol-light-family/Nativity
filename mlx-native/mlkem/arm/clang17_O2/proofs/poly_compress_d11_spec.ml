@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Compression of a polynomial to 11 bits per coefficient. This is the code  *)
 (* for mlkem_poly_compress_d11 from mlkem-native's portable C implementation *)
-(* compiled by clang 17 with -O2 (see mlkem_native/README.md). It is         *)
+(* compiled by clang 17 with -O2 (see mlkem/arm/README.md). It is            *)
 (* verified in the whole image (see libmlkem.ml).                            *)
 (*                                                                           *)
 (* Unlike at gcc -O2, the code does not go through a temporary array on the  *)

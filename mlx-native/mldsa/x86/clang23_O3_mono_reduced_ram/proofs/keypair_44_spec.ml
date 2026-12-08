@@ -7,7 +7,7 @@
 (* Key generation with random bytes: the statement. This is the code for     *)
 (* mldsa44_keypair (mld_sign_keypair in sign.c, an external API function)    *)
 (* from mldsa-native's portable C implementation compiled by clang 23 with   *)
-(* -O3 and MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which aligns  *)
+(* -O3 and MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md), which aligns     *)
 (* its frame to 32 bytes, gets 32 random bytes with randombytes, which it    *)
 (* calls through the PLT, into a buffer on the stack, returns -3             *)
 (* (MLD_ERR_RNG_FAIL) if that fails, and otherwise generates the keys from   *)
@@ -16,8 +16,9 @@
 (* end. It is verified in the whole image (see libmldsa.ml), using the       *)
 (* theorem for the callee and the contracts memset_full_contract,            *)
 (* memcpy_full_contract and randombytes_safety_contract of                   *)
-(* utils/mldsa_native_libc.ml for randombytes and for the memset and memcpy  *)
-(* that the callee calls, and shown to be constant time and memory safe.     *)
+(* mldsa/x86/lib/mldsa_native_libc.ml for randombytes and for the memset and *)
+(* memcpy that the callee calls, and shown to be constant time and memory    *)
+(* safe.                                                                     *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;

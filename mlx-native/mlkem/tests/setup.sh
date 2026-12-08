@@ -19,7 +19,7 @@ fi
 git -C "$MLKEM_NATIVE" -c advice.detachedHead=false \
   checkout -q $MLKEM_NATIVE_COMMIT
 mkdir -p "$VECTORS"
-(cd "$VECTORS" && python3 "$T/fetch_vectors.py" "$MLKEM_NATIVE")
+(cd "$VECTORS" && python3 "$T/fetch_vectors.py" "$MLKEM_NATIVE" "$ACVP_TAG")
 "$T/ref.sh"
 if [ -n "${VALGRIND_PATCH:-}" ]; then
   P=$(readlink -f "$VALGRIND_PATCH")

@@ -8,7 +8,7 @@
 (* is the code for mldsa_poly_pointwise_montgomery                           *)
 (* (mld_poly_pointwise_montgomery in poly.c, which calls the _c version)     *)
 (* from mldsa-native's portable C implementation compiled by gcc 12 with -O2 *)
-(* (see mldsa_native/README.md), which computes one coefficient at a time,   *)
+(* (see mldsa/x86/README.md), which computes one coefficient at a time,      *)
 (* with the multiplication by q done with shifts. It is verified in the      *)
 (* whole image (see libmldsa.ml) against mld_poly_pointwise_montgomery of    *)
 (* mldsa/model/mldsa_native_poly.ml, and shown to be constant time and       *)

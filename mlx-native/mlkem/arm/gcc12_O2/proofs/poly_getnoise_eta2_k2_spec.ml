@@ -7,7 +7,7 @@
 (* Sampling of a noise polynomial with eta = 2 from a seed and a nonce. This *)
 (* is the code for mlkem512_poly_getnoise_eta2 from mlkem-native's portable  *)
 (* C implementation compiled by gcc 12 with -O2 (see                         *)
-(* mlkem_native/README.md), which computes 128 bytes of SHAKE256 of the seed *)
+(* mlkem/arm/README.md), which computes 128 bytes of SHAKE256 of the seed    *)
 (* and the nonce into a buffer on the stack, applies mlkem_poly_cbd2 to them *)
 (* and zeroes the buffer. It is verified in the whole image (see             *)
 (* libmlkem.ml), using the theorems for mlkem_shake256                       *)

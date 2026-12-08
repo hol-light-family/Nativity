@@ -13,7 +13,7 @@
 (* aligns its frame to 32 bytes with AND RSP,-32 after saving five           *)
 (* registers, so that the context and the buffer are at fixed offsets from   *)
 (* bot, the bottom of the aligned part of the frame (see                     *)
-(* utils/mldsa_native_realign.ml).                                           *)
+(* mldsa/x86/lib/mldsa_native_realign.ml).                                   *)
 (* ========================================================================= *)
 
 needs "mldsa/x86/gcc12_O2/proofs/poly_uniform_spec.ml";;

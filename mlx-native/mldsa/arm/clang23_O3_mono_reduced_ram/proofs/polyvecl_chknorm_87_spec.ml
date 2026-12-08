@@ -8,7 +8,7 @@
 (* for mldsa87_polyvecl_chknorm (mld_polyvecl_chknorm in polyvec.c) from     *)
 (* mldsa-native's portable C implementation compiled by clang 23 with -O3 as *)
 (* a monolithic build with MLD_CONFIG_REDUCE_RAM (see                          *)
-(* mldsa_native/README.md). Clang has inlined mld_poly_chknorm: the code is   *)
+(* mldsa/arm/README.md). Clang has inlined mld_poly_chknorm: the code is      *)
 (* 7 loops of 256 iterations, one per polynomial, each ORing the mask of a   *)
 (* coefficient into its own accumulator register; the accumulators are ORed  *)
 (* after the last loop. The function has no stack frame (its events do not   *)

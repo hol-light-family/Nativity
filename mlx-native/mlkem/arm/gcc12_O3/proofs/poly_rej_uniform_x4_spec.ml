@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Uniform sampling of four polynomials from four seeds by rejection. This   *)
 (* is the code for mlkem_poly_rej_uniform_x4 from mlkem-native's portable C  *)
-(* implementation compiled by gcc 12 with -O3 (see mlkem_native/README.md),  *)
+(* implementation compiled by gcc 12 with -O3 (see mlkem/arm/README.md),     *)
 (* which absorbs the four seeds of 34 bytes, 64 bytes apart, into a fourfold *)
 (* SHAKE128 state, squeezes three blocks of 168 bytes of each and samples    *)
 (* the coefficients below 3329 from them, and then squeezes one more block   *)
@@ -20,7 +20,7 @@
 (* mlkem_shake128x4_absorb_once, mlkem_shake128x4_squeezeblocks and          *)
 (* mlkem_shake128x4_release in the image, the theorems for the eight copies  *)
 (* of the loop proved here with the tool in rej_uniform.ml, and assuming the *)
-(* contracts for memset in utils/mlkem_native_libc.ml.                       *)
+(* contracts for memset in lib/arm/mlkem_native_libc.ml.                     *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;
@@ -1514,7 +1514,7 @@ let MLKEM_NATIVE_POLY_REJ_UNIFORM_X4_GCC12_O3_IMAGE_SUBROUTINE_CORRECT =
 (* ------------------------------------------------------------------------- *)
 (* Constant-time and memory safety proof, as for mlkem_poly_rej_uniform,     *)
 (* with the least k for which all four have 256 samples. It assumes the      *)
-(* combined contract for memset in utils/mlkem_native_libc_full.ml, as the   *)
+(* combined contract for memset in lib/arm/mlkem_native_libc_full.ml, as the *)
 (* combined theorem for mlkem_shake128x4_absorb_once does, which implies the *)
 (* safety contract for the other calls. The events of an iteration of loop5  *)
 (* depend on which polynomials already have 256 samples, on the exits taken  *)

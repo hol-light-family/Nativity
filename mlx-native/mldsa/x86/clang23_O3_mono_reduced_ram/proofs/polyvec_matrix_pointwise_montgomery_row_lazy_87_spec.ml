@@ -10,7 +10,7 @@
 (* (mld_polyvec_matrix_pointwise_montgomery_row_lazy in polyvec_lazy.c) from *)
 (* mldsa-native's portable C implementation compiled by clang 23 with -O3    *)
 (* and MLD_CONFIG_REDUCE_RAM (the monolithic build, see                      *)
-(* mldsa_native/README.md). It copies the seed rho from the structure        *)
+(* mldsa/x86/README.md). It copies the seed rho from the structure           *)
 (* mld_polymat_lazy at mat into a buffer of 64 bytes on the stack, samples   *)
 (* entry (i,0) of the matrix into t with mldsa_poly_uniform (with the bytes  *)
 (* 0 and i after rho) and multiplies it by polynomial 0 of v, and then for   *)

@@ -10,9 +10,9 @@
 (* output as the state of a lane after one or two permutations, the lane as  *)
 (* stored by the code, the theorems for the callees (sha3_keccak4_f1600_alt, *)
 (* mlkem_cbd2, mlkem_cbd3) in the forms a caller needs, and the tactics for  *)
-(* the simulation driver of utils/mlkem_native2_tools.ml that take each call *)
-(* as one step. As mlkem/arm/asm/lib/mlkem_native2_noise.ml for AArch64,     *)
-(* with the x86 forms of the code and the simulation.                        *)
+(* the simulation driver of mlkem/x86/asm/lib/mlkem_native2_tools.ml that    *)
+(* take each call as one step. As mlkem/arm/asm/lib/mlkem_native2_noise.ml   *)
+(* for AArch64, with the x86 forms of the code and the simulation.           *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;
@@ -504,11 +504,12 @@ let MLKEM_CBD3_SUBROUTINE_SAFE_FRAMED =
 
 (* ------------------------------------------------------------------------- *)
 (* A simulation driver for code whose control flow is fixed once its         *)
-(* parameters are, NATIVE2_RUN_TAC of utils/mlkem_native2_tools.ml, with     *)
-(* tactics for the facts it needs and for the calls. The states of the       *)
-(* Keccak lanes are kept as read (memory :> bytes(a,200)) s = val S, which   *)
-(* unlike the wbytes form the simulation keeps over other stores, and the    *)
-(* round constants and the rho tables as bytes in memory likewise.           *)
+(* parameters are, NATIVE2_RUN_TAC of                                        *)
+(* mlkem/x86/asm/lib/mlkem_native2_tools.ml, with tactics for the facts it   *)
+(* needs and for the calls. The states of the Keccak lanes are kept as read  *)
+(* (memory :> bytes(a,200)) s = val S, which unlike the wbytes form the      *)
+(* simulation keeps over other stores, and the round constants and the rho   *)
+(* tables as bytes in memory likewise.                                       *)
 (* ------------------------------------------------------------------------- *)
 
 let normalize_addr tm =

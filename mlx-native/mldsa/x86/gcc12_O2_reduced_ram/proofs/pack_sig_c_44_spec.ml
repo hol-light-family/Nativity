@@ -8,7 +8,7 @@
 (* the statement. This is the code for mldsa44_pack_sig_c                    *)
 (* (mld_pack_sig_c in packing.c) from mldsa-native's portable C              *)
 (* implementation compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM      *)
-(* (see mldsa_native/README.md), in which the call of memcpy is inlined. It  *)
+(* (see mldsa/x86/README.md), in which the call of memcpy is inlined. It     *)
 (* is verified in the whole image (see libmldsa.ml), and shown to be         *)
 (* constant time and memory safe.                                            *)
 (* ========================================================================= *)

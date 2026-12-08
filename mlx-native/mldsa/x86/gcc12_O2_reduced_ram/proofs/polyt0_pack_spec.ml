@@ -8,7 +8,7 @@
 (* statement. This is the code for mldsa_polyt0_pack                         *)
 (* (mld_polyt0_pack in poly.c) from mldsa-native's portable C implementation *)
 (* compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM                     *)
-(* (see mldsa_native/README.md), which writes 13 bytes for each 8            *)
+(* (see mldsa/x86/README.md), which writes 13 bytes for each 8               *)
 (* coefficients, as one 64-bit word, one byte and one 32-bit word. It is     *)
 (* verified in the whole image (see libmldsa.ml) against mld_polyt0_pack of  *)
 (* mldsa/model/mldsa_native_packing.ml, byte by byte. It is also shown to be *)

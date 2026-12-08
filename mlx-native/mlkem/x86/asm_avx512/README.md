@@ -27,9 +27,8 @@ link into one library and the version can be chosen at run time.
    and the Keccak-f1600 permutations below. The code is thus the same, the
    schedule of the Keccak work over the lanes included, except for the
    permutations it calls.
- - Two Keccak-f1600 permutations with AVX-512VL, generated (from a script
-   kept outside the repository, like the prototypes measured for the
-   design): `sha3_keccak4_f1600_avx512`, a drop-in for
+ - Two Keccak-f1600 permutations with AVX-512VL:
+   `sha3_keccak4_f1600_avx512`, a drop-in for
    `sha3_keccak4_f1600_alt` (four separate states, transposed into and out
    of 25 ymm registers), and `sha3_keccak_f1600_avx512`, a drop-in for
    `sha3_keccak_f1600` (one state, a lane in each of 25 xmm registers).
@@ -51,16 +50,16 @@ or xmm registers (no zmm) and without masking: `vpternlogq`, `vprolq`,
 they use registers 16-31), `vinserti32x4`, `vextracti32x4` and `vpxorq`
 with a broadcast memory operand (`{1to4}`, `{1to2}`). The EVEX forms of
 `vpinsrq` and `vpextrq` need AVX-512DQ. All are in the x86 model, with
-the EVEX decoding and the AVX-512 instructions of #468.
+their EVEX decoding.
 
-No zmm registers are used. On the processor measured, 512-bit
+No zmm registers are used. On the processor of "Speed", 512-bit
 instructions together with the 256-bit integer multiplications of the
 arithmetic kernels, which every ML-KEM operation runs, put the core at
 its lowest AVX frequency licence (2.39 GHz instead of 2.69 GHz), for every
-instruction around them. Earlier versions of the x1 permutation and of
-the rejection sampler on zmm registers (732 cycles against 949, and 140
-against 213 for 504 bytes) were therefore faster in cycles but slower in
-time: encapsulation and decapsulation took 7-8% longer.
+instruction around them. So an x1 permutation and a rejection sampler on
+zmm registers are faster in cycles (732 cycles against 949, and 140
+against 213 for 504 bytes) but slower in time: with them, encapsulation
+and decapsulation take 7-8% longer.
 
 ## Building and the image
 
@@ -128,15 +127,7 @@ proof file.
 They are the same theorems as for the AVX2 version about the image of this
 one, with `ASM_AVX512` in the names
 (`MLKEM_NATIVE_ENC_DERAND_K3_ASM_AVX512_IMAGE_SUBROUTINE_CORRECT`, and
-`_FIPS203` and `_SAFE_FIPS203` from `fips203.ml`, as in `../asm`). The names
-follow the table of `../asm/README.md` with `ASM_AVX512_IMAGE` for
-`ASM_IMAGE`, from those of the files of this directory before the
-conversion, `MLKEM<n>_<F>_AVX512_SUBROUTINE_CORRECT` and `_SAFE`, e.g.
-`MLKEM768_ENC_DERAND_AVX512_SUBROUTINE_CORRECT`,
-`MLKEM_HASH_G_AVX512_SUBROUTINE_CORRECT`,
-`MLKEM_GETNOISE_AVX512_SUBROUTINE_CORRECT` and
-`MLKEM_GEN_MATRIX_AVX512_K3_NOISE_SUBROUTINE_CORRECT` (now
-`MLKEM_NATIVE_GEN_MATRIX_K3_NOISE_ASM_AVX512_IMAGE_SUBROUTINE_CORRECT`).
+`_FIPS203` and `_SAFE_FIPS203` from `fips203.ml`, as in `../asm`).
 
 - The permutations, against `keccak 24` of
   `../s2n-bignum/x86/proofs/utils/keccak_spec.ml`, with their constant-time
@@ -177,6 +168,12 @@ conversion, `MLKEM<n>_<F>_AVX512_SUBROUTINE_CORRECT` and `_SAFE`, e.g.
   weakening its own), so that the proofs of its callers are copies too; the
   theorems of this version thus have the stack bounds of the AVX2 version,
   larger than the stack use given above by up to about 800 bytes.
+
+The theorems of the API functions have the hypotheses of those of the
+AVX2 version ("Hypotheses" in `../asm/README.md`), with the same stack
+regions and `mlkem_native2_avx512_image_size` for the size of the image,
+and the same trusted base, with `mlkem_native2_avx512_image.elf` for the
+image.
 
 ## Constant time and testing
 

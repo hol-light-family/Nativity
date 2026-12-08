@@ -7,7 +7,7 @@
 (* Verifying a signature with external mu: the statement. This is the code   *)
 (* for mldsa44_verify_extmu (mld_sign_verify_extmu in sign.c, an external    *)
 (* API function) from mldsa-native's portable C implementation compiled by   *)
-(* gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md),   *)
+(* gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see mldsa/x86/README.md),      *)
 (* which verifies with the given mu by a call of mldsa44_verify_internal     *)
 (* with mlen = 64, pre = NULL, prelen = 0 and ext = 1, its seventh argument, *)
 (* which it pushes on the stack. It is verified in the whole image (see      *)

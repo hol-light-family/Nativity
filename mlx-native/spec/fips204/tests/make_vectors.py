@@ -7,26 +7,35 @@
 #
 # Usage: python3 make_vectors.py ACVPDIR OUTDIR
 #
-# where ACVPDIR has the directories ML-DSA-keyGen-FIPS204,
-# ML-DSA-sigGen-FIPS204 and ML-DSA-sigVer-FIPS204, each with prompt.json
-# and expectedResults.json. For each parameter set this takes the first
-# keyGen test case; the deterministic sigGen test case of the internal
-# interface (with a message, not an external mu) listed in SIGGEN below;
-# and the accepted and rejected sigVer test cases of the internal
-# interface listed in SIGVER below. The signing cases were chosen with the
-# Python transcription ref_mldsa.py so that some attempts are rejected,
-# for each of the two reasons that occur (the norm of z and the low bits),
-# and the number of attempts is recorded in the file.
+# where ACVPDIR has the files of acvp_files.py: prompt.json and
+# expectedResults.json of ML-DSA-keyGen-FIPS204, ML-DSA-sigGen-FIPS204 and
+# ML-DSA-sigVer-FIPS204. For each parameter set N = 44, 65, 87 this takes
+# these test cases, using the Python transcription ref_mldsa.py:
+#
+#  - keygenN: the first keyGen test case.
+#  - signN: among the deterministic sigGen test cases of the internal
+#    interface with a message (not an external mu) whose signing has an
+#    attempt rejected by the bound on z and one rejected by the low bits of
+#    r, the first one with the fewest attempts. So the KAT proves both
+#    kinds of rejection, with as few attempts as that allows. (The other
+#    two checks, of ct0 and of the number of hints, reject very rarely.)
+#  - verifyN_valid: the first accepted sigVer test case of the internal
+#    interface with a message.
+#  - verifyN_reject: the first rejected one whose hint unpacks and whose
+#    z is within the bound, so that only the final comparison of the
+#    challenge hashes rejects it and the KAT evaluates every step of
+#    verification.
+#
+# The number of signing attempts and the checks that reject them are
+# recorded in the file. The script checks the expected results of these
+# test cases with ref_mldsa.py. Unless the JSON files give exactly one
+# test case for each of keygenN, signN, verifyN_valid and verifyN_reject,
+# it fails and writes nothing.
 
-import json, os, sys
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import acvp_files
 import ref_mldsa as R
-
-# tcId of the sigGen and sigVer test cases used, by parameter set.
-
-SIGGEN = {'ML-DSA-44': 113, 'ML-DSA-65': 143, 'ML-DSA-87': 169}
-SIGVER = {'ML-DSA-44': (116, 120), 'ML-DSA-65': (146, 137),
-          'ML-DSA-87': (168, 171)}
 
 # Explicit byte lists, at most 79 columns with the indentation used below
 # and room for the closing ]:byte list`]; on the last line.
@@ -47,12 +56,11 @@ def hol_bytes(h):
     lines.append(cur.rstrip())
     return '`[' + '\n      '.join(lines) + ']:byte list`'
 
-def write(outdir, name, comments, fields):
+def write(outdir, name, source, comments, fields):
+    # SOURCE: the name of the ACVP files, the tgId and the tcId
     with open(os.path.join(outdir, name + '.ml'), 'w') as f:
-        f.write('(*\n * Copyright Amazon.com, Inc. or its affiliates. '
-                'All Rights Reserved.\n'
-                ' * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0\n'
-                ' *)\n\n')
+        f.write(acvp_files.vectors_header(
+            *source, 'spec/fips204/tests/make_vectors.py'))
         for c in comments:
             f.write('(* %s *)\n' % c.ljust(73))
         f.write('\nmldsa_kat_vector "%s"\n [' % name)
@@ -60,7 +68,11 @@ def write(outdir, name, comments, fields):
         f.write('];;\n')
 
 def attempts(P, sk, mu, rnd):
-    # The number of signing attempts, from the Python transcription.
+    # The signature, and for each signing attempt before the accepted one
+    # the first check of FIPS 204 Algorithm 7 that rejects it: 'z' (the
+    # bound on z), 'r0' (the low bits of r), 'ct0' (the bound on ct0) or
+    # 'hints' (the number of hints). R.sign_attempt decides which attempts
+    # are rejected; the checks are repeated here only to say why.
     k, l, eta, tau, lam, g1, g2, omega = P
     c = R.bitlen(2 * eta)
     rho, key = sk[0:32], sk[32:64]
@@ -75,25 +87,70 @@ def attempts(P, sk, mu, rnd):
           for i in range(k)]
     rhopp = R.H(bytes(key) + bytes(rnd) + bytes(mu), 64)
     A = [[R.expand_a(rho, i, j) for j in range(l)] for i in range(k)]
-    n = 0
-    while R.sign_attempt(P, A, s1, s2, t0, mu, rhopp, l * n) is None:
-        n += 1
-    return n + 1
+    beta = tau * eta
+    why = []
+    while True:
+        kappa = l * len(why)
+        sg = R.sign_attempt(P, A, s1, s2, t0, mu, rhopp, kappa)
+        if sg is not None:
+            return sg, why
+        y = [R.expand_mask(g1, rhopp, kappa, i) for i in range(l)]
+        w = [R.rdot(A[i], y) for i in range(k)]
+        w1 = lambda n: R.highbits(g2, w[n // 256][n % 256])
+        ct = R.H(bytes(mu) + R.encode(R.bitlen((R.Q - 1) // (2 * g2) - 1),
+                                      256 * k, w1), lam // 4)
+        cc = R.sample_in_ball(tau, ct)
+        z = [R.radd(y[i], R.rmul(cc, s1[i])) for i in range(l)]
+        r = [R.rsub(w[i], R.rmul(cc, s2[i])) for i in range(k)]
+        ct0 = [R.rmul(cc, t0[i]) for i in range(k)]
+        if not R.vec_norm_lt(l, g1 - beta, z):
+            why.append('z')
+        elif not all(abs(R.lowbits(g2, x)) < g2 - beta
+                     for ri in r for x in ri):
+            why.append('r0')
+        elif not R.vec_norm_lt(k, g2, ct0):
+            why.append('ct0')
+        else:
+            why.append('hints')
+
+def rejection(P, pk, sg):
+    # For a public key and signature that R.verify_internal rejects, the
+    # first step of FIPS 204 Algorithm 8 that rejects them: 'length' (of
+    # pk or sg), 'hint' (the hint does not unpack), 'z' (z is not within
+    # the bound) or 'ct' (the challenge hashes differ).
+    k, l, eta, tau, lam, g1, g2, omega = P
+    c = 1 + R.bitlen(g1 - 1)
+    if (len(pk) != 32 + 320 * k or
+        len(sg) != lam // 4 + 32 * c * l + omega + k):
+        return 'length'
+    zb = R.slice_(lam // 4, 32 * c * l, sg)
+    hb = R.slice_(lam // 4 + 32 * c * l, omega + k, sg)
+    if R.hintbitunpack(k, omega, hb) is None:
+        return 'hint'
+    z = [R.poly(lambda j, i=i: g1 - R.field(c, zb, 256 * i + j))
+         for i in range(l)]
+    if not R.vec_norm_lt(l, g1 - tau * eta, z):
+        return 'z'
+    return 'ct'
 
 def main(acvp, outdir):
     def load(name):
-        d = os.path.join(acvp, name)
-        p = json.load(open(os.path.join(d, 'prompt.json')))
-        e = json.load(open(os.path.join(d, 'expectedResults.json')))
+        p = acvp_files.load(acvp, name + '/prompt.json')
+        e = acvp_files.load(acvp, name + '/expectedResults.json')
         res = {(g['tgId'], t['tcId']): t
                for g in e['testGroups'] for t in g['tests']}
         return p, res
     n = lambda ps: ps.split('-')[-1]
+    out = []   # the arguments of write for each file, written at the end
+    queue = lambda *args: out.append(args)
     p, res = load('ML-DSA-keyGen-FIPS204')
     for g in p['testGroups']:
         ps = g['parameterSet']
         t = g['tests'][0]; e = res[(g['tgId'], t['tcId'])]
-        write(outdir, 'keygen' + n(ps),
+        assert (R.keygen_internal(R.PARAMS[ps], bytes.fromhex(t['seed'])) ==
+                (bytes.fromhex(e['pk']), bytes.fromhex(e['sk'])))
+        queue(outdir, 'keygen' + n(ps),
+              ('ML-DSA-keyGen-FIPS204', g['tgId'], t['tcId']),
               ['ACVP keyGen, %s, tgId %d tcId %d' % (ps, g['tgId'], t['tcId'])],
               [('xi', hol_bytes(t['seed'])), ('pk', hol_bytes(e['pk'])),
                ('sk', hol_bytes(e['sk']))])
@@ -103,46 +160,74 @@ def main(acvp, outdir):
         if not (g['deterministic'] and g['signatureInterface'] == 'internal'
                 and not g.get('externalMu')):
             continue
+        P = R.PARAMS[ps]
+        rnd = bytes(32)
+        best = None
         for t in g['tests']:
-            if t['tcId'] != SIGGEN[ps]:
-                continue
             e = res[(g['tgId'], t['tcId'])]
-            P = R.PARAMS[ps]
             sk, m = bytes.fromhex(t['sk']), bytes.fromhex(t['message'])
-            rnd = bytes(32)
-            sg = R.sign_internal(P, sk, m, rnd)
-            assert sg == bytes.fromhex(e['signature'])
             mu = R.H(R.slice_(64, 64, sk) + m, 64)
-            write(outdir, 'sign' + n(ps),
-                  ['ACVP sigGen, %s, internal interface, deterministic,'
-                   % ps, 'tgId %d tcId %d, %d signing attempts'
-                   % (g['tgId'], t['tcId'], attempts(P, sk, mu, rnd))],
-                  [('sk', hol_bytes(t['sk'])), ('m', hol_bytes(t['message'])),
-                   ('rnd', hol_bytes(rnd.hex())),
-                   ('sg', hol_bytes(e['signature']))])
+            sg, why = attempts(P, sk, mu, rnd)
+            assert sg == bytes.fromhex(e['signature'])
+            if ('z' in why and 'r0' in why and
+                (best is None or len(why) < len(best[1]))):
+                best = t, why
+        if best is None:
+            continue
+        t, why = best
+        e = res[(g['tgId'], t['tcId'])]
+        queue(outdir, 'sign' + n(ps),
+              ('ML-DSA-sigGen-FIPS204', g['tgId'], t['tcId']),
+              ['ACVP sigGen, %s, internal interface, deterministic,' % ps,
+               'tgId %d tcId %d, %d signing attempts'
+               % (g['tgId'], t['tcId'], len(why) + 1),
+               'attempts rejected by the check of: %s' % ', '.join(why)],
+              [('sk', hol_bytes(t['sk'])), ('m', hol_bytes(t['message'])),
+               ('rnd', hol_bytes(rnd.hex())),
+               ('sg', hol_bytes(e['signature']))])
     p, res = load('ML-DSA-sigVer-FIPS204')
     for g in p['testGroups']:
         ps = g['parameterSet']
         if not (g['signatureInterface'] == 'internal'
                 and not g.get('externalMu')):
             continue
+        P = R.PARAMS[ps]
+        done = set()
         for t in g['tests']:
-            if t['tcId'] not in SIGVER[ps]:
-                continue
             e = res[(g['tgId'], t['tcId'])]
-            P = R.PARAMS[ps]
-            ok = R.verify_internal(P, bytes.fromhex(t['pk']),
-                                   bytes.fromhex(t['message']),
-                                   bytes.fromhex(t['signature']))
+            pk, sg = bytes.fromhex(t['pk']), bytes.fromhex(t['signature'])
+            ok = R.verify_internal(P, pk, bytes.fromhex(t['message']), sg)
             assert ok == e['testPassed']
             kind = 'valid' if ok else 'reject'
-            write(outdir, 'verify%s_%s' % (n(ps), kind),
+            if kind in done or not ok and rejection(P, pk, sg) != 'ct':
+                continue
+            done.add(kind)
+            queue(outdir, 'verify%s_%s' % (n(ps), kind),
+                  ('ML-DSA-sigVer-FIPS204', g['tgId'], t['tcId']),
                   ['ACVP sigVer, %s, internal interface, tgId %d tcId %d'
                    % (ps, g['tgId'], t['tcId']),
-                   'expected result: %s' % ('accepted' if ok else 'rejected')],
+                   'expected result: %s' % (
+                       'accepted' if ok else
+                       'rejected by the comparison of the challenge hashes')],
                   [('pk', hol_bytes(t['pk'])), ('m', hol_bytes(t['message'])),
                    ('sg', hol_bytes(t['signature'])),
                    ('ok', '`T`' if ok else '`F`')])
+            if len(done) == 2:
+                break
+    names = sorted(args[1] for args in out)
+    want = sorted(f % k for k in ('44', '65', '87')
+                  for f in ('keygen%s', 'sign%s', 'verify%s_valid',
+                            'verify%s_reject'))
+    if names != want:
+        sys.exit('make_vectors.py: not one test case for each file, '
+                 'nothing written; missing: %s; more than one: %s; '
+                 'unexpected: %s' % (
+                     ' '.join(sorted(set(want) - set(names))) or '-',
+                     ' '.join(sorted(set(x for x in names
+                                         if names.count(x) > 1))) or '-',
+                     ' '.join(sorted(set(names) - set(want))) or '-'))
+    for args in out:
+        write(*args)
 
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2])

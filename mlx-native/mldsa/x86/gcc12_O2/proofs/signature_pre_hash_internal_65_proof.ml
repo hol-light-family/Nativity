@@ -19,17 +19,17 @@ let SPHI65_EXEC =
 (* The frame. After REPEAT_GEN_AND_OFFSET_STACKPTR_TAC, stackpointer is the  *)
 (* bottom of the 73532 bytes of stack below the return address, at           *)
 (* stackpointer + 73532, with sk and hashalg above it; the code first aligns *)
-(* RSP to 32 bytes, at bot + 73501 (see utils/mldsa_native_realign.ml), with *)
-(* R10 keeping the original RSP + 8, and then pushes a copy of the return    *)
-(* address, RBP (at bot + 73485, the frame pointer), R14, R13, R12, R10 and  *)
-(* RBX, and reserves the prefix, at bot + 73085 with RSP. The call of the    *)
-(* prefix has its return address at bot + 73077 (its frame the 64 bytes      *)
-(* below it), and that of mldsa65_signature_internal, above its two          *)
-(* arguments on the stack (sk and ext = 0), at bot + 73061, its frame the    *)
-(* 73061 bytes at bot. The events before a call are functions of the         *)
-(* variables SPHI65_VARS, with bot, which REALIGN_UNBOT_TAC expands at the   *)
-(* end. HA, PLEN and PRE are replaced by their definitions, the length       *)
-(* SPHI65_PLEN and the prefix SPHI65_PRE.                                    *)
+(* RSP to 32 bytes, at bot + 73501 (see                                      *)
+(* mldsa/x86/lib/mldsa_native_realign.ml), with R10 keeping the original RSP *)
+(* + 8, and then pushes a copy of the return address, RBP (at bot + 73485,   *)
+(* the frame pointer), R14, R13, R12, R10 and RBX, and reserves the prefix,  *)
+(* at bot + 73085 with RSP. The call of the prefix has its return address at *)
+(* bot + 73077 (its frame the 64 bytes below it), and that of                *)
+(* mldsa65_signature_internal, above its two arguments on the stack (sk and  *)
+(* ext = 0), at bot + 73061, its frame the 73061 bytes at bot. The events    *)
+(* before a call are functions of the variables SPHI65_VARS, with bot, which *)
+(* REALIGN_UNBOT_TAC expands at the end. HA, PLEN and PRE are replaced by    *)
+(* their definitions, the length SPHI65_PLEN and the prefix SPHI65_PRE.      *)
 (* ------------------------------------------------------------------------- *)
 
 let SPHI65_VARS =
@@ -61,7 +61,7 @@ let SPHI65_LE =
 let SPHI65_R_TAC j = X86_STEPS_TAC SPHI65_EXEC (j--(j + 14));;
 
 (*** From join2 at step k: the zeroing of the signature (see               ***)
-(*** utils/mldsa_native_signing.ml), and then join3                        ***)
+(*** mldsa/x86/lib/mldsa_native_signing.ml), and then join3                ***)
 
 let SPHI65_Z_TAC k =
   X86_STEPS_TAC SPHI65_EXEC (k--(k + 8)) THEN

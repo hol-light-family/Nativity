@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Uniform rejection sampling for ML-KEM, as inlined by gcc 12 with -O3.     *)
 (* At -O2 the sampling is the function mlk_rej_uniform_c.constprop.0 (see    *)
-(* mlkem_native/README.md), but at -O3 gcc inlines it into its callers,      *)
+(* mlkem/arm/README.md), but at -O3 gcc inlines it into its callers,         *)
 (* mlkem_poly_rej_uniform and mlkem_poly_rej_uniform_x4, which contain ten   *)
 (* copies of its loop with different registers and slightly different       *)
 (* control flow. This file has the lemmas about the samples, as at -O2, and  *)

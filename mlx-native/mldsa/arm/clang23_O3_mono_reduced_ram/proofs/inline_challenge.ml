@@ -14,7 +14,7 @@
 (* buffer is used up. The tools here are those of the proofs of poly_uniform *)
 (* (the facts about the pieces of the state and the bytes of the seed that   *)
 (* the simulator does not derive from the 1600-bit state) and of the         *)
-(* challenge polynomial (utils/mldsa_native_challenge.ml).                   *)
+(* challenge polynomial (mldsa/arm/lib/mldsa_native_challenge.ml).           *)
 (* ========================================================================= *)
 
 

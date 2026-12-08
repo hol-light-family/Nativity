@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Uniform sampling of four polynomials from four seeds by rejection. This   *)
 (* is the code for mlkem_poly_rej_uniform_x4 from mlkem-native's portable C  *)
-(* implementation compiled by gcc 12 with -O2 (see mlkem_native/README.md),  *)
+(* implementation compiled by gcc 12 with -O2 (see mlkem/x86/README.md),     *)
 (* which absorbs the four seeds of 34 bytes, 64 bytes apart, into a fourfold *)
 (* SHAKE128 state, squeezes three blocks of 168 bytes of each and samples    *)
 (* the coefficients below 3329 from them with mlk_rej_uniform_c, and then    *)

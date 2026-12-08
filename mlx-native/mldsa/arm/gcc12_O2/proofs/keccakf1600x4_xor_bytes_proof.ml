@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The proof for mldsa_keccakf1600x4_xor_bytes (see keccakf1600x4_xor_bytes_spec.ml). *)
 (* The proof is that of the same code in the gcc12_O2 image of               *)
-(* mlkem-native (proofs/mlkem_native/gcc12_O2), with the names changed.      *)
+(* mlkem-native (mlkem/arm/gcc12_O2), with the names changed.                *)
 (* ========================================================================= *)
 
 needs "mldsa/arm/gcc12_O2/proofs/keccakf1600x4_xor_bytes_spec.ml";;

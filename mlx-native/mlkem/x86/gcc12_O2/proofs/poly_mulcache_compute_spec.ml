@@ -7,7 +7,7 @@
 (* Computation of the multiplication cache of a polynomial.                  *)
 (* This is the code for mlkem_poly_mulcache_compute from mlkem-native's      *)
 (* portable C implementation compiled by gcc 12 with -O2 (see                *)
-(* mlkem_native/README.md).                                                  *)
+(* mlkem/x86/README.md).                                                     *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;
@@ -80,7 +80,8 @@ let MLKEM_NATIVE_POLY_MULCACHE_COMPUTE_GCC12_O2_EXEC =
   X86_MK_EXEC_RULE mlkem_native_poly_mulcache_compute_gcc12_O2_mc;;
 
 (* ------------------------------------------------------------------------- *)
-(* Properties of the zetas (see utils/mlkem_native.ml for the table).        *)
+(* Properties of the zetas (see mlkem/x86/lib/mlkem_native.ml for the        *)
+(* table).                                                                   *)
 (* ------------------------------------------------------------------------- *)
 
 (*** The zetas used for the mulcache are those in the second half ***)

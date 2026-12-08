@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The hash check of an ML-KEM-1024 decapsulation key. This is the code for  *)
 (* mlkem1024_check_sk from mlkem-native's portable C implementation compiled *)
-(* by clang 17 with -O3 (see mlkem_native/README.md), which computes the     *)
+(* by clang 17 with -O3 (see mlkem/arm/README.md), which computes the        *)
 (* SHA3-256 hash of the encapsulation key in the decapsulation key into a    *)
 (* buffer on the stack, compares it in constant time with the hash stored in *)
 (* the decapsulation key, and zeroes the buffer. The specifications are      *)

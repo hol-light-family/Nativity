@@ -7,7 +7,7 @@
 (* Inverse number-theoretic transform from ML-KEM, with Montgomery           *)
 (* scaling. This is the code for mlk_poly_invntt_tomont_c from               *)
 (* mlkem-native's portable C implementation compiled by gcc 12 with -O2 as   *)
-(* one translation unit (see mlkem_native/README.md). It is the same as      *)
+(* one translation unit (see mlkem/arm/README.md). It is the same as         *)
 (* mlkem_poly_invntt_tomont of the separate -O2 build up to the allocation   *)
 (* of registers and a NOP before the first loop. Unlike the hand-written     *)
 (* kernel, it reads its own vectors of constants and table of zetas from     *)

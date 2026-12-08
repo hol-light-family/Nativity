@@ -7,7 +7,7 @@
 (* Key generation with random bytes: the statement. This is the code for     *)
 (* mldsa44_keypair (mld_sign_keypair in sign.c, an external API function)    *)
 (* from mldsa-native's portable C implementation compiled by gcc 12 with -O2 *)
-(* and MLD_CONFIG_REDUCE_RAM (see mldsa_native/README.md), which gets 32     *)
+(* and MLD_CONFIG_REDUCE_RAM (see mldsa/arm/README.md), which gets 32        *)
 (* random bytes with randombytes into a buffer on the stack, returns -3      *)
 (* (MLD_ERR_RNG_FAIL) if that fails, and otherwise generates the keys from   *)
 (* them with mldsa44_keypair_internal, and then zeroes the buffer. It is     *)

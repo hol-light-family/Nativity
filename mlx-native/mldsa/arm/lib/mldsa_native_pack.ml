@@ -62,8 +62,8 @@ let INPUT_BYTES_SPLIT_TAC (a:term) =
     MAP_EVERY STRIP_ASSUME_TAC ths);;
 
 (*** The same in a FULL proof, where the loop test is the end of the body ***)
-(*** (see utils/mldsa_native_full.ml): also the PC after the branch and   ***)
-(*** the events of the iteration                                          ***)
+(*** (see mldsa/arm/lib/mldsa_native_full.ml): also the PC after the      ***)
+(*** branch and the events of the iteration                               ***)
 
 let CHUNK_FULL_FINAL_TAC fdef (x:term) =
   ENSURES_FINAL_STATE_TAC THEN ASM_REWRITE_TAC[] THEN

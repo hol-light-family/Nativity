@@ -8,7 +8,7 @@
 (* parts: the statement. This is the code for mldsa65_poly_decompose         *)
 (* (mld_poly_decompose_c in poly_kl.c, with mld_decompose of rounding.h for  *)
 (* gamma2 = (q - 1) / 32, for ML-DSA-65) from mldsa-native's portable C      *)
-(* implementation compiled by gcc 12 with -O2 (see mldsa_native/README.md),  *)
+(* implementation compiled by gcc 12 with -O2 (see mldsa/arm/README.md),     *)
 (* which replaces each coefficient a of a0 by its low part and writes the    *)
 (* high part to a1. It is verified in the whole image (see libmldsa.ml)      *)
 (* against mld_poly_decompose_hi_32 and mld_poly_decompose_lo_32 of          *)

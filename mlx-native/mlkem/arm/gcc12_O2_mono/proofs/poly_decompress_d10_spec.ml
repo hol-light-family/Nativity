@@ -7,7 +7,7 @@
 (* Decompression of a polynomial from 10 bits per coefficient. This is the   *)
 (* code for mlk_poly_decompress_d10_c from mlkem-native's portable C         *)
 (* implementation compiled by gcc 12 with -O2 as one translation unit (see   *)
-(* mlkem_native/README.md), which is the same as mlkem_poly_decompress_d10   *)
+(* mlkem/arm/README.md), which is the same as mlkem_poly_decompress_d10      *)
 (* of the separate -O2 build except for the offset of its constant. It is    *)
 (* verified in the whole image (see libmlkem.ml), with the proof for the     *)
 (* separate -O2 build.                                                       *)

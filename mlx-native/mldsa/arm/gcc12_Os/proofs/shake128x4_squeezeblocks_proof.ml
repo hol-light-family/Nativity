@@ -6,10 +6,10 @@
 (* ========================================================================= *)
 (* The proof for mldsa_shake128x4_squeezeblocks (see                         *)
 (* shake128x4_squeezeblocks_spec.ml). The code is that of the gcc12_Os image *)
-(* of mlkem-native for mlk_keccak_squeezeblocks_x4 (proofs/mlkem_native/     *)
-(* gcc12_Os), with the rate 168 as a constant: a loop that tests nblocks at  *)
+(* of mlkem-native for mlk_keccak_squeezeblocks_x4 (mlkem/arm/gcc12_Os),     *)
+(* with the rate 168 as a constant: a loop that tests nblocks at             *)
 (* its start, whose body is the call of the permutation and the call of the  *)
-(* extraction, and the proof is adapted from that one.                       *)
+(* extraction, and the proof follows that one.                               *)
 (* ========================================================================= *)
 
 needs "mldsa/arm/gcc12_Os/proofs/shake128x4_squeezeblocks_spec.ml";;

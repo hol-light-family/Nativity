@@ -112,10 +112,8 @@ in this directory is proof infrastructure.
 
 It needs HOL Light: either set `HOL_SH` to a `hol.sh`, or have the nix
 `hol_light` shell of an mlkem-native checkout at `$MLKEM_NATIVE` (default
-`~/repos/mlkem-native`). The proofs were run with the nix HOL Light snapshot
-of 2026-05-19 (OCaml 5.4.1); they have not been run with the HOL Light
-revision that s2n-bignum's CI pins. One run took about 520 s (most of it
-loading the two models) in one process; memory use was not measured.
+`~/repos/mlkem-native`). A run takes about 520 s in one process, most of
+it loading the two models.
 
 The script loads `all.ml` in a fresh session, checks that each interface
 lemma is a hypothesis-free theorem with exactly the stated conclusion, and

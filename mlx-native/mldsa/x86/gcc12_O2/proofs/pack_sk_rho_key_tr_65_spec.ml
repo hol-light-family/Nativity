@@ -7,7 +7,7 @@
 (* Copying rho, K and tr to the start of a secret key: the statement. This   *)
 (* is the code for mldsa65_pack_sk_rho_key_tr (mld_pack_sk_rho_key_tr in     *)
 (* packing.c) from mldsa-native's portable C implementation compiled by gcc  *)
-(* 12 with -O2 (see mldsa_native/README.md), in which the three calls of     *)
+(* 12 with -O2 (see mldsa/x86/README.md), in which the three calls of        *)
 (* memcpy are inlined. It is verified in the whole image (see libmldsa.ml),  *)
 (* and shown to be constant time and memory safe.                            *)
 (* ========================================================================= *)

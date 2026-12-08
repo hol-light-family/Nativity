@@ -25,7 +25,7 @@ To regenerate the files of the build:
 python3 mldsa/arm/scripts/gen_libmldsa_s.py \
   <mldsa-native>/binaries/aarch64/reduced-ram/multilevel/gcc12/O2/libmldsa.so \
   mldsa_native_libmldsa_gcc12_O2_reduced_ram "gcc 12, -O2, reduced RAM" \
-  binaries/aarch64/reduced-ram/multilevel/gcc12/O2/libmldsa.so $PWD/s2n-bignum/include \
+  binaries/aarch64/reduced-ram/multilevel/gcc12/O2/libmldsa.so $PWD/../s2n-bignum/include \
   > mldsa/arm/gcc12_O2_reduced_ram/libmldsa.S
 python3 mldsa/arm/scripts/gen_layout.py \
   --name aarch64/reduced-ram/multilevel/gcc12/O2/libmldsa.so \
@@ -78,10 +78,16 @@ callees differ, with the offsets of the frame (`keypair_internal`,
 `pk_from_sk`, `poly_uniform_eta_4x`, the API functions). The other
 functions have new proofs with the same structure: the FULL theorem
 (correctness, constant time and memory safety), CORRECT and SAFE. The
-statements of the API functions and of their callees up to signing,
-verification and key generation are those of gcc12_O2, up to the names and
-the stack sizes, so that `fips204.ml`, `fips204_sign.ml` and
-`fips204_verify.ml` are those of gcc12_O2 with these changes.
+CORRECT statements of the API functions and of their callees up to
+signing, verification and key generation are those of gcc12_O2, up to
+the names and the stack sizes, so that `fips204.ml`, `fips204_sign.ml` and
+`fips204_verify.ml` are those of gcc12_O2 with these changes. The SAFE and
+FULL statements of the API functions also differ in the regions that the
+events may read: those of signing and verification do not have the two
+16-byte constants of `mldsa{44,65,87}_polyvecl_pointwise_acc_montgomery`
+(`_const1` and `_const2`), which is gone, and those of `keypair_internal`,
+`keypair` and `pk_from_sk` have those of `mldsa_poly_pointwise_montgomery`
+in their place.
 
 The lazy products reduce each product of a matrix entry and a polynomial
 before adding it, where the eager code adds the products and reduces

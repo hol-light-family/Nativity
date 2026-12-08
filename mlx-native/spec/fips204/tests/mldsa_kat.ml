@@ -6,16 +6,17 @@
 (* ========================================================================= *)
 (* Known-answer tests: evaluate the HOL definitions of                       *)
 (* spec/fips204/fips204.ml by proof on NIST ACVP vectors (converted to HOL   *)
-(* terms in vectors/ by make_vectors.py), and check the results against the  *)
-(* expected values. For example                                              *)
+(* terms in spec/fips204/tests/vectors/ by make_vectors.py), and check the   *)
+(* results against the expected values. For example                          *)
 (*                                                                           *)
 (*   mldsa_kat "keygen44";;                                                  *)
 (*                                                                           *)
 (* returns a theorem |- mldsa_keygen_internal mldsa44 xi = (pk,sk) with      *)
-(* explicit byte lists, and reports whether pk and sk are as expected. The   *)
-(* signing tests give |- mldsa_sign_internal mldsa44 NONE sk m rnd =        *)
-(* MLDSA_Sign_Success sg (NONE: the search of FIPS 204, without a bound on   *)
-(* the attempts) and the verification tests                                  *)
+(* explicit byte lists, and reports whether pk and sk are as expected; if    *)
+(* they are not, it fails. The signing tests give                            *)
+(* |- mldsa_sign_internal mldsa44 NONE sk m rnd = MLDSA_Sign_Success sg      *)
+(* (NONE: the search of FIPS 204, without a bound on the attempts) and the   *)
+(* verification tests                                                        *)
 (* |- mldsa_verify_internal mldsa44 pk m sg = MLDSA_Verify_Success or        *)
 (* MLDSA_Verify_Error_InvalidSignature. Each test takes from minutes to      *)
 (* hours; independent tests can be run in separate sessions.                 *)
@@ -65,6 +66,16 @@ let mldsa_kat id =
   let ok = rand(concl th) = expected && hyp th = [] in
   Printf.printf "KAT %s: %s (%.0f s)\n%!"
     id (if ok then "PASS" else "FAIL") (Sys.time() -. t0);
-  th;;
+  if ok then th else failwith ("mldsa_kat: " ^ id ^ ": unexpected result");;
 
-let mldsa_kat_all () = map mldsa_kat mldsa_kat_ids;;
+(* Run all the tests, also after one has failed, and then fail if any did.   *)
+
+let mldsa_kat_all () =
+  let run id =
+    try [mldsa_kat id]
+    with Failure s -> (Printf.printf "KAT %s: %s\n%!" id s; []) in
+  let results = map (fun id -> id,run id) mldsa_kat_ids in
+  match filter (fun (_,ths) -> ths = []) results with
+    [] -> flat (map snd results)
+  | failed -> failwith ("mldsa_kat_all: failed " ^
+                        String.concat ", " (map fst failed));;

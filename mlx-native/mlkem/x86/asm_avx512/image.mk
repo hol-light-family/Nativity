@@ -35,13 +35,13 @@ MLKEM_ASM_AVX512_IMAGE_OBJ = \
         mlkem/x86/asm/kernels/mlkem_frombytes.o \
         mlkem/x86/asm/kernels/mlkem_frommsg.o \
         mlkem/x86/asm/kernels/mlkem_intt.o \
-        s2n-bignum/x86/mlkem/mlkem_mulcache_compute.o \
+        $(S2N)/x86/mlkem/mlkem_mulcache_compute.o \
         mlkem/x86/asm/kernels/mlkem_ntt.o \
         mlkem/x86/asm/kernels/mlkem_reduce.o \
         mlkem/x86/asm/kernels/mlkem_rej_uniform_alt_VARIABLE_TIME.o \
         mlkem/x86/asm/kernels/mlkem_sub_reduce.o \
-        s2n-bignum/x86/mlkem/mlkem_tobytes.o \
-        s2n-bignum/x86/mlkem/mlkem_tomont.o \
+        $(S2N)/x86/mlkem/mlkem_tobytes.o \
+        $(S2N)/x86/mlkem/mlkem_tomont.o \
         mlkem/x86/asm/kernels/mlkem_tomsg.o \
         mlkem/x86/asm/kernels/mlkem_unpack.o \
         mlkem/x86/asm_avx512/sha3_keccak_f1600_avx512.o \
@@ -56,11 +56,12 @@ mlkem/x86/asm_avx512/mlkem_native2_avx512_image.elf: $(MLKEM_ASM_AVX512_IMAGE_OB
 	$(X86_LINK) --no-relax -e 0 -T mlkem/x86/asm_avx512/mlkem_native2_avx512_image.ld \
 	  -o $@ $(MLKEM_ASM_AVX512_IMAGE_OBJ)
 
-# The AVX-512 version is assembled from the sources of ../asm, with the
+# The AVX-512 version is assembled from the sources of mlkem/x86/asm, with the
 # names of its mlkem_native2_names.h
 
 MLKEM_ASM_AVX512_N2_DEPS = mlkem/x86/asm/mlkem_native2_consts.h \
-                           mlkem/x86/asm/mlkem_native2_names.h
+                           mlkem/x86/asm/mlkem_native2_names.h \
+                           mlkem/x86/asm/mlkem_native2_macros.h
 mlkem/x86/asm_avx512/mlkem512_avx512.o mlkem/x86/asm_avx512/mlkem768_avx512.o \
 mlkem/x86/asm_avx512/mlkem1024_avx512.o: mlkem/x86/asm/mlkem_kem_template.S \
                                          $(MLKEM_ASM_AVX512_N2_DEPS)
@@ -77,4 +78,4 @@ MLKEM_ASM_AVX512_PROOF_TARGETS = $(filter-out mlkem/x86/asm_avx512/kernels/%, \
                                    $(filter mlkem/x86/asm_avx512/%, $(MLKEM_PROOFS:=.native)))
 $(MLKEM_ASM_AVX512_PROOF_TARGETS): \
   mlkem/x86/asm_avx512/mlkem_native2_avx512_image.elf \
-  $(filter mlkem/x86/asm/kernels/% s2n-bignum/%, $(MLKEM_ASM_AVX512_IMAGE_OBJ:.o=.obj))
+  $(filter mlkem/x86/asm/kernels/% $(S2N)/%, $(MLKEM_ASM_AVX512_IMAGE_OBJ:.o=.obj))

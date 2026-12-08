@@ -7,7 +7,7 @@
 (* Packing the hints of a signature: the statement. This is the code for     *)
 (* mldsa44_pack_sig_h (mld_pack_sig_h in packing.c) from mldsa-native's      *)
 (* portable C implementation compiled by gcc 12 with -Os (see                *)
-(* mldsa_native/README.md): for each of the 4 polynomials it unpacks w1 into *)
+(* mldsa/arm/README.md): for each of the 4 polynomials it unpacks w1 into    *)
 (* the scratch polynomial with mldsa_polyw1_unpack_88 and records the        *)
 (* coefficients with a hint, from w0 and w1, in the 84 bytes of the hints    *)
 (* (at offset 2336 of the signature), returning -1 if there are more than 80 *)
@@ -18,7 +18,7 @@
 (* with events depending on w0 and w1, which the caller declassifies. The    *)
 (* code zeroes the hints with memset from the C library, called through the  *)
 (* PLT of the image, so the statements assume the combined contract          *)
-(* memset_full_contract of utils/mlkem_native_libc_full.ml, with the GOT     *)
+(* memset_full_contract of lib/arm/mlkem_native_libc_full.ml, with the GOT   *)
 (* entry of memset and the memory (ea,el) that memset reads and keeps.       *)
 (* ========================================================================= *)
 

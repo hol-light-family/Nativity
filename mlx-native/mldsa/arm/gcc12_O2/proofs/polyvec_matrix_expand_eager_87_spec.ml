@@ -7,7 +7,7 @@
 (* Expansion of the matrix from rho: the statement. This is the code for     *)
 (* mldsa87_polyvec_matrix_expand_eager (mld_polyvec_matrix_expand_eager in   *)
 (* polyvec_lazy.c) from mldsa-native's portable C implementation compiled by *)
-(* gcc 12 with -O2 (see mldsa_native/README.md), which copies rho into four  *)
+(* gcc 12 with -O2 (see mldsa/arm/README.md), which copies rho into four     *)
 (* seed buffers on the stack and samples the 56 entries four at a time with  *)
 (* mldsa_poly_uniform_4x, appending j and i to rho for entry (i,j), before   *)
 (* zeroing the buffers. It is verified in the whole image (see libmldsa.ml)  *)

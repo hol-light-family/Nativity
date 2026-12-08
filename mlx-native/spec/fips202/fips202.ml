@@ -49,7 +49,8 @@ let keccak_theta = new_definition
             (word_xor (c((x + 4) MOD 5)) (word_rol (c((x + 1) MOD 5)) 1))`;;
 
 (* The rotation offsets of FIPS 202 Table 2 (reduced mod 64), in the order   *)
-(* x + 5 * y; properties/keccak_rho_offsets.ml relates them to Alg. 2.      *)
+(* x + 5 * y; spec/fips202/properties/keccak_rho_offsets.ml relates them to *)
+(* Alg. 2.                                                                  *)
 
 let keccak_rho_offset = new_definition
  `keccak_rho_offset x y =

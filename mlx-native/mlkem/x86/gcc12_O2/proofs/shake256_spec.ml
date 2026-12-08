@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* SHAKE256 with an output of any length. This is the code for               *)
 (* mlkem_shake256 from mlkem-native's portable C implementation compiled by  *)
-(* gcc 12 with -O2 (see mlkem_native/README.md), which absorbs the input     *)
+(* gcc 12 with -O2 (see mlkem/x86/README.md), which absorbs the input        *)
 (* into a state on the stack with mlk_keccak_absorb_once, and then for each  *)
 (* block of the output permutes the state and extracts up to 136 bytes of    *)
 (* it, the rate of SHAKE256, before zeroing the state with REP STOSQ. It is  *)

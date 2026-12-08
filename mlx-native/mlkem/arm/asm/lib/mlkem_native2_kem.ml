@@ -11,7 +11,7 @@
 (* (the calls of the kernels as single steps with their results as ghost     *)
 (* functions for the coefficients, and the loops as lemmas), and the proofs  *)
 (* for a parameter set from the results of K-PKE in                          *)
-(* utils/mlkem_native2_kpke.ml.                                              *)
+(* mlkem/arm/asm/lib/mlkem_native2_kpke.ml.                                  *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;

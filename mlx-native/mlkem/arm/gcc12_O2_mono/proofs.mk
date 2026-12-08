@@ -80,27 +80,32 @@ mlkem/arm/gcc12_O2_mono/fips203.native: \
   mlkem/arm/gcc12_O2_mono/proofs/enc_derand_k2_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/enc_k2_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/dec_k2_spec.ml \
+  mlkem/arm/gcc12_O2_mono/proofs/check_pk_k2_spec.ml \
+  mlkem/arm/gcc12_O2_mono/proofs/check_sk_k2_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/keypair_derand_k3_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/keypair_k3_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/enc_derand_k3_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/enc_k3_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/dec_k3_spec.ml \
+  mlkem/arm/gcc12_O2_mono/proofs/check_pk_k3_spec.ml \
+  mlkem/arm/gcc12_O2_mono/proofs/check_sk_k3_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/keypair_derand_k4_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/keypair_k4_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/enc_derand_k4_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/enc_k4_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/dec_k4_spec.ml \
+  mlkem/arm/gcc12_O2_mono/proofs/check_pk_k4_spec.ml \
+  mlkem/arm/gcc12_O2_mono/proofs/check_sk_k4_spec.ml \
   mlkem/lib/mlkem_native_fips203_terminates.ml \
+  mlkem/lib/mlkem_native_fips203_checks.ml \
   lib/relative.ml \
   mlkem/arm/gcc12_O2_mono/proofs/indcpa_keypair_derand_k2_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/sha3_256_spec.ml \
   mlkem/arm/lib/mlkem_native_kem.ml \
   ../s2n-bignum/arm/proofs/consttime.ml \
   ../s2n-bignum/arm/proofs/subroutine_signatures.ml \
-  mlkem/arm/gcc12_O2_mono/proofs/check_pk_k2_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/sha3_512_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/indcpa_enc_k2_spec.ml \
-  mlkem/arm/gcc12_O2_mono/proofs/check_sk_k2_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/shake256_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/poly_decompress_d10_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/poly_decompress_d4_spec.ml \
@@ -113,15 +118,15 @@ mlkem/arm/gcc12_O2_mono/fips203.native: \
   mlkem/arm/gcc12_O2_mono/proofs/poly_tomsg_spec.ml \
   mlkem/arm/lib/indcpa_inline.ml \
   mlkem/arm/lib/inline_loops.ml \
+  lib/arm/mlkem_native_libc.ml \
+  mlkem/arm/lib/polyvec_inline.ml \
+  mlkem/arm/gcc12_O2_mono/proofs/poly_tobytes_spec.ml \
+  mlkem/arm/gcc12_O2_mono/libmlkem.ml \
   mlkem/arm/gcc12_O2_mono/proofs/indcpa_keypair_derand_k3_spec.ml \
-  mlkem/arm/gcc12_O2_mono/proofs/check_pk_k3_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/indcpa_enc_k3_spec.ml \
-  mlkem/arm/gcc12_O2_mono/proofs/check_sk_k3_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/basemul_k3_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/indcpa_keypair_derand_k4_spec.ml \
-  mlkem/arm/gcc12_O2_mono/proofs/check_pk_k4_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/indcpa_enc_k4_spec.ml \
-  mlkem/arm/gcc12_O2_mono/proofs/check_sk_k4_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/basemul_k4_spec.ml \
   mlkem/lib/mlkem_native_fips203.ml \
   spec/fips203/properties/terminates.ml \
@@ -129,16 +134,12 @@ mlkem/arm/gcc12_O2_mono/fips203.native: \
   mlkem/arm/gcc12_O2_mono/proofs/gen_matrix_k2_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/shake256x4_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/poly_cbd3_spec.ml \
-  mlkem/arm/gcc12_O2_mono/proofs/poly_tobytes_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/keccak_absorb_once_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/keccakf1600_permute_spec.ml \
-  mlkem/arm/gcc12_O2_mono/libmlkem.ml \
   lib/layout.ml \
-  lib/arm/mlkem_native_libc.ml \
   mlkem/arm/lib/mlkem_native_fips203.ml \
   mlkem/lib/mlkem_native_kem.ml \
   ../s2n-bignum/common/consttime.ml \
-  mlkem/arm/lib/polyvec_inline.ml \
   mlkem/arm/gcc12_O2_mono/proofs/poly_frommsg_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/poly_cbd2_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/poly_getnoise_eta2_k2_spec.ml \
@@ -147,6 +148,9 @@ mlkem/arm/gcc12_O2_mono/fips203.native: \
   mlkem/arm/lib/mlkem_native.ml \
   ../s2n-bignum/common/int_linear.ml \
   mlkem/arm/lib/mlkem_native_indcpa.ml \
+  lib/arm/mlkem_native_image.ml \
+  lib/mlkem_native_libc.ml \
+  mlkem/arm/gcc12_O2_mono/layout.ml \
   mlkem/arm/gcc12_O2_mono/proofs/gen_matrix_k3_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/poly_getnoise_eta1_4x_k3_spec.ml \
   mlkem/arm/gcc12_O2_mono/proofs/gen_matrix_k4_spec.ml \
@@ -163,9 +167,6 @@ mlkem/arm/gcc12_O2_mono/fips203.native: \
   mlkem/arm/gcc12_O2_mono/proofs/keccakf1600_xor_bytes_spec.ml \
   lib/arm/keccak_fips202.ml \
   ../s2n-bignum/arm/proofs/utils/keccak_spec.ml \
-  mlkem/arm/gcc12_O2_mono/layout.ml \
-  lib/arm/mlkem_native_image.ml \
-  lib/mlkem_native_libc.ml \
   ../s2n-bignum/common/maychange.ml \
   mlkem/lib/mlkem_native.ml \
   mlkem/lib/mlkem_native_indcpa.ml \
@@ -349,6 +350,7 @@ mlkem/arm/gcc12_O2_mono/link.native: \
   mlkem/arm/lib/indcpa_inline.ml \
   mlkem/arm/lib/inline_loops.ml \
   mlkem/lib/mlkem_native_fips203_terminates.ml \
+  mlkem/lib/mlkem_native_fips203_checks.ml \
   ../s2n-bignum/common/par.ml \
   ../s2n-bignum/common/mlkem_mldsa.ml \
   mlkem/lib/mlkem_native.ml \

@@ -26,7 +26,7 @@ To regenerate the files of the build:
 python3 mldsa/arm/scripts/gen_libmldsa_s.py \
   <mldsa-native>/binaries/aarch64/multilevel/gcc12/Os/libmldsa.so \
   mldsa_native_libmldsa_gcc12_Os "gcc 12, -Os" \
-  binaries/aarch64/multilevel/gcc12/Os/libmldsa.so $PWD/s2n-bignum/include \
+  binaries/aarch64/multilevel/gcc12/Os/libmldsa.so $PWD/../s2n-bignum/include \
   > mldsa/arm/gcc12_Os/libmldsa.S
 python3 mldsa/arm/scripts/gen_layout.py \
   --name aarch64/multilevel/gcc12/Os/libmldsa.so \
@@ -70,7 +70,10 @@ does so before `libmldsa.ml`.
 One instruction of the image is not used by the other builds: UDIV, which
 divides the index of a matrix entry by the number of columns in
 `mldsa{65,87}_polyvec_matrix_expand_eager`, with the number in a register.
-It is modelled by `arm_UDIV` in `../s2n-bignum/arm/proofs/instruction.ml`.
+It is modelled by `arm_UDIV` in `../s2n-bignum/arm/proofs/instruction.ml`,
+which records the dividend and the divisor in an `EventDIV` event, so
+the SAFE and FULL theorems of the two functions cover them as they cover
+the memory accesses and branches.
 The other instructions that gcc12_O2 does not use (MVN, SXTB, MSUB, B.LE
 and STURH) are modelled as for the other builds.
 
@@ -113,9 +116,8 @@ functions and so the FIPS 204 theorems (`fips204.ml`, `fips204_sign.ml`,
 the sizes of the stack regions.
 
 The proofs of the functions that share code between parameter sets are
-the same up to the constants, layouts and registers; the files of the
-other sets were generated from one of them and then adapted. Other
-differences in the proofs:
+the same up to the constants, layouts and registers. Other differences in
+the proofs:
 
  - `keccakf1600_permute` is proved in the image, not on a separate
    object as at O2: its code is that of `mlkem_keccakf1600_permute` in the

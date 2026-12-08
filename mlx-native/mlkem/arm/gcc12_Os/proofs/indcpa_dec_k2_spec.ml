@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The decryption of K-PKE for ML-KEM-512 (FIPS 203 Algorithm 15). This is   *)
 (* the code for mlkem512_indcpa_dec from mlkem-native's portable C           *)
-(* implementation compiled by gcc 12 with -Os (see mlkem_native/README.md).  *)
+(* implementation compiled by gcc 12 with -Os (see mlkem/arm/README.md).     *)
 (* It decompresses u and v from the ciphertext, decodes the secret vector s  *)
 (* in the NTT domain from the decryption key, and writes the compression     *)
 (* with d = 1 of w = v - NTT^-1(s^T NTT(u)) as the message, zeroing its      *)
@@ -823,7 +823,6 @@ let MLKEM_NATIVE_INDCPA_DEC_K2_GCC12_OS_IMAGE_SUBROUTINE_SAFE_STMT =
                            word(pc + got_stack_chk_guard),8; guard,8;
                            word(pc + got_memset),8;
                            ea,el;
-                           word(pc + mlkem_poly_decompress_d4_consts),16;
                            word(pc + rodata_mlk_zetas),256]
                           [m,32; word_sub stackpointer (word 3744),3744]))
                  (MAYCHANGE_REGS_AND_FLAGS_PERMITTED_BY_ABI ,,

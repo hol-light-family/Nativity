@@ -7,7 +7,7 @@
 (* Initialization of a SHAKE128 context: the statement. This is the code for *)
 (* mldsa_shake128_init (mld_shake128_init in fips202.c) from mldsa-native's  *)
 (* portable C implementation compiled by gcc 12 with -O2 (see                *)
-(* mldsa_native/README.md), which sets the Keccak state, the first 200 bytes *)
+(* mldsa/arm/README.md), which sets the Keccak state, the first 200 bytes    *)
 (* of the context, and the position, the 32-bit word after it, to zero. It   *)
 (* is also shown to be constant time and memory safe.                        *)
 (* ========================================================================= *)

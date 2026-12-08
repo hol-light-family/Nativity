@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The proof for mldsa_shake256x4_absorb_once (see                           *)
 (* shake256x4_absorb_once_spec.ml): that of mlkem_shake128x4_absorb_once in  *)
-(* mlkem_native/gcc12_O3, with the rate 136 of SHAKE256 for the rate 168 of  *)
+(* mlkem/arm/gcc12_O3, with the rate 136 of SHAKE256 for the rate 168 of     *)
 (* SHAKE128: the code differs only in that constant.                         *)
 (* ========================================================================= *)
 

@@ -5,11 +5,11 @@
 
 (* ========================================================================= *)
 (* Tools for the proofs of the NTT and inverse NTT of mldsa-native's x86-64  *)
-(* code that do not depend on the build, as arm/proofs/utils/                *)
-(* mldsa_native_ntt.ml has for AArch64: the table of zetas as the bytes of   *)
-(* the read-only data, the Montgomery multiplication as the compiled code    *)
-(* does it with scalar registers, and tactics for the lemmas of their FULL   *)
-(* proofs.                                                                   *)
+(* code that do not depend on the build, as                                  *)
+(* mldsa/arm/lib/mldsa_native_ntt.ml has for AArch64: the table of zetas as  *)
+(* the bytes of the read-only data, the Montgomery multiplication as the     *)
+(* compiled code does it with scalar registers, and tactics for the lemmas   *)
+(* of their FULL proofs.                                                     *)
 (* ========================================================================= *)
 
 needs "mldsa/x86/lib/mldsa_native_full.ml";;
@@ -94,9 +94,10 @@ let NUM_ASM_ARITH_TAC =
 (* giving t, and computes p - t * Q with shifts and subtractions before      *)
 (* taking the high 32 bits. NTT_MONTRED_LANE gives the result as             *)
 (* mld_montgomery_reduce p, as PWACC_MONTRED_LANE                            *)
-(* (utils/mldsa_native_pwacc.ml) does for the multiplication of a register.  *)
-(* The 32-bit read of the stored value needs the assumption about the 64-bit *)
-(* store split into its two halves, which READ_BYTES64_SPLIT_TAC adds.       *)
+(* (mldsa/x86/lib/mldsa_native_pwacc.ml) does for the multiplication of a    *)
+(* register. The 32-bit read of the stored value needs the assumption about  *)
+(* the 64-bit store split into its two halves, which READ_BYTES64_SPLIT_TAC  *)
+(* adds.                                                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let NTT_MONTRED_LANE = prove

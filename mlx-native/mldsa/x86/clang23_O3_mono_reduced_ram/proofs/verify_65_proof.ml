@@ -18,12 +18,12 @@ needs "mldsa/x86/lib/mldsa_native_verify.ml";;
 (* stackpointer + 12540; the code pushes RBP (the frame pointer), R15, R14,  *)
 (* R13, R12 and RBX, from stackpointer + 12532 down to stackpointer + 12492, *)
 (* aligns RSP to 32 bytes, at bot + 12461 (see                               *)
-(* utils/mldsa_native_realign.ml), and reserves 416 bytes, with RSP at bot + *)
-(* 12045, ext, the seventh argument of mldsa65_verify_internal, at RSP, and  *)
-(* the prefix at bot + 12077. The call of mldsa65_verify_internal has its    *)
-(* return address at bot + 12037, its frame the 12037 bytes at bot. The      *)
-(* events before a call are functions of the variables VER65_VARS, with bot, *)
-(* which REALIGN_UNBOT_TAC expands at the end.                               *)
+(* mldsa/x86/lib/mldsa_native_realign.ml), and reserves 416 bytes, with RSP  *)
+(* at bot + 12045, ext, the seventh argument of mldsa65_verify_internal, at  *)
+(* RSP, and the prefix at bot + 12077. The call of mldsa65_verify_internal   *)
+(* has its return address at bot + 12037, its frame the 12037 bytes at bot.  *)
+(* The events before a call are functions of the variables VER65_VARS, with  *)
+(* bot, which REALIGN_UNBOT_TAC expands at the end.                          *)
 (* ------------------------------------------------------------------------- *)
 
 

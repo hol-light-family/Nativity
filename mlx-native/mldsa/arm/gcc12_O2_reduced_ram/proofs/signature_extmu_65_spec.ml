@@ -8,7 +8,7 @@
 (* for mldsa65_signature_extmu (mld_sign_signature_extmu in sign.c, an       *)
 (* external API function) from mldsa-native's portable C implementation      *)
 (* compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see                *)
-(* mldsa_native/README.md), which gets the 32 bytes of rnd with randombytes, *)
+(* mldsa/arm/README.md), which gets the 32 bytes of rnd with randombytes,    *)
 (* returning -3 if that fails, and otherwise signs with the given mu with    *)
 (* mldsa65_signature_internal, and then zeroes rnd. It is verified in the    *)
 (* whole image (see libmldsa.ml), using the theorems for the callees and the *)

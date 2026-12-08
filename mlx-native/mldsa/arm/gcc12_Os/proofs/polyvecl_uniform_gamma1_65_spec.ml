@@ -7,15 +7,15 @@
 (* Sampling of the vector y of signing: the statement. This is the code for  *)
 (* mldsa65_polyvecl_uniform_gamma1 (mld_polyvecl_uniform_gamma1 in           *)
 (* polyvec.c) from mldsa-native's portable C implementation compiled by gcc  *)
-(* 12 with -Os (see mldsa_native/README.md), which samples the first four    *)
+(* 12 with -Os (see mldsa/arm/README.md), which samples the first four       *)
 (* polynomials with mldsa65_poly_uniform_gamma1_4x, with the nonces kappa to *)
 (* kappa + 3, and the fifth with mldsa65_poly_uniform_gamma1 in a tail call, *)
 (* with kappa + 4 (all modulo 2^16, kappa being the low 16 bits of the third *)
 (* argument). It is verified in the whole image (see libmldsa.ml) against    *)
 (* mld_poly_uniform_gamma1_19 of mldsa/model/mldsa_native_sampling.ml, using *)
 (* the theorems for the callees and the contract memset_full_contract of     *)
-(* utils/mlkem_native_libc_full.ml for memset, and shown to be constant time *)
-(* and memory safe, with the events depending only on the addresses.         *)
+(* lib/arm/mlkem_native_libc_full.ml for memset, and shown to be constant    *)
+(* time and memory safe, with the events depending only on the addresses.    *)
 (* ========================================================================= *)
 
 needs "lib/arm/relative.ml";;

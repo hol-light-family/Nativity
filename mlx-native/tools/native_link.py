@@ -441,7 +441,7 @@ def main():
            '(* several domains with the parallel backend of common/par.ml (HOL_PAR=1,    *)',
            '(* S2N_PAR_DOMAINS). At the end, the theorems of the top-level functions are *)',
            '(* closed: each assumption is discharged by the theorem proved for it, so    *)',
-           '(* the theorems below have no assumptions.                                   *)',
+           '(* the theorems below have no assumptions, and no free variables.            *)',
            '(* ========================================================================= *)',
            '', 'needs "%s";;' % (RELATIVE % isa), '',
            '(* Each proof file as a functor, after the files that it loads *)', '']
@@ -499,9 +499,9 @@ def main():
     out += ['(* The contracts stated and proved, and those not proved, if any *)', '',
             'relative_report ();;', '']
     for t in job_thms:
-        out += ['let %s =' % t, '  relative_close (par_link_thm "%s");;' % t, '']
+        out += ['let %s =' % t, '  relative_close_top (par_link_thm "%s");;' % t, '']
     for t in tail_thms:
-        out += ['let %s =' % t, '  relative_close %s;;' % t, '']
+        out += ['let %s =' % t, '  relative_close_top %s;;' % t, '']
 
     full = [t for t in thms if t.endswith('_FULL') or
             (tail and t.endswith('_' + tail.upper()))]

@@ -435,7 +435,7 @@ let mldsa_verify_of_bool = new_definition
 (* Appendix C permits an implementation to do (mldsa-native makes            *)
 (* (65535 - l) DIV l attempts). As attempt n depends on kappa only modulo    *)
 (* 2^16, SOME N for N >= 65536 is the same as NONE (see                      *)
-(* properties/sign_bound.ml).                                                *)
+(* spec/fips204/properties/sign_bound.ml).                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let mldsa_attempt_allowed = define

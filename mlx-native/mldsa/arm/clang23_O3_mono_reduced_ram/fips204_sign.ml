@@ -4,8 +4,8 @@
  *)
 
 (* ========================================================================= *)
-(* The signing functions of mldsa-native in the gcc 12 -O2 reduced-RAM       *)
-(* image, stated with the FIPS 204 specification of ML-DSA in                *)
+(* The signing functions of mldsa-native in the clang 23 -O3 monolithic      *)
+(* reduced-RAM image, stated with the FIPS 204 specification of ML-DSA in    *)
 (* spec/fips204/fips204.ml. For each parameter set, the theorem              *)
 (* ..._FIPS204 of a function is its CORRECT theorem with the inputs and      *)
 (* outputs as byte strings and the signature given by FIPS 204:              *)

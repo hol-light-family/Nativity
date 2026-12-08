@@ -8,7 +8,7 @@
 (* for mldsa_shake128_squeeze (mld_shake128_squeeze in fips202.c, with       *)
 (* keccak_squeeze inlined) from mldsa-native's portable C implementation     *)
 (* compiled by gcc 12 with -O2 and MLD_CONFIG_REDUCE_RAM (see                *)
-(* mldsa_native/README.md), which copies the bytes of the state from the     *)
+(* mldsa/arm/README.md), which copies the bytes of the state from the        *)
 (* position on with mldsa_keccakf1600_extract_bytes, permuting it with       *)
 (* mldsa_keccakf1600_permute whenever the position reaches the rate 168 and  *)
 (* more bytes are wanted, and stores the new position. It is verified in the *)

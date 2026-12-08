@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Extraction of bytes from four Keccak states. This is the code for         *)
 (* mldsa_keccakf1600x4_extract_bytes from mldsa-native's portable C          *)
-(* implementation compiled by gcc 12 with -Os (see mldsa_native/README.md),  *)
+(* implementation compiled by gcc 12 with -Os (see mldsa/arm/README.md),     *)
 (* which calls mldsa_keccakf1600_extract_bytes for each of the states, the   *)
 (* last time as a tail call. It is verified in the whole image (see          *)
 (* libmldsa.ml), using the theorems for                                      *)

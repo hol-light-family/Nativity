@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* The proof for mldsa_keccakf1600x4_permute (see                            *)
 (* keccakf1600x4_permute_spec.ml). The proof is that of the same code in the *)
-(* gcc12_O2 image of mlkem-native (proofs/mlkem_native/gcc12_O2), with the   *)
+(* gcc12_O2 image of mlkem-native (mlkem/arm/gcc12_O2), with the             *)
 (* names changed.                                                            *)
 (* ========================================================================= *)
 

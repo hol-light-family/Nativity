@@ -7,7 +7,7 @@
 (* Rejection sampling of coefficients in [-4,4] from nibbles: the statement. *)
 (* This is the code for mld_rej_eta_c65 (mld_rej_eta_c in poly_kl.c with     *)
 (* MLDSA_ETA = 4, for ML-DSA-65) from mldsa-native's portable C              *)
-(* implementation compiled by gcc 12 with -O2 (see mldsa_native/README.md),  *)
+(* implementation compiled by gcc 12 with -O2 (see mldsa/x86/README.md),     *)
 (* the function mld_rej_eta_c65.constprop.0 of the binary, which the         *)
 (* compiler has specialized to the target 256 of all its calls and, as       *)
 (* buflen > 0 in all of them, does not test buflen before reading the first  *)

@@ -6,7 +6,7 @@
 (* ========================================================================= *)
 (* Conversion of a polynomial to a 32-byte message, one bit per coefficient. *)
 (* This is the code for mlkem_poly_tomsg from mlkem-native's portable C      *)
-(* implementation compiled by clang 17 with -O3 (see mlkem_native/README.md).*)
+(* implementation compiled by clang 17 with -O3 (see mlkem/arm/README.md).*)
 (* It is verified in the whole image (see libmlkem.ml).                      *)
 (*                                                                           *)
 (* The compiler has vectorized the loop completely, with 32-bit lanes,       *)

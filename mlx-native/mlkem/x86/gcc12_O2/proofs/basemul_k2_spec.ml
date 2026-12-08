@@ -7,7 +7,7 @@
 (* Scalar product of vectors of polynomials in NTT form for k = 2.           *)
 (* This is the code for mlkem512_polyvec_basemul_acc_montgomery_cached from  *)
 (* mlkem-native's portable C implementation compiled by gcc 12 with -O2      *)
-(* (see mlkem_native/README.md).                                             *)
+(* (see mlkem/x86/README.md).                                                *)
 (* ========================================================================= *)
 
 needs "lib/x86/relative.ml";;
