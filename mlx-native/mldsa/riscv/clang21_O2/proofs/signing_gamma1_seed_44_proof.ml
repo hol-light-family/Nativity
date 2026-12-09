@@ -1,0 +1,16 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mldsa/riscv/clang21_O2/proofs/signing_gamma1_seed_44_spec.ml";;
+
+let MLDSA_SIGNING_GAMMA1_INPUT = prove
+ (MLDSA_SIGNING_GAMMA1_INPUT_STMT,
+  REPEAT GEN_TAC THEN REWRITE_TAC[READ_COMPONENT_COMPOSE;BYTES16_WBYTES;VAL_READ_WBYTES] THEN
+  CONV_TAC(DEPTH_CONV DIMINDEX_CONV THENC DEPTH_CONV NUM_DIV_CONV) THEN
+  GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV) [ARITH_RULE `66=64+2`] THEN
+  REWRITE_TAC[READ_BYTES_COMBINE;ARITH_RULE `8*64=512`]);;
+
+let MLDSA_NATIVE_POLY_UNIFORM_GAMMA1_4X_44_CLANG21_O2_SEEDS  =
+  mldsa_signing_gamma1_seeds "sign_gamma1_seeds" 0x8704 false;;

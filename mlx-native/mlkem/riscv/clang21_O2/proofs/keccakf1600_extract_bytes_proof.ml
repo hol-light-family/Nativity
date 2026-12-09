@@ -1,0 +1,96 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mlkem/riscv/clang21_O2/proofs/keccakf1600_extract_bytes_spec.ml";;
+needs "mlkem/riscv/clang21_O2/keccakf1600_extract_bytes.ml";;
+needs "mlkem/riscv/lib/mlkem_native.ml";;
+needs "lib/riscv/image_exec.ml";;
+needs "mlkem/riscv/clang21_O2/proofs/keccak_state.ml";;
+needs "lib/riscv/full.ml";;
+needs "mlkem/riscv/lib/keccak_x4_bytes.ml";;
+needs "lib/riscv/steps.ml";;
+needs "mlkem/riscv/clang21_O2/proofs/keccakf1600_extract_bytes_events.ml";;
+
+let KECCAK_EXTRACT_EXEC = RISCV_IMAGE_EXEC_RULE rv32im_mlkem_multilevel_O2_load1 (layout "load1")
+  rv32im_mlkem_multilevel_O2_mlkem_keccakf1600_extract_bytes_mc (layout_range "mlkem_keccakf1600_extract_bytes");;
+
+let RV32_KECCAK_EXTRACT_INBOUNDS = prove
+ (`!n a d off len pc. n <= len ==>
+      memaccess_inbounds (ENUMERATEL n (rv32_keccak_extract_iter a d off len pc))
+                         [word_add a (word off),len; d,len] [d,len]`,
+  INDUCT_TAC THENL
+   [REWRITE_TAC[ENUMERATEL; memaccess_inbounds_def; ALL];
+    REPEAT STRIP_TAC THEN REWRITE_TAC[ENUMERATEL; MEMACCESS_INBOUNDS_APPEND] THEN
+    CONJ_TAC THENL
+     [REWRITE_TAC[rv32_keccak_extract_iter] THEN DISCHARGE_CONCRETE_MEMACCESS_INBOUNDS_TAC;
+      FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_ARITH_TAC]]);;
+
+let KECCAK_EXTRACT_INV =
+ `\i s. read RA s = returnaddress /\
+         read A0 s = word_add a (word(off+i)) /\
+         read A1 s = word_add d (word i) /\ read A3 s = word_add d (word len) /\
+         read (memory :> bytes(a,200)) s = val(S:1600 word) /\
+         read (memory :> bytes(d,i)) s = val S DIV 2 EXP (8*off) MOD 2 EXP (8*i) /\
+         read events s = APPEND (ENUMERATEL i (rv32_keccak_extract_iter a d off len pc))
+              (CONS (EventJump(word(pc+0x6a04),word(pc+0x6a08),F)) e)`;;
+
+let KECCAK_EXTRACT_INIT_TAC =
+  EXISTS_TAC `rv32_keccak_extract_trace` THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
+  KECCAK_EXEC_PRE_TAC THEN REWRITE_TAC[C_ARGUMENTS; MAYCHANGE_REGS_PERMITTED_BY_ABI; KECCAK_READ_STATE] THEN
+  SUBGOAL_THEN `(word len:int32 = word 0 <=> len = 0)` ASSUME_TAC THENL
+   [REWRITE_TAC[GSYM VAL_EQ; VAL_WORD_0; VAL_WORD; DIMINDEX_32] THEN
+    ASM_SIMP_TAC[MOD_LT; ARITH_RULE `off+len <= 200 ==> len < 2 EXP 32`]; ALL_TAC] THEN
+  ASM_CASES_TAC `len = 0`;;
+
+let KECCAK_EXTRACT_EMPTY_TAC =
+  FIRST_X_ASSUM SUBST_ALL_TAC THEN ENSURES_INIT_TAC "s0" THEN
+  RV32_IMAGE_STEPS_TAC KECCAK_EXTRACT_EXEC (1--2) THEN ENSURES_FINAL_STATE_TAC THEN
+  ASM_REWRITE_TAC[READ_COMPONENT_COMPOSE; READ_BYTES_TRIVIAL; MULT_CLAUSES; EXP; MOD_1;
+                  rv32_keccak_extract_trace; ENUMERATEL; APPEND] THEN
+  EXISTS_TAC `[EventJump(word(pc+0x6a24),returnaddress:int32,T);
+               EventJump(word(pc+0x6a04),word(pc+0x6a24),T)]` THEN
+  REWRITE_TAC[APPEND; memaccess_inbounds_def; ALL];;
+
+let MLKEM_NATIVE_KECCAKF1600_EXTRACT_BYTES_CLANG21_O2_IMAGE_SUBROUTINE_FULL = prove
+ (MLKEM_NATIVE_KECCAKF1600_EXTRACT_BYTES_CLANG21_O2_IMAGE_SUBROUTINE_FULL_STMT,
+  KECCAK_EXTRACT_INIT_TAC THENL [KECCAK_EXTRACT_EMPTY_TAC; ALL_TAC] THEN
+  ENSURES_WHILE_UP2_TAC `len:num` `pc+0x6a10` `pc+0x6a24` KECCAK_EXTRACT_INV THEN
+  REPEAT CONJ_TAC THENL
+   [ASM_ARITH_TAC;
+    ENSURES_INIT_TAC "s0" THEN RV32_IMAGE_STEPS_TAC KECCAK_EXTRACT_EXEC (1--3) THEN
+    ENSURES_FINAL_STATE_TAC THEN ASM_REWRITE_TAC[ADD_CLAUSES; WORD_ADD_0; ENUMERATEL; APPEND;
+      MULT_CLAUSES; EXP; MOD_1; READ_COMPONENT_COMPOSE; READ_BYTES_TRIVIAL];
+    X_GEN_TAC `i:num` THEN STRIP_TAC THEN ENSURES_INIT_TAC "s0" THEN
+    MP_TAC(SPECL [`a:int32`;`200`;`val(S:1600 word)`;`off+i:num`;`s0:riscvstate`]
+                 READ_MEMORY_BYTES8_OF_NUM) THEN
+    ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_ARITH_TAC; DISCH_TAC] THEN
+    SUBGOAL_THEN `len <= 200` ASSUME_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
+    RV32_IMAGE_STEPS_TAC KECCAK_EXTRACT_EXEC (1--5) THEN
+    ENSURES_FINAL_STATE_TAC THEN ASM_REWRITE_TAC[] THEN ASM_SIMP_TAC[RV32_KECCAK_EXTRACT_BRANCH] THEN
+    REPEAT CONJ_TAC THENL
+     [COND_CASES_TAC THEN REWRITE_TAC[];
+      CONV_TAC WORD_RULE;
+      CONV_TAC WORD_RULE;
+      REWRITE_TAC[READ_MEMORY_BYTES_SNOC] THEN ASM_REWRITE_TAC[] THEN
+      REWRITE_TAC[RV32_LBU_SB] THEN
+      REWRITE_TAC[VAL_WORD; DIMINDEX_8; ARITH_RULE `2 EXP 8 = 256`; MOD_MOD_REFL] THEN
+      REWRITE_TAC[LEFT_ADD_DISTRIB; EXP_ADD; MULT_CLAUSES; MOD_MULT_MOD; DIV_DIV; ARITH_RULE `2 EXP 8 = 256`] THEN
+      ARITH_TAC;
+      REWRITE_TAC[ENUMERATEL_ADD1; rv32_keccak_extract_iter; GSYM APPEND_ASSOC; APPEND] THEN
+      COND_CASES_TAC THEN REWRITE_TAC[]];
+    ENSURES_INIT_TAC "s0" THEN RV32_IMAGE_STEPS_TAC KECCAK_EXTRACT_EXEC [1] THEN
+    ENSURES_FINAL_STATE_TAC THEN ASM_REWRITE_TAC[] THEN
+    EXISTS_TAC `rv32_keccak_extract_trace a d off len pc returnaddress` THEN
+    ASM_REWRITE_TAC[rv32_keccak_extract_trace; GSYM APPEND_ASSOC; APPEND] THEN
+    GEN_REWRITE_TAC I [MEMACCESS_INBOUNDS_CONS] THEN REWRITE_TAC[MEMACCESS_INBOUNDS_APPEND] THEN
+    ASM_SIMP_TAC[RV32_KECCAK_EXTRACT_INBOUNDS; LE_REFL] THEN DISCHARGE_CONCRETE_MEMACCESS_INBOUNDS_TAC]);;
+
+let MLKEM_NATIVE_KECCAKF1600_EXTRACT_BYTES_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT = prove
+ (MLKEM_NATIVE_KECCAKF1600_EXTRACT_BYTES_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT_STMT,
+  RISCV_CORRECT_OF_FULL_TAC MLKEM_NATIVE_KECCAKF1600_EXTRACT_BYTES_CLANG21_O2_IMAGE_SUBROUTINE_FULL);;
+
+let MLKEM_NATIVE_KECCAKF1600_EXTRACT_BYTES_CLANG21_O2_IMAGE_SUBROUTINE_SAFE = prove
+ (MLKEM_NATIVE_KECCAKF1600_EXTRACT_BYTES_CLANG21_O2_IMAGE_SUBROUTINE_SAFE_STMT,
+  RISCV_SAFE_OF_FULL_TAC MLKEM_NATIVE_KECCAKF1600_EXTRACT_BYTES_CLANG21_O2_IMAGE_SUBROUTINE_FULL);;

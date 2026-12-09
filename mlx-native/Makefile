@@ -77,9 +77,11 @@ X86_WINPREPROCESS=$(STRIP_COMMENTS) $(CC) -E -I$(S2N)/include -Imlkem/x86/asm -D
 # used. Otherwise, the GNU binutils for that target: the first prefix of
 # aarch64-linux-gnu- (Debian, Ubuntu), aarch64-unknown-linux-gnu- (nix,
 # e.g. the cross shells of mlkem-native) and aarch64-elf- (Homebrew)
-# whose as is on the PATH, and the same for x86_64. On macOS the system
-# assembler makes Mach-O objects, so it is never used. Any of these can be
-# set on the command line.
+# whose as is on the PATH, and the same for x86_64. For RV32IM, which is
+# never the host, the first of riscv32-unknown-linux-gnu-,
+# riscv64-linux-gnu- and riscv64-unknown-elf-, with -march=rv32im. On
+# macOS the system assembler makes Mach-O objects, so it is never used.
+# Any of these can be set on the command line.
 
 first_prefix = $(firstword $(foreach p,$(1),$(if $(shell command -v $(p)as 2>/dev/null),$(p))) $(firstword $(1)))
 
@@ -103,6 +105,8 @@ ARM_OBJDUMP?=$(ARM_PREFIX)objdump -d
 ARM_LINK?=$(ARM_PREFIX)ld
 X86_ASSEMBLE?=$(X86_PREFIX)as
 X86_LINK?=$(X86_PREFIX)ld
+RISCV_PREFIX?=$(call first_prefix,riscv32-unknown-linux-gnu- riscv64-linux-gnu- riscv64-unknown-elf-)
+RISCV_ASSEMBLE?=$(RISCV_PREFIX)as -march=rv32im -mabi=ilp32 -mno-relax
 
 # The builds
 
@@ -153,6 +157,12 @@ mlkem/x86/%.o : mlkem/x86/%.S
 mldsa/x86/%.o : mldsa/x86/%.S
 	cat $< | $(X86_PREPROCESS) | $(SPLIT) | $(X86_ASSEMBLE) -o $@ -
 
+mlkem/riscv/%.o : mlkem/riscv/%.S
+	$(RISCV_ASSEMBLE) -o $@ $<
+
+mldsa/riscv/%.o : mldsa/riscv/%.S
+	$(RISCV_ASSEMBLE) -o $@ $<
+
 # The Windows objects of the x86 kernels, for the proofs of their Windows
 # ABI versions
 
@@ -174,9 +184,11 @@ $(S2N)/x86/%.obj : $(S2N)/x86/%.S
 
 # Proofs. proofs.mk gives the files that each proof loads, other than
 # s2n-bignum's base.ml for its instruction set and the files that base.ml
-# loads. Every proof also depends on ARM_BASE_ML or X86_BASE_ML, the
-# BASE_ML of s2n-bignum's arm/Makefile or x86/Makefile: base.ml, arm.ml
-# or x86.ml, decode.ml, instruction.ml and subroutine_signatures.ml.
+# loads. Every proof also depends on ARM_BASE_ML, X86_BASE_ML or
+# RISCV_BASE_ML: base.ml, arm.ml, x86.ml or riscv.ml, decode.ml and
+# instruction.ml, and for arm and x86 subroutine_signatures.ml, as in
+# the BASE_ML of s2n-bignum's arm/Makefile and x86/Makefile and the
+# MODEL_ML of its riscv/Makefile.
 # These are not all the files that build a proof. A change to another
 # file that base.ml loads, such as common/misc.ml, common/elf.ml or
 # common/execution.ml, rebuilds only the proofs that also load it in
@@ -189,9 +201,12 @@ ARM_BASE_ML = $(addprefix $(S2N)/arm/proofs/,arm.ml base.ml decode.ml \
                 instruction.ml subroutine_signatures.ml)
 X86_BASE_ML = $(addprefix $(S2N)/x86/proofs/,x86.ml base.ml decode.ml \
                 instruction.ml subroutine_signatures.ml)
+RISCV_BASE_ML = $(addprefix $(S2N)/riscv/proofs/,riscv.ml base.ml decode.ml \
+                  instruction.ml)
 
 $(addsuffix .native,$(filter mlkem/arm/% mldsa/arm/%,$(PROOFS))): $(ARM_BASE_ML)
 $(addsuffix .native,$(filter mlkem/x86/% mldsa/x86/%,$(PROOFS))): $(X86_BASE_ML)
+$(addsuffix .native,$(filter mlkem/riscv/% mldsa/riscv/%,$(PROOFS))): $(RISCV_BASE_ML)
 
 %.native : %.ml ; tools/build-proof.sh "$<" "$(HOLLIGHT)" "$@"
 

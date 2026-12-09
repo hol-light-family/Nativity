@@ -20,7 +20,7 @@ verification.
    arguments of the events" in `mldsa/arm/README.md`).
 
 The code is that of pre-built binaries of mlkem-native and
-mldsa-native. It also includes an implementation of the ML-KEM API in
+mldsa-native, for AArch64, x86-64 and RV32IM. It also includes an implementation of the ML-KEM API in
 assembly, for AArch64 and for x86-64 with AVX2 and AVX-512.
 
 The proofs build on [s2n-bignum](https://github.com/awslabs/s2n-bignum)
@@ -64,6 +64,8 @@ Open points:
 | `mldsa/x86/gcc12_O2` | mldsa-native v2.1.0, multilevel build | gcc 12.3.0 `-O2` |
 | `mldsa/x86/gcc12_O2_reduced_ram` | the same, reduced RAM | gcc 12.3.0 `-O2` |
 | `mldsa/x86/clang23_O3_mono_reduced_ram` | mldsa-native v2.1.0, one translation unit, reduced RAM | clang 23.1.3 `-O3` |
+| `mlkem/riscv/clang21_O2` | mlkem-native v2.1.0, multilevel build | clang 21.1.8 `-O2` |
+| `mldsa/riscv/clang21_O2` | mldsa-native v2.1.0, multilevel build | clang 21.1.8 `-O2` |
 
 The READMEs in `mlkem/<arch>/` and `mldsa/<arch>/` cover each binary:
 where it comes from, how its code is transcribed and checked, and the
@@ -153,12 +155,13 @@ Makefile             builds and runs the proofs (run make here)
 spec/                FIPS 202, 203 and 204 in HOL Light (spec/README.md)
 lib/                 proof tools shared by all builds (lib/README.md)
 mlkem/lib/           lemmas about mlkem-native for both instruction sets
-mlkem/<arch>/        arm (AArch64) or x86 (x86-64):
+mlkem/<arch>/        arm (AArch64), x86 (x86-64) or riscv (RV32IM):
   README.md          the builds and their proofs
   lib/               lemmas and tactics for this instruction set
   scripts/           transcription, layout and checking scripts
   <build>/           one directory per binary:
-    *.S              its code, transcribed from the binary
+    *.S              its code, transcribed from the binary (riscv:
+                     read from the binary by tools/rv32im_image.py)
     layout.ml        names for the addresses in the binary
     lib*.ml          the image of the whole binary
     proofs/          a spec file and a proof file for each function
@@ -197,7 +200,10 @@ The proofs need:
     - otherwise, the first of `aarch64-linux-gnu-`,
       `aarch64-unknown-linux-gnu-` and `aarch64-elf-` on the PATH, and
       the same for `x86_64`;
-    - or a prefix set with `ARM_PREFIX` or `X86_PREFIX`.
+    - for RV32IM, the first of `riscv32-unknown-linux-gnu-`,
+      `riscv64-linux-gnu-` and `riscv64-unknown-elf-`;
+    - or a prefix set with `ARM_PREFIX`, `X86_PREFIX` or
+      `RISCV_PREFIX`.
 
 The cross nix shells of mlkem-native put a `gcc` first on the PATH
 that cannot link the proof binaries (`cannot find -lgmp`). Run make

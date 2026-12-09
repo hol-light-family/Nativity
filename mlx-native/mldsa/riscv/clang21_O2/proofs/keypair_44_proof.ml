@@ -1,0 +1,51 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mldsa/riscv/clang21_O2/proofs/keypair_44_spec.ml";;
+needs "mldsa/riscv/lib/api_restate.ml";;
+
+let MLDSA_NATIVE_KEYPAIR_44_CLANG21_O2_IMAGE_SUBROUTINE_FULL_IMPORT = prove
+ (MLDSA_NATIVE_KEYPAIR_44_CLANG21_O2_IMAGE_SUBROUTINE_FULL_IMPORT_STMT,
+  REPEAT GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "libc") (LABEL_TAC "rng")) THEN
+  MATCH_MP_TAC(SPECL[`28080`;`mf:int32`;`mc:int32`;`mr:int32`;`ea:int32`;`el:num`;`ev:num`] MLDSA_NATIVE_KEYPAIR_44_CLANG21_O2_COMPOSE) THEN
+  ASM_REWRITE_TAC[] THEN REMOVE_THEN "libc" (fun h->
+    let th=MATCH_MP(SPEC_ALL MLDSA_NATIVE_KEYPAIR_INTERNAL_44_CLANG21_O2_IMAGE_SUBROUTINE_FULL_IMPORT) h in
+    let d,b=dest_exists(concl th) in
+    X_CHOOSE_THEN d (fun run->EXISTS_TAC d THEN MAP_EVERY X_GEN_TAC(fst(strip_forall b)) THEN
+      DISCH_THEN(fun g->MATCH_MP_TAC(MATCH_MP ENSURES_MONO_ALL (MP(SPEC_ALL run) g))) THEN SIMP_TAC[]) th));;
+
+let MLDSA_NATIVE_KEYPAIR_44_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT_IMPORT = prove
+ (MLDSA_NATIVE_KEYPAIR_44_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT_IMPORT_STMT,
+  mldsa_keypair_public_projection MLDSA_NATIVE_KEYPAIR_44_CLANG21_O2_IMAGE_SUBROUTINE_FULL_IMPORT false);;
+
+let MLDSA_NATIVE_KEYPAIR_44_CLANG21_O2_IMAGE_SUBROUTINE_SAFE_IMPORT = prove
+ (MLDSA_NATIVE_KEYPAIR_44_CLANG21_O2_IMAGE_SUBROUTINE_SAFE_IMPORT_STMT,
+  mldsa_keypair_public_projection MLDSA_NATIVE_KEYPAIR_44_CLANG21_O2_IMAGE_SUBROUTINE_FULL_IMPORT true);;
+
+(* ------------------------------------------------------------------------- *)
+(* The theorems in the form of the AArch64 builds, from those above          *)
+(* (mldsa/riscv/lib/api_restate.ml).                                         *)
+(* ------------------------------------------------------------------------- *)
+
+let MLDSA_NATIVE_KEYPAIR_44_CLANG21_O2_IMAGE_SUBROUTINE_FULL = prove
+ (MLDSA_NATIVE_KEYPAIR_44_CLANG21_O2_IMAGE_SUBROUTINE_FULL_STMT,
+  MLD_RV32_RESTATE_TAC
+   MLDSA_NATIVE_KEYPAIR_44_CLANG21_O2_IMAGE_SUBROUTINE_FULL_IMPORT
+   []
+   (Some `\tr. \pk sk (r:int32) rho dc (mf:int32) (mr:int32) pc base ra. tr pk
+     sk rho dc pc (word_add base (word 28160)) ra (r = word 4294967293)`)
+   []
+   []
+   (MLD_RV32_POST_TAC ALL_TAC [MLD_RV32_RET_DISTINCT]));;
+
+let MLDSA_NATIVE_KEYPAIR_44_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT = prove
+ (MLDSA_NATIVE_KEYPAIR_44_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT_STMT,
+  MLD_RV32_CORRECT_TAC
+   MLDSA_NATIVE_KEYPAIR_44_CLANG21_O2_IMAGE_SUBROUTINE_FULL);;
+
+let MLDSA_NATIVE_KEYPAIR_44_CLANG21_O2_IMAGE_SUBROUTINE_SAFE = prove
+ (MLDSA_NATIVE_KEYPAIR_44_CLANG21_O2_IMAGE_SUBROUTINE_SAFE_STMT,
+  MLD_RV32_SAFE_TAC
+   MLDSA_NATIVE_KEYPAIR_44_CLANG21_O2_IMAGE_SUBROUTINE_FULL);;

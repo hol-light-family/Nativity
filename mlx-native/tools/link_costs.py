@@ -34,7 +34,7 @@ def running_time(path):
 
 def main():
     if len(sys.argv) not in (4, 5):
-        sys.exit('usage: link_costs.py (mlkem|mldsa) (arm|x86) BUILD [LOG]')
+        sys.exit('usage: link_costs.py (mlkem|mldsa) (arm|x86|riscv) BUILD [LOG]')
     family, isa, build = sys.argv[1:4]
     bld = '%s/%s/%s' % (family, isa, build)
     prf = bld + '/proofs'

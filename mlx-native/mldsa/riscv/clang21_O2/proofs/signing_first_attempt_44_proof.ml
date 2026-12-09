@@ -1,0 +1,46 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mldsa/riscv/clang21_O2/proofs/signing_first_attempt_44_spec.ml";;
+
+let MLDSA_NATIVE_SIGNATURE_INTERNAL_44_CLANG21_O2_ENTRY_TO_FIRST_ATTEMPT = prove
+ (MLDSA_NATIVE_SIGNATURE_INTERNAL_44_CLANG21_O2_ENTRY_TO_FIRST_ATTEMPT_STMT,
+  let exec = MLDSA_SIGN44_ENTER_EXEC in
+  let stat = [`pc:num`;`restore:int32`;`work:int32`;`sig:int32`;`m:int32`;`n:num`;`pre:int32`;`k:num`;
+              `coins:int32`;`sk:int32`;`ext:int32`;`rb:int32`] in
+  let off k = vsubst[mk_small_numeral k,`k:num`] `word_add work (word k):int32` in
+  let imports = [`val(mc:int32)`;`val(mf:int32)`;`val(rb:int32)`] in
+  let witness label th = X_CHOOSE_THEN (mk_var(label,type_of(fst(dest_exists(concl th))))) (LABEL_TAC label) th in
+  let layout = ASM_REWRITE_TAC[ALLPAIRS;ALL;PAIRWISE;NONOVERLAPPING_CLAUSES] THEN REPEAT CONJ_TAC THEN
+    ((ALIGNED_WORD_EXTENDED_TAC THEN NO_TAC) ORELSE NONOVERLAPPING_TAC) in
+  REPEAT GEN_TAC THEN DISCH_THEN(fun h ->
+    LABEL_TAC "init" (MATCH_MP (SPEC_ALL MLDSA_NATIVE_SIGNATURE_INTERNAL_44_CLANG21_O2_ENTRY_TO_MATRIX_CALL) h) THEN
+    LABEL_TAC "matrix" (MATCH_MP (SPEC_ALL MLDSA_NATIVE_POLYVEC_MATRIX_EXPAND_EAGER_44_CLANG21_O2_IMAGE_SUBROUTINE_FULL) h)) THEN
+  REPEAT GEN_TAC THEN REWRITE_TAC[ALLPAIRS;ALL;PAIRWISE;NONOVERLAPPING_CLAUSES] THEN STRIP_TAC THEN
+  SUBGOAL_THEN `aligned 16 (work:int32)` ASSUME_TAC THENL [ASM_MESON_TAC[MLDSA_SIGNING_BUF_ALIGNED];ALL_TAC] THEN
+  SUBGOAL_THEN `mld_matrix_terminates 4 4 rho` ASSUME_TAC THENL
+   [MATCH_MP_TAC MLD_FIPS204_MATRIX_TERMINATES THEN ASM_REWRITE_TAC[ARITH];ALL_TAC] THEN
+  REMOVE_THEN "init" (MP_TAC o SPECL stat) THEN ANTS_TAC THENL [layout;DISCH_THEN(witness "entered")] THEN
+  REMOVE_THEN "matrix" (MP_TAC o SPECL [off 0x3020;off 0x7020;`rho:num`;`pc:num`;`work:int32`;`word(pc+0xa1b8):int32`]) THEN
+  ANTS_TAC THENL [layout;DISCH_THEN(witness "expanded")] THEN
+  META_EXISTS_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[C_ARGUMENTS;MAYCHANGE_REGS_PERMITTED_BY_ABI;rv32_mldsa44_loop_head] THEN
+  ENSURES_INIT_TAC "s0" THEN
+  SUBGOAL_THEN `aligned_bytes_loaded s0 (word(pc + load1)) rv32im_mldsa_multilevel_O2_load1` ASSUME_TAC THENL
+   [MATCH_MP_TAC (SPECL ([`s0:riscvstate`;`pc:num`] @ imports)
+      MLDSA_NATIVE_CLANG21_O2_EXECUTABLE_LOADED) THEN ASM_SIMP_TAC[RISCV_PAGE_ALIGNED_PC];ALL_TAC] THEN
+  RISCV_TRACK_IMAGE_TAC MLDSA_NATIVE_CLANG21_O2_IMAGE_READS THEN
+  REMOVE_THEN "entered" (MP_TAC o SPECL [`e:(32 address_uarch_event)list`;`skl:byte list`;`ml:byte list`;`prel:byte list`;
+    `rndl:byte list`;`saved:num->int32`;`ra:int32`]) THEN
+  ASM_REWRITE_TAC[C_ARGUMENTS;MAYCHANGE_REGS_PERMITTED_BY_ABI] THEN RISCV_BIGSTEP_TAC exec "s1" THEN
+  RISCV_RESTORE_IMAGE_TAC MLDSA_NATIVE_CLANG21_O2_IMAGE_READS `s1:riscvstate` THEN
+  REMOVE_THEN "expanded" (MP_TAC o SPECL [`read events s1`;`rb:int32`]) THEN
+  ASM_REWRITE_TAC[C_ARGUMENTS;MAYCHANGE_REGS_PERMITTED_BY_ABI] THEN RISCV_BIGSTEP_TAC exec "s2" THEN
+  MP_TAC(SPECL [`pc:num`;`work:int32`;`read events s2`] MLDSA_NATIVE_SIGNATURE_INTERNAL_44_CLANG21_O2_MATRIX_RETURN_TO_LOOP) THEN
+  ANTS_TAC THENL [layout;ALL_TAC] THEN ASM_REWRITE_TAC[] THEN RISCV_BIGSTEP_TAC exec "s3" THEN
+  RISCV_RESTORE_IMAGE_TAC MLDSA_NATIVE_CLANG21_O2_IMAGE_READS `s3:riscvstate` THEN
+  RULE_ASSUM_TAC(REWRITE_RULE[WORD_RULE `word_sub work (word 576):int32 = word_add (word_sub work (word 5072)) (word 4496)`]) THEN
+  RULE_ASSUM_TAC(REWRITE_RULE[MAP;APPEND]) THEN
+  ENSURES_FINAL_STATE_TAC THEN ASM_REWRITE_TAC[] THEN
+  CONJ_TAC THENL [MLDSA_SIGNING_TRACE_TAC;DISCHARGE_MEMACCESS_INBOUNDS_TAC]);;

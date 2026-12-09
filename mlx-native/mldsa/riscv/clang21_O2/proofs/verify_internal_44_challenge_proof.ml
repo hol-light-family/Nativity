@@ -1,0 +1,33 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mldsa/riscv/clang21_O2/proofs/verify_internal_44_challenge_spec.ml";;
+
+let MLDSA_VERIFY_INTERNAL_44_CHALLENGE = prove
+ (MLDSA_VERIFY_INTERNAL_44_CHALLENGE_STMT,
+  let exec = MLDSA_VERIFY_INTERNAL_44_EXEC in
+  let dst = `word_add sp (word 0x4820):int32` and src = `word_add sp (word 0x5c40):int32` in
+  REPEAT GEN_TAC THEN DISCH_THEN(LABEL_TAC "sampler" o MATCH_MP
+   (SPECL [`mf:int32`;`ea:int32`;`el:num`;`ev:num`]
+     MLDSA_NATIVE_POLY_CHALLENGE_44_CLANG21_O2_IMAGE_SUBROUTINE_FULL)) THEN
+  REPEAT GEN_TAC THEN REWRITE_TAC[ALLPAIRS;ALL;NONOVERLAPPING_CLAUSES] THEN STRIP_TAC THEN
+  REMOVE_THEN "sampler" (MP_TAC o SPECL
+   [dst;src;`challenge:num`;`pc:num`;`sp:int32`;`word(pc+0xb30c):int32`;`mc:int32`;`rb:int32`]) THEN
+  REWRITE_TAC[ALLPAIRS;ALL;NONOVERLAPPING_CLAUSES] THEN ANTS_TAC THENL
+   [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THEN
+    ((ALIGNED_WORD_EXTENDED_TAC THEN NO_TAC) ORELSE NONOVERLAPPING_TAC);
+    DISCH_THEN(X_CHOOSE_THEN `call:(32 address_uarch_event)list` (LABEL_TAC "sampler"))] THEN
+  META_EXISTS_TAC THEN GEN_TAC THEN REWRITE_TAC[MAYCHANGE_REGS_PERMITTED_BY_ABI] THEN
+  ENSURES_INIT_TAC "s0" THEN
+  SUBGOAL_THEN `aligned_bytes_loaded s0 (word(pc + load1)) rv32im_mldsa_multilevel_O2_load1` ASSUME_TAC THENL
+   [MATCH_MP_TAC (SPECL [`s0:riscvstate`;`pc:num`;`val(mc:int32)`;`val(mf:int32)`;`val(rb:int32)`]
+     MLDSA_NATIVE_CLANG21_O2_EXECUTABLE_LOADED) THEN ASM_SIMP_TAC[RISCV_PAGE_ALIGNED_PC];ALL_TAC] THEN
+  RISCV_TRACK_IMAGE_TAC MLDSA_NATIVE_CLANG21_O2_IMAGE_READS THEN
+  RV32_IMAGE_STEPS_TAC exec (1--7) THEN RV32_JALR_STEP_TAC exec `word(pc + mldsa44_poly_challenge):int32` 8 THEN
+  RISCV_RESTORE_IMAGE_TAC MLDSA_NATIVE_CLANG21_O2_IMAGE_READS `s8:riscvstate` THEN
+  REMOVE_THEN "sampler" (MP_TAC o SPEC `CONS (EventJump(word(pc+0xb308):int32,word(pc + mldsa44_poly_challenge),T)) e`) THEN
+  ASM_REWRITE_TAC[C_ARGUMENTS;MAYCHANGE_REGS_PERMITTED_BY_ABI] THEN
+  RISCV_BIGSTEP_TAC exec "s9" THEN ENSURES_FINAL_STATE_TAC THEN ASM_REWRITE_TAC[] THEN
+  CONJ_TAC THENL [MLDSA_SIGNING_TRACE_TAC;DISCHARGE_MEMACCESS_INBOUNDS_TAC]);;

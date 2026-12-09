@@ -1,0 +1,81 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mldsa/riscv/clang21_O2/proofs/poly_shiftl_spec.ml";;
+
+let MLDSA_NATIVE_POLY_SHIFTL_CLANG21_O2_LOOP_INBOUNDS = prove
+ (MLDSA_NATIVE_POLY_SHIFTL_CLANG21_O2_LOOP_INBOUNDS_STMT,
+  INDUCT_TAC THENL
+   [REWRITE_TAC[ENUMERATEL; memaccess_inbounds_def; ALL];
+    REPEAT STRIP_TAC THEN REWRITE_TAC[ENUMERATEL; MEMACCESS_INBOUNDS_APPEND] THEN
+    CONJ_TAC THENL
+     [REWRITE_TAC[rv32_poly_shiftl_clang21_O2_loop_events] THEN
+      DISCHARGE_CONCRETE_MEMACCESS_INBOUNDS_TAC;
+      FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_ARITH_TAC]]);;
+
+let MLDSA_NATIVE_POLY_SHIFTL_CLANG21_O2_SUBROUTINE_FULL = prove
+ (MLDSA_NATIVE_POLY_SHIFTL_CLANG21_O2_SUBROUTINE_FULL_STMT,
+  EXISTS_TAC `rv32_poly_shiftl_clang21_O2_events` THEN REPEAT GEN_TAC THEN
+  REWRITE_TAC[C_ARGUMENTS; NONOVERLAPPING_CLAUSES] THEN STRIP_TAC THEN
+  ENSURES_WHILE_UP2_TAC `256` `pc + 4` `pc + 24`
+   `\i s. read RA s = returnaddress /\
+          read A0 s = word_add a (word (4 * i)) /\
+          read A1 s = word_add a (word 1024) /\
+          (!j. i <= j /\ j < 256 ==> read (memory :> bytes32
+                (word_add a (word (4 * j)))) s = x j) /\
+          (!j. j < i ==> read (memory :> bytes32
+                (word_add a (word (4 * j)))) s = mld_poly_shiftl x j) /\
+          read events s =
+            APPEND (ENUMERATEL i (rv32_poly_shiftl_clang21_O2_loop_events a pc)) e` THEN
+  REPEAT CONJ_TAC THENL
+   [ARITH_TAC;
+    ENSURES_INIT_TAC "s0" THEN
+    RV32_IMAGE_STEPS_TAC MLDSA_NATIVE_POLY_SHIFTL_CLANG21_O2_EXEC [1] THEN
+    ENSURES_FINAL_STATE_TAC THEN
+    ASM_REWRITE_TAC[MULT_CLAUSES; WORD_ADD_0; LE_0; CONJUNCT1 LT; ENUMERATEL; APPEND];
+    X_GEN_TAC `i:num` THEN STRIP_TAC THEN ENSURES_INIT_TAC "s0" THEN
+    SUBGOAL_THEN `aligned 4 (word_add a (word (4 * i)):int32)`
+    ASSUME_TAC THENL
+     [MATCH_MP_TAC ALIGNED_WORD_ADD THEN ASM_REWRITE_TAC[ALIGNED_WORD;
+        DIMINDEX_32] THEN CONV_TAC NUM_REDUCE_CONV THEN CONV_TAC NUMBER_RULE;
+      ALL_TAC] THEN
+    SUBGOAL_THEN `read (memory :> bytes32 (word_add a (word (4 * i)))) s0 =
+                  (x:num->int32) i` ASSUME_TAC THENL
+     [ASM_SIMP_TAC[LE_REFL]; ALL_TAC] THEN
+    SUBGOAL_THEN
+     `!j. i + 1 <= j /\ j < 256 ==> read (memory :> bytes32
+           (word_add a (word (4 * j)))) s0 = (x:num->int32) j`
+    ASSUME_TAC THENL [ASM_SIMP_TAC[ARITH_RULE `i + 1 <= j ==> i <= j`];
+                      ALL_TAC] THEN
+    RV32_IMAGE_STEPS_TAC MLDSA_NATIVE_POLY_SHIFTL_CLANG21_O2_EXEC (1--5) THEN
+    ENSURES_FINAL_STATE_TAC THEN ASM_REWRITE_TAC[] THEN
+    ASM_SIMP_TAC[MLDSA_RV32_POLY_LOOP_BRANCH] THEN
+    CONJ_TAC THENL [COND_CASES_TAC THEN REWRITE_TAC[]; ALL_TAC] THEN
+    CONJ_TAC THENL [CONV_TAC WORD_RULE; ALL_TAC] THEN
+    CONJ_TAC THENL [ALL_TAC; REWRITE_TAC[ENUMERATEL_ADD1; GSYM APPEND_ASSOC;
+      rv32_poly_shiftl_clang21_O2_loop_events; APPEND] THEN
+      COND_CASES_TAC THEN REWRITE_TAC[]] THEN
+    REWRITE_TAC[ARITH_RULE `j < i + 1 <=> j < i \/ j = i`;
+                TAUT `(p \/ q ==> r) <=> (p ==> r) /\ (q ==> r)`;
+                FORALL_AND_THM; FORALL_UNWIND_THM2] THEN
+    ASM_REWRITE_TAC[mld_poly_shiftl; WORD_RULE
+     `word_shl (v:int32) 13 = word_mul v (word 8192)`];
+    ENSURES_INIT_TAC "s0" THEN
+    RV32_IMAGE_STEPS_TAC MLDSA_NATIVE_POLY_SHIFTL_CLANG21_O2_EXEC [1] THEN
+    ENSURES_FINAL_STATE_TAC THEN ASM_SIMP_TAC[RISCV_JALR_ALIGNED_MASK_WORD] THEN
+    EXISTS_TAC `rv32_poly_shiftl_clang21_O2_events a pc returnaddress` THEN
+    REWRITE_TAC[rv32_poly_shiftl_clang21_O2_events; APPEND] THEN
+    GEN_REWRITE_TAC I [MEMACCESS_INBOUNDS_CONS] THEN
+    CONJ_TAC THENL
+     [DISCHARGE_CONCRETE_MEMACCESS_INBOUNDS_TAC;
+      MATCH_MP_TAC MLDSA_NATIVE_POLY_SHIFTL_CLANG21_O2_LOOP_INBOUNDS THEN ARITH_TAC]]);;
+
+let MLDSA_NATIVE_POLY_SHIFTL_CLANG21_O2_SUBROUTINE_CORRECT = prove
+ (MLDSA_NATIVE_POLY_SHIFTL_CLANG21_O2_SUBROUTINE_CORRECT_STMT,
+  RISCV_CORRECT_OF_FULL_TAC MLDSA_NATIVE_POLY_SHIFTL_CLANG21_O2_SUBROUTINE_FULL);;
+
+let MLDSA_NATIVE_POLY_SHIFTL_CLANG21_O2_SUBROUTINE_SAFE = prove
+ (MLDSA_NATIVE_POLY_SHIFTL_CLANG21_O2_SUBROUTINE_SAFE_STMT,
+  RISCV_SAFE_OF_FULL_TAC MLDSA_NATIVE_POLY_SHIFTL_CLANG21_O2_SUBROUTINE_FULL);;

@@ -1,0 +1,38 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mldsa/riscv/clang21_O2/proofs/verify_internal_44_matrix_spec.ml";;
+
+let MLDSA_VERIFY_INTERNAL_44_MATRIX = prove
+ (MLDSA_VERIFY_INTERNAL_44_MATRIX_STMT,
+  let exec = MLDSA_VERIFY_INTERNAL_44_EXEC in
+  let mat = `word_add sp (word 0x820):int32` in
+  REPEAT GEN_TAC THEN DISCH_THEN(LABEL_TAC "matrix" o MATCH_MP
+   (SPECL [`mc:int32`;`mf:int32`;`ea:int32`;`el:num`;`ev:num`]
+          MLDSA_NATIVE_POLYVEC_MATRIX_EXPAND_EAGER_44_CLANG21_O2_IMAGE_SUBROUTINE_FULL)) THEN
+  REPEAT GEN_TAC THEN REWRITE_TAC[ALLPAIRS;ALL;NONOVERLAPPING_CLAUSES] THEN STRIP_TAC THEN
+  REMOVE_THEN "matrix" (MP_TAC o SPECL
+   [mat;`pk:int32`;`rho:num`;`pc:num`;`sp:int32`;`word(pc+0xb2ec):int32`]) THEN
+  REWRITE_TAC[ALLPAIRS;ALL;NONOVERLAPPING_CLAUSES] THEN ANTS_TAC THENL
+   [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THEN
+    ((ALIGNED_WORD_EXTENDED_TAC THEN NO_TAC) ORELSE NONOVERLAPPING_TAC);
+    DISCH_THEN(X_CHOOSE_THEN `call:(32 address_uarch_event)list` (LABEL_TAC "matrix"))] THEN
+  META_EXISTS_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[MAYCHANGE_REGS_PERMITTED_BY_ABI] THEN
+  ENSURES_INIT_TAC "s0" THEN
+  SUBGOAL_THEN `aligned_bytes_loaded s0 (word(pc + load1)) rv32im_mldsa_multilevel_O2_load1` ASSUME_TAC THENL
+   [MATCH_MP_TAC (SPECL [`s0:riscvstate`;`pc:num`;`val(mc:int32)`;`val(mf:int32)`;`val(mr:int32)`]
+     MLDSA_NATIVE_CLANG21_O2_EXECUTABLE_LOADED) THEN ASM_SIMP_TAC[RISCV_PAGE_ALIGNED_PC];
+    ALL_TAC] THEN
+  RISCV_TRACK_IMAGE_TAC MLDSA_NATIVE_CLANG21_O2_IMAGE_READS THEN
+  RV32_IMAGE_STEPS_TAC exec (1--4) THEN RV32_JALR_STEP_TAC exec `word(pc + mldsa44_polyvec_matrix_expand_eager):int32` 5 THEN
+  RISCV_RESTORE_IMAGE_TAC MLDSA_NATIVE_CLANG21_O2_IMAGE_READS `s5:riscvstate` THEN
+  RULE_ASSUM_TAC(REWRITE_RULE[WORD_RULE
+   `word_add (word_add sp (word 2047)) (word 33):int32 = word_add sp (word 0x820)`]) THEN
+  REMOVE_THEN "matrix" (MP_TAC o SPECL
+   [`CONS (EventJump(word(pc+0xb2e8):int32,word(pc + mldsa44_polyvec_matrix_expand_eager),T)) e`;`mr:int32`]) THEN
+  ASM_REWRITE_TAC[C_ARGUMENTS;MAYCHANGE_REGS_PERMITTED_BY_ABI] THEN
+  RISCV_BIGSTEP_TAC exec "s6" THEN
+  ENSURES_FINAL_STATE_TAC THEN ASM_REWRITE_TAC[] THEN
+  CONJ_TAC THENL [MLDSA_SIGNING_TRACE_TAC;DISCHARGE_MEMACCESS_INBOUNDS_TAC]);;

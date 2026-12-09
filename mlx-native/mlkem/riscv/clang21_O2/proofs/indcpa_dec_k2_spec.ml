@@ -1,0 +1,15 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mlkem/riscv/clang21_O2/proofs/indcpa_dec_stmt.ml";;
+
+let MLKEM_NATIVE_INDCPA_DEC_K2_CLANG21_O2_IMAGE_SUBROUTINE_FULL_STMT = indcpa_dec_full_stmt 2;;
+let MLKEM_NATIVE_INDCPA_DEC_K2_CLANG21_O2_IMAGE_SUBROUTINE_FULL =
+  assume_spec MLKEM_NATIVE_INDCPA_DEC_K2_CLANG21_O2_IMAGE_SUBROUTINE_FULL_STMT;;
+
+let MLKEM_NATIVE_INDCPA_DEC_K2_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT_STMT =
+  dec_correct_stmt (indcpa_dec_full_stmt 2);;
+let MLKEM_NATIVE_INDCPA_DEC_K2_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT =
+  assume_spec MLKEM_NATIVE_INDCPA_DEC_K2_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT_STMT;;

@@ -1,0 +1,9 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mldsa/riscv/clang21_O2/proofs/pk_from_sk_enter_87_spec.ml";;
+
+let MLDSA87_PK_FROM_SK_ENTER  =
+  mldsa_pk_from_sk_enter (layout "mldsa87_pk_from_sk") 0x2630;;

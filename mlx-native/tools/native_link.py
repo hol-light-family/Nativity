@@ -3,12 +3,12 @@
 # Generate the link file of a build of mlkem-native or mldsa-native, which
 # proves all the theorems of the build in one session and then turns the
 # theorems of the top-level functions into theorems without assumptions
-# (see lib/relative.ml). It serves both families and both instruction sets:
-# run it in mlx-native. The build is in <family>/<isa>/<build>:
-# its spec and proof files are in proofs/ there, the link file, the files
-# of the tail (see below) and link_costs.tsv in the build directory itself.
-# Files that are not in mlx-native are looked up in ../s2n-bignum,
-# as HOL Light finds them through HOLLIGHT_LOAD_PATH.
+# (see lib/relative.ml). It serves both families and the three instruction
+# sets (arm, x86 and riscv): run it in mlx-native. The build is in
+# <family>/<isa>/<build>: its spec and proof files are in proofs/ there,
+# the link file, the files of the tail (see below) and link_costs.tsv in
+# the build directory itself. Files that are not in mlx-native are looked
+# up in ../s2n-bignum, as HOL Light finds them through HOLLIGHT_LOAD_PATH.
 #
 # Each proof file X_proof.ml proves the theorems of its spec file X_spec.ml
 # relative to the contracts of its callees, so the proof files do not
@@ -379,8 +379,8 @@ def job_prelude(path, injob, seen):
 
 def main():
     if (len(sys.argv) != 4 or sys.argv[1] not in FAMILIES or
-            sys.argv[2] not in ('arm', 'x86')):
-        sys.exit('usage: native_link.py (%s) (arm|x86) BUILD'
+            sys.argv[2] not in ('arm', 'x86', 'riscv')):
+        sys.exit('usage: native_link.py (%s) (arm|x86|riscv) BUILD'
                  % '|'.join(sorted(FAMILIES)))
     family, isa, build = sys.argv[1], sys.argv[2], sys.argv[3]
     bld = '%s/%s/%s' % (family, isa, build)

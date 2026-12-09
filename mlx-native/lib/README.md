@@ -6,7 +6,8 @@ about FIPS 202, 203 or 204 by itself; the specifications are in
 [spec/](../spec).
 
 The files at the top level are independent of the architecture;
-[arm/](arm) and [x86/](x86) build on them for AArch64 and x86_64.
+[arm/](arm), [x86/](x86) and [riscv/](riscv) build on them for AArch64,
+x86_64 and RV32IM.
 
 - [relative.ml](relative.ml): Proofs relative to the contracts of the
   callees. Each function has its theorems stated in `<function>_spec.ml`
@@ -17,13 +18,18 @@ The files at the top level are independent of the architecture;
   image of a whole library.
 - [mlkem_native_libc.ml](mlkem_native_libc.ml),
   [mlkem_native_libc_full.ml](mlkem_native_libc_full.ml): Contracts for
-  `memset`, `memcpy` and `randombytes` (AArch64 in [arm/](arm), x86_64 in
-  `mlkem/x86/lib/` and `mldsa/x86/lib/`). Their code is not part of the
-  image, so the contracts remain hypotheses of the final theorems.
-- `arm/keccak_*.ml`, `x86/keccak_fips202.ml`: Keccak-f1600 in memory is
-  `keccak_f1600` of FIPS 202; used by the proofs of the SHA-3 code.
-- [arm/mlkem_bytes.ml](arm/mlkem_bytes.ml): Byte arrays as numbers, for
-  the ML-KEM encodings.
+  `memset`, `memcpy` and `randombytes` (AArch64 in [arm/](arm), RV32IM
+  in [riscv/](riscv), x86_64 in `mlkem/x86/lib/` and `mldsa/x86/lib/`).
+  Their code is not part of the image, so the contracts remain
+  hypotheses of the final theorems.
+- `riscv/image*.ml`, `riscv/*_plt.ml`: The image of an RV32IM shared
+  library, and its calls into the C library through the PLT.
+- `arm/keccak_*.ml`, `riscv/keccak_*.ml`, `x86/keccak_fips202.ml`:
+  Keccak-f1600 in memory is `keccak_f1600` of FIPS 202; used by the
+  proofs of the SHA-3 code.
+- [arm/mlkem_bytes.ml](arm/mlkem_bytes.ml),
+  [riscv/mlkem_bytes.ml](riscv/mlkem_bytes.ml): Byte arrays as numbers,
+  for the ML-KEM encodings.
 
 Lemmas about one library are in `mlkem/lib/` and `mldsa/lib/`, and in
 `mlkem/<arch>/lib/` and `mldsa/<arch>/lib/`.

@@ -1,0 +1,26 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mlkem/riscv/clang21_O2/proofs/dec_reencrypt_spec.ml";;
+
+let RV32_DEC_MASK_EXISTS = prove
+ (RV32_DEC_MASK_EXISTS_STMT,
+  GEN_TAC THEN EXISTS_TAC `~b` THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[]);;
+
+let MLKEM512_DEC_REENCRYPT = DEC_REENCRYPT_RULE Dec_joint 2;;
+
+let MLKEM768_DEC_REENCRYPT = DEC_REENCRYPT_RULE Dec_joint 3;;
+
+let MLKEM1024_DEC_REENCRYPT = DEC_REENCRYPT_RULE Dec_joint 4;;
+
+let MLKEM512_DEC_REENCRYPT_CORRECT = DEC_REENCRYPT_RULE Dec_functional 2;;
+
+let MLKEM768_DEC_REENCRYPT_CORRECT = DEC_REENCRYPT_RULE Dec_functional 3;;
+
+let MLKEM1024_DEC_REENCRYPT_CORRECT = DEC_REENCRYPT_RULE Dec_functional 4;;
+
+let MLKEM512_DEC_REENCRYPT_SAFE = DEC_REENCRYPT_RULE Dec_safety 2;;
+
+let MLKEM1024_DEC_REENCRYPT_SAFE = DEC_REENCRYPT_RULE Dec_safety 4;;

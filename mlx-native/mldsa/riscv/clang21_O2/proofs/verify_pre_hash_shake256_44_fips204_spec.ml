@@ -1,0 +1,95 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mldsa/riscv/clang21_O2/proofs/verify_internal_44_spec.ml";;
+
+needs "mldsa/riscv/clang21_O2/proofs/verify_extmu_44_spec.ml";;
+
+needs "mldsa/riscv/clang21_O2/proofs/verify_44_spec.ml";;
+
+needs "mldsa/riscv/clang21_O2/proofs/verify_projection_tactics_spec.ml";;
+
+needs "mldsa/riscv/clang21_O2/proofs/verify_pre_hash_shake256_44_api.ml";;
+
+needs "mldsa/riscv/clang21_O2/proofs/verify_44_fips204_spec.ml";;
+
+needs "mldsa/riscv/clang21_O2/proofs/verify_pre_hash_internal_44_fips204_spec.ml";;
+needs "mldsa/model/mldsa_native_sign.ml";;
+needs "mldsa/model/mldsa_native_errors.ml";;
+
+(* The FULL wrapper hashes the message to the 64-byte prehash, then uses
+   the SHAKE256 prehash OID and context in the ordinary FIPS verifier. *)
+let MLDSA_VERIFY44_SHAKE256_PREHASH_LENGTH_STMT =
+ `!m. LENGTH(mldsa_h (m:byte list) 64) = 64`;;
+
+let MLDSA_VERIFY44_SHAKE256_PREHASH_LENGTH = assume_spec MLDSA_VERIFY44_SHAKE256_PREHASH_LENGTH_STMT;;
+
+let MLDSA_VERIFY44_SHAKE256_PREHASH_OID_STMT =
+ `mld_prehash_oid 12 = mldsa_oid 12`;;
+
+let MLDSA_VERIFY44_SHAKE256_PREHASH_OID = assume_spec MLDSA_VERIFY44_SHAKE256_PREHASH_OID_STMT;;
+
+let MLDSA_VERIFY44_SHAKE256_PREHASH_FIPS204_STMT =
+ `!sg key m (cl:byte list).
+    (word_zx (mld_verify_status
+      (hash_mldsa_verify mldsa44 (list_of_seq key 1312) (mldsa_oid 12)
+        (mldsa_h m 64) (list_of_seq sg 2420) cl))):int32 =
+      if 255 < LENGTH cl then word 0xfffffff7
+      else if mldsa_verify44_ok sg key
+        (mldsa_verify44_mu (word 0) key []
+          (mld_domain_separation_prefix 12 cl (mldsa_h m 64)) 0)
+      then word 0 else word 0xfffffffa`;;
+
+let MLDSA_VERIFY44_SHAKE256_PREHASH_FIPS204 = assume_spec MLDSA_VERIFY44_SHAKE256_PREHASH_FIPS204_STMT;;
+
+let MLDSA_NATIVE_VERIFY_PRE_HASH_SHAKE256_44_CLANG21_O2_IMAGE_SUBROUTINE_FIPS204_IMPORT = assume_spec MLDSA_NATIVE_VERIFY_PRE_HASH_SHAKE256_44_CLANG21_O2_IMAGE_SUBROUTINE_FIPS204_IMPORT_STMT;;
+
+(* ------------------------------------------------------------------------- *)
+(* The theorems in the form of the AArch64 builds. The proof file derives    *)
+(* them from those above (mldsa/riscv/lib/api_restate.ml).                   *)
+(* ------------------------------------------------------------------------- *)
+
+let MLDSA_NATIVE_VERIFY_PRE_HASH_SHAKE256_44_CLANG21_O2_IMAGE_SUBROUTINE_FIPS204_STMT =
+  `!mf mc (mr:int32) ea el ev.
+     memset_full_contract mf ea el ev /\
+     memcpy_full_contract mc ea el ev
+     ==> !sig m mlen ctx ctxlen pk sigl ml ctxl pkl pc
+                 stackpointer returnaddress.
+          aligned 4096 (word pc:int32) /\ pc + libmldsa_size <= 2 EXP 32 /\
+          aligned 16 stackpointer /\
+          aligned 4 returnaddress /\ aligned 4 mf /\ aligned 4 mc /\
+          LENGTH sigl = 2420 /\ LENGTH ml = mlen /\ LENGTH ctxl = ctxlen /\
+          LENGTH pkl = 1312 /\
+          mlen < 2 EXP 32 /\ ctxlen < 2 EXP 32 /\
+          ALL (nonoverlapping (word_sub stackpointer (word 30320),30320))
+              [(sig,2420); (m,mlen); (ctx,ctxlen); (pk,1312);
+               (word pc,libmldsa_size); (word(pc + got_memset),4);
+                (word(pc + got_memcpy),4);
+               (ea,el)]
+          ==> ensures riscv
+               (\s. ALL (\(a,bs). bytes_loaded s a bs)
+                      (rv32im_mldsa_multilevel_O2_image pc (val mc) (val mf)
+                        (val mr)) /\
+                    read PC s = word (pc + mldsa44_verify_pre_hash_shake256) /\
+                    read SP s = stackpointer /\
+                    read RA s = returnaddress /\
+                    C_ARGUMENTS [sig; m; word mlen; ctx; word ctxlen; pk] s /\
+                    read (memory :> bytes(ea,el)) s = ev /\
+                    read (memory :> bytes(sig,2420)) s = num_of_bytelist sigl /\
+                    read (memory :> bytes(m,mlen)) s = num_of_bytelist ml /\
+                    read (memory :> bytes(ctx,ctxlen)) s =
+                    num_of_bytelist ctxl /\
+                    read (memory :> bytes(pk,1312)) s = num_of_bytelist pkl)
+               (\s. read PC s = returnaddress /\
+                    word_zx(C_RETURN s) =
+                    mld_verify_status
+                     (hash_mldsa_verify mldsa44 pkl (mldsa_oid 12)
+                       (mldsa_h ml 64) sigl ctxl))
+               (MAYCHANGE_REGS_PERMITTED_BY_ABI ,,
+                MAYCHANGE
+                 [memory :> bytes(word_sub stackpointer (word 30320),30320)])`;;
+
+let MLDSA_NATIVE_VERIFY_PRE_HASH_SHAKE256_44_CLANG21_O2_IMAGE_SUBROUTINE_FIPS204 =
+  assume_spec MLDSA_NATIVE_VERIFY_PRE_HASH_SHAKE256_44_CLANG21_O2_IMAGE_SUBROUTINE_FIPS204_STMT;;

@@ -1,0 +1,11 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mlkem/riscv/clang21_O2/proofs/indcpa_keypair_derand_stmt.ml";;
+
+let MLKEM_NATIVE_INDCPA_KEYPAIR_DERAND_K2_CLANG21_O2_IMAGE_SUBROUTINE_FULL_STMT = RV32_INDCPA_KEYPAIR_FULL_STMT 2 9200;;
+
+let MLKEM_NATIVE_INDCPA_KEYPAIR_DERAND_K2_CLANG21_O2_IMAGE_SUBROUTINE_FULL =
+  assume_spec MLKEM_NATIVE_INDCPA_KEYPAIR_DERAND_K2_CLANG21_O2_IMAGE_SUBROUTINE_FULL_STMT;;

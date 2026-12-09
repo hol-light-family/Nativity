@@ -1,0 +1,58 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mldsa/riscv/clang21_O2/proofs/rej_uniform_buffer_spec.ml";;
+
+let MLDSA_UNIFORM_BUFFER_BYTES = prove
+ (MLDSA_UNIFORM_BUFFER_BYTES_STMT,
+  REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[GSYM WORD_ADD_ASSOC;GSYM WORD_ADD] THEN
+  FIRST_X_ASSUM(fun th -> if is_eq(concl th) && rhs(concl th)=`b:num->byte`
+      then REWRITE_TAC[SYM th;mldsa_rv32_buffer_byte] else failwith "message bytes") THEN
+  MATCH_MP_TAC(SPECL [`src:int32`;`len:num`;`B:num`] READ_MEMORY_BYTES8_OF_NUM) THEN ASM_REWRITE_TAC[] THEN ASM_ARITH_TAC);;
+
+let MLDSA_UNIFORM_BUFFER_EXTEND  =
+  let value32 = CONV_RULE (DEPTH_CONV NUM_DIV_CONV) (REWRITE_RULE[GSYM BYTES32_WBYTES;DIMINDEX_32]
+    (INST_TYPE [`:32`,`:N`] VAL_READ_WBYTES)) in
+  prove
+ (`!s:riscvstate a (b:num->byte) i.
+    let l = mld_rej_uniform_list b i in
+    read(memory :> bytes(a,4*LENGTH l)) s = num_of_wordlist l /\
+    (val(mld_rej_uniform_cand b i)<8380417 ==>
+     read(memory :> bytes32(word_add a (word(4*LENGTH l)))) s = mld_rej_uniform_cand b i)
+    ==> read(memory :> bytes(a,4*LENGTH(mld_rej_uniform_list b (i+1)))) s =
+          num_of_wordlist(mld_rej_uniform_list b (i+1))`,
+  REWRITE_TAC[LET_DEF;LET_END_DEF;MLD_REJ_UNIFORM_LIST_SUC] THEN REPEAT GEN_TAC THEN
+  COND_CASES_TAC THEN ASM_REWRITE_TAC[APPEND_NIL;LENGTH_APPEND;LENGTH;NUM_OF_WORDLIST_APPEND;NUM_OF_WORDLIST_SING;
+    DIMINDEX_32;ARITH_RULE `4*(n+SUC 0)=4*n+4`] THEN STRIP_TAC THEN
+  REWRITE_TAC[READ_COMPONENT_COMPOSE;READ_BYTES_COMBINE;GSYM value32] THEN
+  ASM_REWRITE_TAC[GSYM READ_COMPONENT_COMPOSE;ARITH_RULE `8*(4*n)=32*n`;num_of_wordlist;MULT_CLAUSES;ADD_CLAUSES]);;
+
+let MLDSA_UNIFORM_COUNTER_STEP = prove
+ (MLDSA_UNIFORM_COUNTER_STEP_STMT,
+  REWRITE_TAC[MLD_REJ_UNIFORM_LIST_SUC;LENGTH_APPEND] THEN REPEAT GEN_TAC THEN COND_CASES_TAC THEN
+  REWRITE_TAC[LENGTH;ADD_CLAUSES;ARITH]);;
+
+let MLDSA_UNIFORM_LAST_COUNTER = prove
+ (MLDSA_UNIFORM_LAST_COUNTER_STMT,
+  REPEAT STRIP_TAC THEN MP_TAC(MATCH_MP (SPECL [`256`;`0`;`b:num->byte`;`len:num`;`g:num`] MLD_REJ_UNIFORM_GROUPS)
+    (ASSUME `mld_rej_uniform_groups 256 0 b len=g`)) THEN
+  REWRITE_TAC[ADD_CLAUSES] THEN DISCH_THEN(ASSUME_TAC o last o CONJUNCTS) THEN
+  ASM_REWRITE_TAC[MLD_REJ_UNIFORM_CTR;SUB_0;ADD_CLAUSES] THEN
+  MATCH_MP_TAC(ARITH_RULE `x<=256 ==> x=MIN 256 x`) THEN
+  ASM_CASES_TAC `g=0` THENL [ASM_REWRITE_TAC[mld_rej_uniform_list;list_of_seq;FILTER;LENGTH;ARITH];ALL_TAC] THEN
+  SUBGOAL_THEN `?j. g=j+1` (X_CHOOSE_THEN `j:num` SUBST_ALL_TAC) THENL [EXISTS_TAC `g-1` THEN ASM_ARITH_TAC;ALL_TAC] THEN
+  ASM_REWRITE_TAC[MLDSA_UNIFORM_COUNTER_STEP] THEN FIRST_X_ASSUM(MP_TAC o SPEC `j:num` o check(is_forall o concl)) THEN
+  REWRITE_TAC[ARITH_RULE `j<j+1`] THEN COND_CASES_TAC THEN ARITH_TAC);;
+
+let MLDSA_UNIFORM_APPEND_COUNTER = prove
+ (MLDSA_UNIFORM_APPEND_COUNTER_STMT,
+  REPEAT STRIP_TAC THEN MP_TAC(MATCH_MP (SPECL [`256`;`off:num`;`b:num->byte`;`len:num`;`g:num`] MLD_REJ_UNIFORM_GROUPS)
+    (ASSUME `mld_rej_uniform_groups 256 off b len=g`)) THEN
+  DISCH_THEN(ASSUME_TAC o last o CONJUNCTS) THEN ASM_REWRITE_TAC[MLD_REJ_UNIFORM_CTR;EQ_ADD_LCANCEL] THEN
+  MATCH_MP_TAC(ARITH_RULE `off+x<=256 ==> x=MIN (256-off) x`) THEN
+  ASM_CASES_TAC `g=0` THENL [ASM_REWRITE_TAC[mld_rej_uniform_list;list_of_seq;FILTER;LENGTH;ADD_CLAUSES] THEN ASM_ARITH_TAC;ALL_TAC] THEN
+  SUBGOAL_THEN `?j. g=j+1` (X_CHOOSE_THEN `j:num` SUBST_ALL_TAC) THENL [EXISTS_TAC `g-1` THEN ASM_ARITH_TAC;ALL_TAC] THEN
+  ASM_REWRITE_TAC[MLDSA_UNIFORM_COUNTER_STEP] THEN FIRST_X_ASSUM(MP_TAC o SPEC `j:num` o check(is_forall o concl)) THEN
+  REWRITE_TAC[ARITH_RULE `j<j+1`] THEN COND_CASES_TAC THEN ARITH_TAC);;

@@ -1,0 +1,16 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mldsa/riscv/clang21_O2/proofs/verify_internal_65_87_row_spec.ml";;
+
+let MLDSA_VERIFY_INTERNAL_65_ROW  =
+  mldsa_verify_internal_large_row 65 6 5 55 3248 0x8020 0x8420 0xf720 0xf800 0xf948
+    MLDSA_VERIFY_INTERNAL_65_ROW_DOT MLDSA_VERIFY_INTERNAL_65_ROW_ARITHMETIC
+    MLDSA_VERIFY_INTERNAL_65_DECODE_HINTS MLDSA_VERIFY_INTERNAL_65_PACK_ROW;;
+
+let MLDSA_VERIFY_INTERNAL_87_ROW  =
+  mldsa_verify_internal_large_row 87 8 7 75 4544 0xe820 0xec20 0x1402c 0x1410c 0x14254
+    MLDSA_VERIFY_INTERNAL_87_ROW_DOT MLDSA_VERIFY_INTERNAL_87_ROW_ARITHMETIC
+    MLDSA_VERIFY_INTERNAL_87_DECODE_HINTS MLDSA_VERIFY_INTERNAL_87_PACK_ROW;;

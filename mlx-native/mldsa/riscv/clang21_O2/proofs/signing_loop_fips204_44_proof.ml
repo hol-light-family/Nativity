@@ -1,0 +1,11 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mldsa/riscv/clang21_O2/proofs/signing_loop_fips204_44_spec.ml";;
+
+let MLDSA_NATIVE_SIGNATURE_INTERNAL_44_CLANG21_O2_LOOP_FIPS204_RESULT = prove
+ (MLDSA_NATIVE_SIGNATURE_INTERNAL_44_CLANG21_O2_LOOP_FIPS204_RESULT_STMT,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[LET_DEF;LET_END_DEF;MLDSA_SIGN44_DECLASS_OK] THEN
+  ASM_SIMP_TAC[MLD_FIPS204_SIGN_44] THEN COND_CASES_TAC THEN REWRITE_TAC[mld_sign_status]);;

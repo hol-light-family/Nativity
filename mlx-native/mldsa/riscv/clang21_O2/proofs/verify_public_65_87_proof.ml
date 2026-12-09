@@ -1,0 +1,81 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mldsa/riscv/clang21_O2/proofs/verify_public_65_87_spec.ml";;
+
+needs "mldsa/riscv/clang21_O2/proofs/verify_65_spec.ml";;
+
+needs "mldsa/riscv/clang21_O2/proofs/verify_87_spec.ml";;
+needs "mldsa/riscv/lib/api_restate.ml";;
+
+let MLDSA_VERIFY_PURE_PREFIX = prove
+ (MLDSA_VERIFY_PURE_PREFIX_STMT,
+  REPEAT GEN_TAC THEN
+  REWRITE_TAC[GSYM VAL_EQ;BYTES8_WBYTES;READ_COMPONENT_COMPOSE;VAL_READ_WBYTES;DIMINDEX_8] THEN
+  CONV_TAC NUM_REDUCE_CONV THEN STRIP_TAC THEN
+  REWRITE_TAC[mldsa_verify_pure_prefix;num_of_bytelist] THEN
+  REWRITE_TAC[READ_BYTES_COMBINE;ARITH_RULE `2=1+1`;GSYM WORD_ADD_ASSOC;GSYM WORD_ADD] THEN
+  CONV_TAC NUM_REDUCE_CONV THEN ASM_REWRITE_TAC[WORD_ADD_0;VAL_WORD_0] THEN ARITH_TAC);;
+
+let MLDSA_VERIFY65_PURE_FIPS204 = prove
+ (MLDSA_VERIFY65_PURE_FIPS204_STMT,
+  REPEAT GEN_TAC THEN REWRITE_TAC[mldsa_verify;GSYM mldsa_verify_pure_prefix] THEN
+  COND_CASES_TAC THEN
+  ASM_REWRITE_TAC[MLDSA_VERIFY65_HASH_FIPS204;mld_verify_status;MLD_ERR_INVALID_ARG] THEN
+  CONV_TAC WORD_REDUCE_CONV);;
+
+let MLDSA_NATIVE_VERIFY_65_CLANG21_O2_IMAGE_SUBROUTINE_FIPS204_IMPORT = prove
+ (MLDSA_NATIVE_VERIFY_65_CLANG21_O2_IMAGE_SUBROUTINE_FIPS204_IMPORT_STMT,
+  REWRITE_TAC[MLDSA_VERIFY65_PURE_FIPS204] THEN
+  MATCH_ACCEPT_TAC MLDSA_NATIVE_VERIFY_65_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT_IMPORT);;
+
+let MLDSA_VERIFY87_PURE_FIPS204 = prove
+ (MLDSA_VERIFY87_PURE_FIPS204_STMT,
+  REPEAT GEN_TAC THEN REWRITE_TAC[mldsa_verify;GSYM mldsa_verify_pure_prefix] THEN
+  COND_CASES_TAC THEN
+  ASM_REWRITE_TAC[MLDSA_VERIFY87_HASH_FIPS204;mld_verify_status;MLD_ERR_INVALID_ARG] THEN
+  CONV_TAC WORD_REDUCE_CONV);;
+
+let MLDSA_NATIVE_VERIFY_87_CLANG21_O2_IMAGE_SUBROUTINE_FIPS204_IMPORT = prove
+ (MLDSA_NATIVE_VERIFY_87_CLANG21_O2_IMAGE_SUBROUTINE_FIPS204_IMPORT_STMT,
+  REWRITE_TAC[MLDSA_VERIFY87_PURE_FIPS204] THEN
+  MATCH_ACCEPT_TAC MLDSA_NATIVE_VERIFY_87_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT_IMPORT);;
+
+(* ------------------------------------------------------------------------- *)
+(* The theorems in the form of the AArch64 builds, from those above          *)
+(* (mldsa/riscv/lib/api_restate.ml).                                         *)
+(* ------------------------------------------------------------------------- *)
+
+let MLDSA_NATIVE_VERIFY_65_CLANG21_O2_IMAGE_SUBROUTINE_FIPS204 = prove
+ (MLDSA_NATIVE_VERIFY_65_CLANG21_O2_IMAGE_SUBROUTINE_FIPS204_STMT,
+  MLD_RV32_RESTATE_TAC
+   MLDSA_NATIVE_VERIFY_65_CLANG21_O2_IMAGE_SUBROUTINE_FIPS204_IMPORT
+   ["msg",`m:int32`;
+    "m",`ml:byte list`;
+    "context",`ctxl:byte list`;
+    "key",`\i. EL i (pkl:byte list)`;
+    "sg",`\i. EL i (sigl:byte list)`]
+   None
+   []
+   []
+   (MLD_RV32_POST_TAC MLD_RV32_RET_TAC [MLD_RV32_LIST_OF_SEQ_EL;
+     MLD_RV32_BYTELIST_OF_LIST; MLD_RV32_BYTELIST_PREFIX_64;
+     MLD_RV32_VERIFY_STATUS_ZX]));;
+
+let MLDSA_NATIVE_VERIFY_87_CLANG21_O2_IMAGE_SUBROUTINE_FIPS204 = prove
+ (MLDSA_NATIVE_VERIFY_87_CLANG21_O2_IMAGE_SUBROUTINE_FIPS204_STMT,
+  MLD_RV32_RESTATE_TAC
+   MLDSA_NATIVE_VERIFY_87_CLANG21_O2_IMAGE_SUBROUTINE_FIPS204_IMPORT
+   ["msg",`m:int32`;
+    "m",`ml:byte list`;
+    "context",`ctxl:byte list`;
+    "key",`\i. EL i (pkl:byte list)`;
+    "sg",`\i. EL i (sigl:byte list)`]
+   None
+   []
+   []
+   (MLD_RV32_POST_TAC MLD_RV32_RET_TAC [MLD_RV32_LIST_OF_SEQ_EL;
+     MLD_RV32_BYTELIST_OF_LIST; MLD_RV32_BYTELIST_PREFIX_64;
+     MLD_RV32_VERIFY_STATUS_ZX]));;

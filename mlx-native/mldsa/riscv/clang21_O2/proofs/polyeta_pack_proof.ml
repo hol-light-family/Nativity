@@ -1,0 +1,14 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mldsa/riscv/clang21_O2/proofs/polyeta_pack_spec.ml";;
+
+let MLDSA_PACK_READ_LOW8 = prove
+ (MLDSA_PACK_READ_LOW8_STMT,
+  REPEAT GEN_TAC THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
+  REWRITE_TAC[GSYM VAL_EQ; VAL_WORD_ZX_GEN; READ_COMPONENT_COMPOSE;
+              BYTES32_WBYTES; BYTES8_WBYTES; VAL_READ_WBYTES; DIMINDEX_32; DIMINDEX_8] THEN
+  CONV_TAC NUM_REDUCE_CONV THEN REWRITE_TAC[ARITH_RULE `256=2 EXP (8*1)`; READ_BYTES_MOD] THEN
+  CONV_TAC NUM_REDUCE_CONV);;

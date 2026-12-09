@@ -1,0 +1,104 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mlkem/riscv/clang21_O2/proofs/polyvec_tobytes_k2_spec.ml";;
+needs "mlkem/riscv/clang21_O2/proofs/poly_tobytes_spec.ml";;
+needs "mlkem/riscv/clang21_O2/proofs/polyvec_bytes_k2.ml";;
+needs "lib/riscv/full.ml";;
+
+let ALL_SUB_LIST = prove
+ (`!P (l:A list) m n. ALL P l ==> ALL P (SUB_LIST(m,n) l)`,
+  GEN_TAC THEN LIST_INDUCT_TAC THEN REWRITE_TAC[SUB_LIST_CLAUSES; ALL] THEN
+  INDUCT_TAC THEN INDUCT_TAC THEN ASM_SIMP_TAC[SUB_LIST_CLAUSES; ALL]);;
+
+let POLYVEC_TOBYTES_SPLIT_STMT =
+  `!a (l:int16 list) s j.
+        read (memory :> bytes(a,1024)) s = num_of_wordlist l /\ j < 2
+        ==> read (memory :> bytes(word_add a (word(512 * j)),512)) s =
+            num_of_wordlist (SUB_LIST(256 * j,256) l)`;;
+
+let POLYVEC_TOBYTES_SPLIT = prove
+ (POLYVEC_TOBYTES_SPLIT_STMT,
+  REPEAT STRIP_TAC THEN
+  REWRITE_TAC[NUM_OF_WORDLIST_SUB_LIST; DIMINDEX_16] THEN
+  FIRST_X_ASSUM(SUBST1_TAC o SYM) THEN
+  REWRITE_TAC[READ_COMPONENT_COMPOSE;
+              ARITH_RULE `16 * 256 * j = 8 * 512 * j`;
+              ARITH_RULE `16 * 256 = 8 * 512`;
+              READ_BYTES_DIV; READ_BYTES_MOD] THEN
+  AP_THM_TAC THEN AP_TERM_TAC THEN AP_TERM_TAC THEN
+  REWRITE_TAC[PAIR_EQ] THEN ASM_ARITH_TAC);;
+
+let POLYVEC_TOBYTES_JOIN_STMT =
+  `!r (l:int16 list) s.
+        LENGTH l = 512 /\
+        (!j. j < 2
+             ==> read (memory :> bytes(word_add r (word(384 * j)),384)) s =
+                 num_of_wordlist
+                  (MAP word_zx (SUB_LIST(256 * j,256) l):(12 word)list))
+        ==> read (memory :> bytes(r,768)) s =
+            num_of_wordlist (MAP word_zx l:(12 word)list)`;;
+
+let POLYVEC_TOBYTES_JOIN = prove
+ (POLYVEC_TOBYTES_JOIN_STMT,
+  REPEAT GEN_TAC THEN
+  CONV_TAC(LAND_CONV(RAND_CONV EXPAND_CASES_CONV)) THEN
+  CONV_TAC NUM_REDUCE_CONV THEN REWRITE_TAC[WORD_ADD_0] THEN STRIP_TAC THEN
+  SUBGOAL_THEN
+   `l:int16 list =
+    APPEND (SUB_LIST(0,256) l) (SUB_LIST(256,256) l)`
+  SUBST1_TAC THENL
+   [GEN_REWRITE_TAC LAND_CONV [GSYM SUB_LIST_LENGTH] THEN
+    ASM_REWRITE_TAC[ARITH_RULE `512 = 256 + 256`; SUB_LIST_SPLIT] THEN
+    CONV_TAC NUM_REDUCE_CONV;
+    ALL_TAC] THEN
+  REWRITE_TAC[MAP_APPEND; NUM_OF_WORDLIST_APPEND; LENGTH_MAP;
+              LENGTH_SUB_LIST] THEN
+  CONV_TAC(DEPTH_CONV DIMINDEX_CONV) THEN ASM_REWRITE_TAC[] THEN
+  RULE_ASSUM_TAC(REWRITE_RULE[READ_COMPONENT_COMPOSE]) THEN
+  REWRITE_TAC[ARITH_RULE `768 = 384 + 384`; READ_COMPONENT_COMPOSE;
+              READ_BYTES_COMBINE] THEN
+  REWRITE_TAC[GSYM WORD_ADD_ASSOC; GSYM WORD_ADD] THEN
+  CONV_TAC NUM_REDUCE_CONV THEN ASM_REWRITE_TAC[]);;
+
+let PV_TOBYTES_CALLEE_CODE,_ = MLKEM_NATIVE_CLANG21_O2_IMAGE_CODE_RULES
+  "mlkem_poly_tobytes" mlkem_native_poly_tobytes_clang21_O2_mc;;
+
+let MLKEM_NATIVE_POLYVEC_TOBYTES_K2_CLANG21_O2_IMAGE_SUBROUTINE_FULL = prove
+ (MLKEM_NATIVE_POLYVEC_TOBYTES_K2_CLANG21_O2_IMAGE_SUBROUTINE_FULL_STMT,
+  MLKEM_VEC2_BYTES_INIT_TAC MLKEM_NATIVE_POLY_TOBYTES_CLANG21_O2_SUBROUTINE_FULL
+    (MLKEM_VEC2_BYTES_TRACE "mlkem512_polyvec_tobytes" "mlkem_poly_tobytes" 512 384) `l:int16 list` THEN
+  FIRST_ASSUM(fun th ->
+    if can (term_match [] `read (memory :> bytes(a,1024)) s = n`) (concl th)
+    then MAP_EVERY (fun j ->
+      ASSUME_TAC(CONV_RULE(NUM_REDUCE_CONV THENC REWRITE_CONV[WORD_ADD_0])
+        (MATCH_MP POLYVEC_TOBYTES_SPLIT
+           (CONJ th (ARITH_RULE(mk_binop `(<):num->num->bool`
+                       (mk_small_numeral j) `2`)))))) [0;1]
+    else failwith "") THEN
+  MLKEM_VEC2_BYTES_STEPS_TAC MLKEM_NATIVE_POLYVEC_TOBYTES_K2_CLANG21_O2_EXEC PV_TOBYTES_CALLEE_CODE
+    `pc + mlkem_poly_tobytes` `SUB_LIST(0,256) (l:int16 list)` `SUB_LIST(256,256) (l:int16 list)` THEN
+  CONJ_TAC THENL
+   [STRIP_TAC THEN MATCH_MP_TAC POLYVEC_TOBYTES_JOIN THEN ASM_REWRITE_TAC[] THEN
+    CONV_TAC EXPAND_CASES_CONV THEN CONV_TAC NUM_REDUCE_CONV THEN
+    REWRITE_TAC[WORD_ADD_0] THEN ASM_SIMP_TAC[LENGTH_SUB_LIST; ALL_SUB_LIST; MIN; ARITH];
+    MLKEM_VEC2_BYTES_TRACE_TAC]);;
+
+let MLKEM_NATIVE_POLYVEC_TOBYTES_K2_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT = prove
+ (MLKEM_NATIVE_POLYVEC_TOBYTES_K2_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT_STMT,
+  RISCV_CORRECT_OF_FULL_TAC MLKEM_NATIVE_POLYVEC_TOBYTES_K2_CLANG21_O2_IMAGE_SUBROUTINE_FULL);;
+
+let POLYVEC_TOBYTES_INPUT_READ = prove
+ (`!a (s:riscvstate). num_of_wordlist (wordlist_from_memory(a,512) s:int16 list) =
+                     read(memory :> bytes(a,1024)) s`,
+  REPEAT GEN_TAC THEN MATCH_MP_TAC NUM_OF_WORDLIST_FROM_MEMORY_GEN THEN
+  REWRITE_TAC[DIMINDEX_16] THEN ARITH_TAC);;
+
+let MLKEM_NATIVE_POLYVEC_TOBYTES_K2_CLANG21_O2_IMAGE_SUBROUTINE_SAFE = prove
+ (MLKEM_NATIVE_POLYVEC_TOBYTES_K2_CLANG21_O2_IMAGE_SUBROUTINE_SAFE_STMT,
+  RISCV_SAFE_OF_FULL_TAC
+    ~witnesses:[`l:int16 list`,`wordlist_from_memory(a,512) s0:int16 list`]
+    ~rewrites:[POLYVEC_TOBYTES_INPUT_READ]
+    MLKEM_NATIVE_POLYVEC_TOBYTES_K2_CLANG21_O2_IMAGE_SUBROUTINE_FULL);;

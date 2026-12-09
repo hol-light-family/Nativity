@@ -1,0 +1,23 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mldsa/riscv/clang21_O2/proofs/verify_pre_hash_internal_dispatch_spec.ml";;
+
+let MLDSA_VERIFY_PREFIX_LENGTH_BOUND = prove
+ (MLDSA_VERIFY_PREFIX_LENGTH_BOUND_STMT,
+  REPEAT GEN_TAC THEN SUBGOAL_THEN `mld_prehash_length h <= 64` ASSUME_TAC THENL
+   [REWRITE_TAC[mld_prehash_length] THEN REPEAT COND_CASES_TAC THEN ARITH_TAC;
+    REWRITE_TAC[mld_domain_separation_prefix_length; mld_prehash_valid] THEN
+    REPEAT COND_CASES_TAC THEN ASM_ARITH_TAC]);;
+
+let MLDSA_VERIFY_PREHASH_INVALID = prove
+ (MLDSA_VERIFY_PREHASH_INVALID_STMT,
+  REPEAT GEN_TAC THEN REWRITE_TAC[mld_domain_separation_prefix_length;
+    mld_prehash_valid] THEN REPEAT COND_CASES_TAC THEN ASM_ARITH_TAC);;
+
+let MLDSA_VERIFY_PREHASH_END_TAC  =
+  ENSURES_FINAL_STATE_TAC THEN ASM_SIMP_TAC[RISCV_JALR_ALIGNED_MASK_WORD] THEN
+  CONV_TAC(DEPTH_CONV WORD_NUM_RED_CONV) THEN ASM_REWRITE_TAC[] THEN
+  CONJ_TAC THENL [MLDSA_SIGNING_TRACE_TAC; DISCHARGE_MEMACCESS_INBOUNDS_TAC];;

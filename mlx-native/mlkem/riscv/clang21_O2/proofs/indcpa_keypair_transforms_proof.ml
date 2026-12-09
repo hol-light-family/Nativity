@@ -1,0 +1,12 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mlkem/riscv/clang21_O2/proofs/indcpa_keypair_transforms_spec.ml";;
+
+let RV32_INDCPA_KEYPAIR_TRANSFORMS_K2 = RV32_INDCPA_KEYPAIR_TRANSFORMS_RULE 2 RV32_KEYPAIR_NTT_CBD_K2;;
+
+let RV32_INDCPA_KEYPAIR_TRANSFORMS_K3 = RV32_INDCPA_KEYPAIR_TRANSFORMS_RULE 3 RV32_KEYPAIR_NTT_CBD_K3;;
+
+let RV32_INDCPA_KEYPAIR_TRANSFORMS_K4 = RV32_INDCPA_KEYPAIR_TRANSFORMS_RULE 4 RV32_KEYPAIR_NTT_CBD_K4;;

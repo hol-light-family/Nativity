@@ -1,0 +1,18 @@
+{
+  "mlkem": {
+    "repository": "pq-code-package/mlkem-native",
+    "release_commit": "ce25e8a8dc6744742944b13aa86cc5399485edfb",
+    "manifest_sha256": "c0234ea4cee32c90d98d930e3f42693f67091efe2f6fc0118857937711e25c2d",
+    "artifacts": {
+      "binaries/rv32im/multilevel/O2/libmlkem.so": "e64cfbc94fb5208c62150e1722137596f71650ca313b1eb9ba3f34e322eeb490"
+    }
+  },
+  "mldsa": {
+    "repository": "pq-code-package/mldsa-native",
+    "release_commit": "c817bc7df907e89f26700024eaa5917fdb9ab646",
+    "manifest_sha256": "20995c04960a7ae296d85b897dbee439abbf3f629b837e5d7b67eefc6f21cb2b",
+    "artifacts": {
+      "binaries/rv32im/multilevel/O2/libmldsa.so": "7960a7bc97e8032d9d5e2dd76dc055cf9ec3c96a741d624de2fef2c581b32d8b"
+    }
+  }
+}

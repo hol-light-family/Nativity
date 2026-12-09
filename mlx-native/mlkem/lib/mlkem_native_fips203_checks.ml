@@ -32,8 +32,8 @@
 
 (* This file does not depend on the instruction set, but                    *)
 (* mlkem/lib/mlkem_native_fips203.ml, which it loads, needs the base of one: *)
-(* load lib/arm/relative.ml or lib/x86/relative.ml first, as the fips203.ml  *)
-(* files of the builds do.                                                   *)
+(* load lib/arm/relative.ml, lib/x86/relative.ml or lib/riscv/relative.ml    *)
+(* first, as the fips203.ml files of the builds do.                          *)
 
 needs "mlkem/lib/mlkem_native_fips203.ml";;
 
@@ -80,7 +80,7 @@ let MLKEM_DECAPS_CHECK_HASH = prove
 (* ------------------------------------------------------------------------- *)
 
 let MLKEM_CHECKS_READ_PREFIX = prove
- (`!(m:(A,int64->byte)component) (a:int64) l n v w (s:A).
+ (`!(m:(A,N word->byte)component) (a:N word) l n v w (s:A).
         read (m :> bytes(a,l)) s = v /\ n <= l /\ 8 * n = w
         ==> read (m :> bytes(a,n)) s = v MOD 2 EXP w`,
   REPEAT STRIP_TAC THEN EXPAND_TAC "v" THEN EXPAND_TAC "w" THEN
@@ -89,7 +89,7 @@ let MLKEM_CHECKS_READ_PREFIX = prove
   ASM_ARITH_TAC);;
 
 let MLKEM_CHECKS_READ_SLICE = prove
- (`!(m:(A,int64->byte)component) (a:int64) (l:byte list) len k n (s:A).
+ (`!(m:(A,N word->byte)component) (a:N word) (l:byte list) len k n (s:A).
         read (m :> bytes(a,len)) s = num_of_bytelist l /\
         LENGTH l = len /\ k + n <= len
         ==> read (m :> bytes(word_add a (word k),n)) s =

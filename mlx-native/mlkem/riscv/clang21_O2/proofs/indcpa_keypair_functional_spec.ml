@@ -1,0 +1,62 @@
+(*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR ISC OR MIT-0
+ *)
+
+needs "mlkem/riscv/clang21_O2/proofs/poly_getnoise_4x_spec.ml";;
+needs "mlkem/riscv/clang21_O2/proofs/poly_rej_uniform_x4_spec.ml";;
+needs "mlkem/riscv/clang21_O2/proofs/gen_matrix_spec.ml";;
+needs "mlkem/riscv/clang21_O2/proofs/indcpa_keypair_core_functional_spec.ml";;
+needs "mlkem/riscv/clang21_O2/proofs/indcpa_keypair_body_k2_spec.ml";;
+needs "mlkem/riscv/clang21_O2/proofs/indcpa_keypair_body_large.ml";;
+needs "mlkem/riscv/clang21_O2/proofs/indcpa_keypair_matrix_k3_spec.ml";;
+needs "mlkem/riscv/clang21_O2/proofs/indcpa_keypair_matrix_k4_spec.ml";;
+needs "mlkem/riscv/clang21_O2/proofs/indcpa_keypair_entry_spec.ml";;
+needs "mlkem/riscv/clang21_O2/proofs/indcpa_keypair_derand_k2_spec.ml";;
+needs "mlkem/riscv/clang21_O2/proofs/indcpa_keypair_derand_k3_spec.ml";;
+needs "mlkem/riscv/clang21_O2/proofs/indcpa_keypair_derand_k4_spec.ml";;
+
+let RV32_INDCPA_MATRIX_K2_CORRECT = assuming_proofs (fun () -> RV32_INDCPA_MATRIX_K2_RULE ~functional:true
+  MLKEM_NATIVE_POLY_REJ_UNIFORM_X4_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT);;
+
+let RV32_INDCPA_NOISE_K2_CORRECT = assuming_proofs (fun () -> RV32_INDCPA_NOISE_K2_RULE ~functional:true
+  MLKEM_NATIVE_POLY_GETNOISE_ETA1_4X_K2_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT);;
+
+let RV32_INDCPA_KEYPAIR_BODY_K2_CORRECT_PROOF () = RV32_INDCPA_KEYPAIR_BODY_K2_RULE ~functional:true
+  MLKEM512_INDCPA_KEYPAIR_HASH_CORRECT
+  RV32_INDCPA_MATRIX_K2_CORRECT RV32_INDCPA_NOISE_K2_CORRECT
+  RV32_INDCPA_KEYPAIR_CORE_K2_CORRECT RV32_INDCPA_KEYPAIR_WIPES_K2_CORRECT;;
+
+let RV32_INDCPA_KEYPAIR_BODY_K2_CORRECT = assuming_proofs RV32_INDCPA_KEYPAIR_BODY_K2_CORRECT_PROOF;;
+
+let MLKEM_NATIVE_INDCPA_KEYPAIR_DERAND_K2_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT_FUNCTIONAL_IMPORTS = assuming_proofs (fun () ->
+  RV32_INDCPA_KEYPAIR_ENTRY_RULE ~functional:true 2 5856 3328 20 16
+    MLKEM_NATIVE_INDCPA_KEYPAIR_DERAND_K2_CLANG21_O2_IMAGE_SUBROUTINE_FULL_STMT RV32_INDCPA_KEYPAIR_BODY_K2_CORRECT);;
+
+let RV32_INDCPA_MATRIX_K3_CORRECT = assuming_proofs (fun () -> RV32_INDCPA_MATRIX_K3_RULE ~functional:true
+  MLKEM_NATIVE_GEN_MATRIX_K3_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT);;
+
+let RV32_INDCPA_NOISE_K3_CORRECT = assuming_proofs (fun () -> RV32_INDCPA_NOISE_LARGE_RULE ~functional:true 3
+  MLKEM_NATIVE_POLY_GETNOISE_ETA1_4X_K3_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT);;
+
+let RV32_INDCPA_KEYPAIR_BODY_K3_CORRECT = assuming_proofs (fun () -> RV32_INDCPA_KEYPAIR_BODY_LARGE_RULE ~functional:true 3
+  RV32_INDCPA_MATRIX_K3_CORRECT RV32_INDCPA_NOISE_K3_CORRECT
+  RV32_INDCPA_KEYPAIR_CORE_K3_CORRECT RV32_INDCPA_KEYPAIR_WIPES_K3_CORRECT MLKEM768_INDCPA_KEYPAIR_HASH_CORRECT);;
+
+let MLKEM_NATIVE_INDCPA_KEYPAIR_DERAND_K3_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT_FUNCTIONAL_IMPORTS = assuming_proofs (fun () ->
+  RV32_INDCPA_KEYPAIR_ENTRY_RULE ~functional:true 3 10208 3648 19 14
+    MLKEM_NATIVE_INDCPA_KEYPAIR_DERAND_K3_CLANG21_O2_IMAGE_SUBROUTINE_FULL_STMT RV32_INDCPA_KEYPAIR_BODY_K3_CORRECT);;
+
+let RV32_INDCPA_MATRIX_K4_CORRECT = assuming_proofs (fun () -> RV32_INDCPA_MATRIX_K4_RULE ~functional:true
+  MLKEM_NATIVE_POLY_REJ_UNIFORM_X4_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT);;
+
+let RV32_INDCPA_NOISE_K4_CORRECT = assuming_proofs (fun () -> RV32_INDCPA_NOISE_LARGE_RULE ~functional:true 4
+  MLKEM_NATIVE_POLY_GETNOISE_ETA1_4X_K4_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT);;
+
+let RV32_INDCPA_KEYPAIR_BODY_K4_CORRECT = assuming_proofs (fun () -> RV32_INDCPA_KEYPAIR_BODY_LARGE_RULE ~functional:true 4
+  RV32_INDCPA_MATRIX_K4_CORRECT RV32_INDCPA_NOISE_K4_CORRECT
+  RV32_INDCPA_KEYPAIR_CORE_K4_CORRECT RV32_INDCPA_KEYPAIR_WIPES_K4_CORRECT MLKEM1024_INDCPA_KEYPAIR_HASH_CORRECT);;
+
+let MLKEM_NATIVE_INDCPA_KEYPAIR_DERAND_K4_CLANG21_O2_IMAGE_SUBROUTINE_CORRECT_FUNCTIONAL_IMPORTS = assuming_proofs (fun () ->
+  RV32_INDCPA_KEYPAIR_ENTRY_RULE ~functional:true 4 15584 3328 21 16
+    MLKEM_NATIVE_INDCPA_KEYPAIR_DERAND_K4_CLANG21_O2_IMAGE_SUBROUTINE_FULL_STMT RV32_INDCPA_KEYPAIR_BODY_K4_CORRECT);;

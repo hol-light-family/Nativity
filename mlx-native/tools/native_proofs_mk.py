@@ -84,8 +84,8 @@ def closure(skip, path):
 
 def main():
     if (len(sys.argv) != 4 or sys.argv[1] not in ('mlkem', 'mldsa') or
-            sys.argv[2] not in ('arm', 'x86')):
-        sys.exit('usage: native_proofs_mk.py (mlkem|mldsa) (arm|x86) BUILD')
+            sys.argv[2] not in ('arm', 'x86', 'riscv')):
+        sys.exit('usage: native_proofs_mk.py (mlkem|mldsa) (arm|x86|riscv) BUILD')
     family, isa, build = sys.argv[1], sys.argv[2], sys.argv[3]
     bld = '%s/%s/%s' % (family, isa, build)
     if not os.path.isdir(bld) or not os.path.isdir(S2N):

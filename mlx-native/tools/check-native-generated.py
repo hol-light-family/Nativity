@@ -14,7 +14,7 @@
 # that was forgotten.
 #
 # usage: python3 tools/check-native-generated.py [ARCH...]
-#        (in mlx-native; ARCH is arm or x86, default both)
+#        (in mlx-native; ARCH is arm, x86 or riscv, default all)
 #
 # Exits with status 1, after showing the first lines of each difference,
 # if a file differs from what its generator writes, and also if it found
@@ -23,9 +23,9 @@
 
 import difflib, os, subprocess, sys
 
-ARCHES = ('arm', 'x86')
+ARCHES = ('arm', 'x86', 'riscv')
 USAGE = ('usage: python3 tools/check-native-generated.py [ARCH...]\n'
-         '       (in mlx-native; ARCH is arm or x86, default both)')
+         '       (in mlx-native; ARCH is arm, x86 or riscv, default all)')
 
 def generated(tool, family, arch, build):
     r = subprocess.run([sys.executable, os.path.join('tools', tool),
